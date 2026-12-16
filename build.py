@@ -1,0 +1,27 @@
+"""build.py: builds the whole PHYS 115 course site from its sources. One command, from this folder:
+
+    python3 build.py
+
+  index.html          the calendar (front page)         src/course_build.py, from src/schedule.py
+  class/              a page for each of the 28 classes  src/course_build.py (+ pages/class/s1-NN.html when written)
+  bridge/             the 27 Bridges and their list      src/bridge_build.py, from pages/bridge/
+  book/               the book's chapters and index     src/book_build.py, from pages/book/
+  labs/, sprints/     the Labs and Sprints pages         src/course_build.py
+Everything is written in place: GitHub Pages serves this folder (branch main, the root) as https://hoppese.github.io/astro-book/.
+Links into astro-labs (the planetarium, its lab guides, the sims) use /astro-labs/... (see src/common.py; preview with
+python3 tools/preview.py). Then run python3 tools/linkcheck.py.
+"""
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, 'src')
+sys.path.insert(0, SRC)
+import common, bridge_build, book_build, course_build
+
+open(os.path.join(HERE, '.nojekyll'), 'w').close()
+n, w = bridge_build.build(SRC)
+print(f'bridges: {n} pages, {w} written; the rest are outlines')
+w = book_build.build(SRC)
+print(f'book: {len(book_build.CHAPTERS)} chapters, {w} written')
+extra = course_build.build()
+print(f'calendar, {course_build.N} class pages ({extra} with a hand-written part), labs, sprints')
+print(f'links into astro-labs: {common.LABS} (lab list from {"astro-labs" if os.path.exists(os.path.join(common.LABS_DIR, "planetarium", "guide", "labs.json")) else "src/labs.json"})')
