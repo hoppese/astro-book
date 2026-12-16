@@ -21,7 +21,7 @@ def _load():
             if "’" in f: forms[f.lower().replace("’", "'")] = t.lower()
         if len(t) > 3: forms.setdefault(t.lower() + 's', t.lower())          # the plain plural
     alt = '|'.join(re.escape(f) for f in sorted(forms, key=len, reverse=True))
-    return defs, forms, re.compile(r'(?<![\w-])(' + alt + r')(?![\w-])', re.I)
+    return defs, forms, re.compile(r'(?<![\w–-])(' + alt + r')(?![\w–-])', re.I)
 DEFS, FORMS, RE = _load()
 SKIP = {'a', 'button', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'summary', 'script', 'style', 'code', 'kbd', 'svg', 'nav', 'label',
         'textarea', 'select', 'iframe', 'figcaption', 'canvas', 'math', 'th', 'dt'}
@@ -30,7 +30,7 @@ HEAD = '''<style>
 .term { cursor: help; border-bottom: 1.5px dotted var(--link, #2a5db0); }
 .term:hover, .term[aria-expanded="true"] { color: var(--link, #2a5db0); } .term:focus-visible { outline: 2px solid var(--link, #2a5db0); outline-offset: 2px; }
 b > .term { font-weight: 700; }
-.term-pop { position: absolute; z-index: 50; width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 10px 13px; font: 15px/1.45 var(--sans, system-ui, sans-serif); color: var(--ink, #222); background: var(--paper, #fff); border: 1px solid var(--link, #2a5db0); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.18); }
+.term-pop { position: absolute; z-index: 50; width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 10px 13px; font-family: inherit; font-size: 15px; line-height: 1.45; font-weight: 400; color: var(--ink, #222); background: var(--paper, #fff); border: 1px solid var(--link, #2a5db0); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.18); }
 .term-pop b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--link, #2a5db0); margin-bottom: 3px; }
 @media print { .term { border-bottom: 0; } }
 </style>'''
