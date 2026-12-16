@@ -63,8 +63,11 @@ DRILLS = [('moonphases', 'Moon phases', 'Where the Moon is for each phase, and w
           ('ladder', 'The distance ladder', 'The rungs of the distance ladder in order: each one needs the ones below it.'),
           ('powersoften', 'Powers of ten', 'How big things are in powers of ten, from a person to the nearest star.'),
           ('astroratios', 'Ratios in the solar system', 'By what factor? Angles, parallax, light and gravity as the distance changes.')]
+# Only games that are already on the public sims site get a Play link; the others say "coming soon" (the twelve new
+# astronomy games were built on 2026-12-15 and wait for Seth's word to be published). Add an id here when its game is live.
+LIVE_GAMES = {'scaling', 'graphs'}
 ASTRO_SPRINTS = {d: SIMS_SITE + 'drills/' + d + '/?course=' + SPRINT_COURSE
-                 for d in ['scaling', 'graphs'] + [x[0] for x in DRILLS]}
+                 for d in ['scaling', 'graphs'] + [x[0] for x in DRILLS] if d in LIVE_GAMES}
 
 def day(d): return f'{WD[d.weekday()]}, {d.strftime("%B")} {d.day}'
 def short(d): return f'{WD[d.weekday()][:3]} {d.strftime("%b")} {d.day}'

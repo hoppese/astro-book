@@ -116,3 +116,4 @@ ul.plain, ul.links { padding-left: 20px; } ul.links li, ul.plain li { margin: 4p
 .play:focus-visible, .openb:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .sprint-banner { margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); border-left: 4px solid var(--accent); }
 .sprint-banner[hidden] { display: none; }
+.drills .play.soon { border-style: dashed; color: var(--muted, #6b7280); font-weight: 400; background: transparent; cursor: default; }

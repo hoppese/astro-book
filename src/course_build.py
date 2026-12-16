@@ -234,8 +234,10 @@ def sprints_page():
           '<p class="lede">Short games for the things worth knowing by heart. Each week one of them is the Weekly Sprint; any of them can be played for practice at any time.</p>'
           '<p class="sprint-banner" id="sprint-banner" hidden></p></header><main><ul class="drills">')
     for d, t, line in bridge_build.DRILLS:
-        u = bridge_build.ASTRO_SPRINTS[d]
-        o += f'<li><div><b>{esc(t)}</b><span>{esc(line)}</span></div><a class="play" href="{esc(u)}" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span><span class="vh"> {esc(t)}</span></a></li>'
+        u = bridge_build.ASTRO_SPRINTS.get(d)
+        o += (f'<li><div><b>{esc(t)}</b><span>{esc(line)}</span></div>'
+              + (f'<a class="play" href="{esc(u)}" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span><span class="vh"> {esc(t)}</span></a>' if u
+                 else '<span class="play soon">Coming soon</span>') + '</li>')
     o += '</ul></main></div>' + bridge_build.SPRINT_JS + '</body></html>\n'
     S.write('sprints/index.html', o)
 
