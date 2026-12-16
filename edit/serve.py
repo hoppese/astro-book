@@ -197,7 +197,7 @@ class H(SimpleHTTPRequestHandler):
                 msg = re.sub(r'\s+', ' ', data.get('summary') or '').strip()[:200] or f'{pid}: edited'
                 if not git('commit', '-q', '-m', msg, '-m', MARK)[0]:
                     return self.send({'error': 'The page was written but could not be recorded in the history. Tell Claude.'})
-            up, note = publish()
+            up, note = publish() if (changed or remote()) else (True, '')
             return self.send({'ok': True, 'changed': changed, 'uploaded': up, 'note': note, 'warnings': warns, **({'merged': merged} if merged else {})})
         if kind == 'class': return self.send({'error': 'Pictures cannot be added to this page here yet.'}, code=400)
         name = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(data.get('name') or 'figure')[0].lower()).strip('-')[:40] or 'figure'
