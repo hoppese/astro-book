@@ -1,0 +1,10 @@
+{
+  "latitude": "How far north or south of the equator you are, as an angle: 0° at the equator, 90° N at the North Pole, 90° S at the South Pole. Richmond is at about 40° N.",
+  "declination": "A star’s angle north (+) or south (−) of the celestial equator: a latitude on the sky. It runs from +90° at the north celestial pole to −90° at the south one, and a star keeps its declination all night.",
+  "celestial pole": "The point in the sky that everything appears to turn around once a day. It is straight above the Earth’s pole; in the north, Polaris sits close to it.",
+  "celestial equator": "The circle on the sky straight above the Earth’s equator, halfway between the two celestial poles. Declination is measured from it.",
+  "altitude": "Height above the horizon, as an angle: 0° on the horizon, 90° straight overhead.",
+  "azimuth": "Direction around the horizon, as an angle from north: 0° north, 90° east, 180° south, 270° west.",
+  "horizon": "The line all around you where the sky meets the ground. Altitude is measured up from it.",
+  "circumpolar": "A star that circles the celestial pole without ever setting, as seen from your latitude."
+}

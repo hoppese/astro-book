@@ -241,6 +241,41 @@ SPRINT_JS = r'''<script>
 })();
 </script>''' % (json.dumps(BOARD), json.dumps(ASTRO_SPRINTS), json.dumps(SPRINT_COURSE))
 
+GLOSSARY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glossary.json'), encoding='utf8'))
+
+def terms(body, where, warns):
+    """<span class="term">latitude</span> (or data-term="latitude" when the words shown differ) becomes a word the
+    reader can click for a short definition from src/glossary.json (Seth, 2026-12-16)."""
+    def one(m):
+        key = (m.group(1) or re.sub(r'<[^>]+>', '', m.group(2))).strip().lower()
+        d = GLOSSARY.get(key)
+        if not d: warns.append(f'{where}: no glossary entry for "{key}"'); return m.group(2)
+        return f'<button type="button" class="term" data-term="{esc(key)}" data-def="{esc(d)}" aria-expanded="false">{m.group(2)}</button>'
+    return re.sub(r'<span class="term"(?: data-term="([^"]*)")?>(.*?)</span>', one, body, flags=re.S)
+
+TERM_JS = r'''<script>
+// A glossary word: a click shows its definition in a small card under the word; a click anywhere else, or Esc, closes it.
+(function () {
+  var pop = null, from = null;
+  function close() { if (pop) { pop.remove(); pop = null; from.setAttribute('aria-expanded', 'false'); from = null; } }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.term');
+    if (!t) { if (!e.target.closest('.term-pop')) close(); return; }
+    var same = t === from; close(); if (same) return;
+    from = t; t.setAttribute('aria-expanded', 'true');
+    pop = document.createElement('div'); pop.className = 'term-pop'; pop.setAttribute('role', 'note');
+    var b = document.createElement('b'); b.textContent = t.dataset.term; pop.appendChild(b);
+    pop.appendChild(document.createTextNode(t.dataset.def));
+    document.body.appendChild(pop);
+    var r = t.getBoundingClientRect(), w = pop.offsetWidth, vw = document.documentElement.clientWidth;
+    var x = Math.max(8, Math.min(r.left, vw - w - 8)), y = r.bottom + 6;
+    if (y + pop.offsetHeight > window.innerHeight - 8 && r.top > pop.offsetHeight + 14) y = r.top - pop.offsetHeight - 6;
+    pop.style.left = (x + window.scrollX) + 'px'; pop.style.top = (y + window.scrollY) + 'px';
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>'''
+
 def build(here, moodle=None):
     """here: the folder of the tags' data (src/). Sources: pages/bridge/; output: bridge/."""
     src_dir, out = os.path.join(S.PAGES, 'bridge'), os.path.join(S.ROOT, 'bridge')
@@ -265,6 +300,7 @@ def build(here, moodle=None):
             if body.lstrip().startswith('<!--') and not re.match(r'\s*<!--\s*(SIM|VIDEO|OPENSTAX|BOOK|WRITTEN)', body): body = body[body.index('-->') + 3:]
             warns.extend(lint(k, body))
             body = S.fix_links(body)
+            body = terms(body, f'Bridge {k}', warns)
             body = re.sub(r'<!--WRITTEN:(\d\d)-->', lambda m: written_set(here, k, m.group(1)), body)
             body = re.sub(r'<!--SIM:([\w-]+)(\?[^>]*?)?-->', lambda m: sim(m.group(1), m.group(2) or ''), body)
             body = re.sub(r'(<figure class="card simf".*?</figure>)\s*(<ol class="steps">.*?</ol>)',
@@ -306,7 +342,7 @@ def build(here, moodle=None):
               f'<dt>Before</dt><dd><a href="../class/s1-{k + 1:02d}.html">{esc(title_of(nblk))}</a></dd><dt>Due</dt><dd><b>{day(nd)}, at the start of class ({TUTH["time"]})</b></dd></dl>'
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'<span class="qslot"></span>{go}</div></header>')
         o += '<main class="in"><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else '')
-        o += body + f'<p class="bnav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}</body></html>\n'
+        o += body + f'<p class="bnav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}{TERM_JS}{SPRINT_JS}</body></html>\n'
         open(os.path.join(out, f's1-{k:02d}.html'), 'w', encoding='utf8').write(o)
     # the list of Bridges
     o = page_head('Bridges · PHYS 115', 'PHYS 115 Bridges, one between each pair of classes.') + band
