@@ -14,7 +14,7 @@ The lesson plans stay in astro-labs, unlinked from student pages.
 """
 import html, json, os, re
 import common as S
-from schedule import TUTH, UNITS, FINAL, BRING, NOT_THIS_TERM
+from schedule import TUTH, UNITS, FINAL, BRING, NOT_THIS_TERM, IDEAS, MINUTES, PROJECTS
 from mwf_plan import SEMESTERS
 from book_data import CHAPTERS, SIMS
 import bridge_build
@@ -33,6 +33,31 @@ def title_of(blocks): return '; '.join(b[1] for b in blocks if b[0] != 'flex')
 def is_test(n): return any(b[0] == 'test' for b in C[n - 1][0])
 def is_project(n): return any('presentations' in b[1].lower() for b in C[n - 1][0])
 def bridge_written(k): return os.path.exists(os.path.join(S.PAGES, 'bridge', f's1-{k:02d}.html'))
+
+# ------------------------------------------------------------------ the two parts of a class, and the long projects
+MARK_DONE = {'Check'}
+def parts_of(n):
+    """(Today's ideas blocks, Project time blocks): a test is all one part (returned as ideas)."""
+    blocks = C[n - 1][0]
+    k = len(blocks) if is_test(n) else IDEAS.get(n, 1)
+    return blocks[:k], blocks[k:]
+def span(p): return min(x[0] for x in p['steps']), max(x[0] for x in p['steps'])
+def steps_on(n): return [(p, st) for p in PROJECTS for st in p['steps'] if st[0] == n]
+def running(n): return [p for p in PROJECTS if span(p)[0] <= n <= span(p)[1]]
+def lanes():
+    """A row for each project's bar, the same in every week: the first free row when the project starts."""
+    out, busy = {}, []
+    for p in sorted(PROJECTS, key=lambda p: (span(p)[0], -span(p)[1])):
+        a, b = span(p)
+        i = next((i for i, e in enumerate(busy) if e < a), len(busy))
+        if i == len(busy): busy.append(b)
+        else: busy[i] = b
+        out[p['id']] = i
+    return out
+LANE = lanes()
+PCOL = {p['id']: i for i, p in enumerate(PROJECTS)}
+def proj_guides(p): return [l for l in p['guides'] if l not in NOT_THIS_TERM]
+PROJ_LABS = {l for p in PROJECTS for l in p['guides']}
 
 def labs_of(n):
     """The labs a class uses: those of the old MWF classes it draws on, and any daylight guide it names."""
@@ -71,24 +96,54 @@ def class_pages():
         o = S.head(f'Class {n}: {title} · PHYS 115', f'{S.day(d)}: {title}.', 1, css=('site.css',), body_class=f'classpage u{unit_of(n)}') + S.topbar(1, 'calendar')
         o += ('<div class="wrap one"><header class="lab"><div class="eyebrow">' f'Class {n} of {N} · {S.day(d)} · {TIME}</div>'
               f'<h1>{esc(title)}</h1><p class="unitline"><span class="unit-dot"></span>{esc(u[2])}</p></header><main>')
-        # in class: the blocks
-        o += '<div class="sec" id="inclass"><h2>In class</h2><ol class="blocks">'
-        for k, t, note in blocks:
-            o += f'<li class="blk k-{k}"><span class="blk-k">{KIND[k]}</span><b>{esc(t)}</b>' + (f'<span class="blk-n">{esc(note)}</span>' if note else '') + '</li>'
-        o += '</ol></div>'
+        ideas, proj = parts_of(n)
+        labs, sims, chs = labs_of(n), sims_of(n), chapters_of(n)
+        steps = steps_on(n)
+        blk = lambda k, t, note, extra='': (f'<li class="blk k-{k}"><span class="blk-k">{KIND[k]}</span><b>{esc(t)}</b>'
+                                             + (f'<span class="blk-n">{esc(note)}</span>' if note else '') + extra + '</li>')
         # before and what to bring
         bring = list(dict.fromkeys(BRING[k] for k, _, _ in blocks if k in BRING))
         o += '<div class="sec" id="before"><h2>Before class</h2><ul class="plain">'
         o += (f'<li><a href="../bridge/s1-{n - 1:02d}.html">Bridge {n - 1}</a> is due at the start of class.</li>' if n > 1 else '<li>Nothing: this is the first class.</li>')
         o += ''.join(f'<li><b>Bring:</b> {esc(b)}</li>' for b in bring) + '</ul></div>'
-        # links for class
-        labs, sims, chs = labs_of(n), sims_of(n), chapters_of(n)
-        o += '<div class="sec" id="links"><h2>Links for class</h2>'
-        if labs: o += '<h3>Lab guides</h3><ul class="links">' + ''.join(lab_item(l) for l in labs) + '</ul>'
-        if sims: o += '<h3>Sims</h3><ul class="links">' + ''.join(f'<li><a href="{esc(S.sim_url(s))}" target="_blank" rel="noopener">{esc(SIMS.get(s, s))} ↗</a></li>' for s in sims) + '</ul>'
-        o += f'<h3>The planetarium</h3><ul class="links"><li><a href="{esc(S.planetarium())}" target="_blank" rel="noopener">Open the planetarium ↗</a></li></ul>'
-        if chs: o += '<h3>Background reading</h3><ul class="links">' + ''.join(f'<li><a href="../book/{c["id"]}.html">{esc(c["title"])}</a> (the book)</li>' for c in chs) + '</ul>'
-        o += '</div>'
+        whole = is_test(n) or not proj and not steps and n == N
+        # part 1: Today's ideas
+        if ideas:
+            o += ('<div class="part ideas" id="ideas"><p class="part-k">'
+                  + ('<b>In class</b>' if whole else f'<span class="part-n">Part 1</span><b>Today’s ideas</b><span>{MINUTES[0] if proj or steps else "the whole class"}</span>') + '</p><ol class="blocks">')
+            o += ''.join(blk(*x) for x in ideas) + '</ol>'
+            il = [l for l in labs if l not in PROJ_LABS]
+            if il: o += '<h3>Lab guides</h3><ul class="links">' + ''.join(lab_item(l) for l in il) + '</ul>'
+            if sims: o += '<h3>Sims</h3><ul class="links">' + ''.join(f'<li><a href="{esc(S.sim_url(s))}" target="_blank" rel="noopener">{esc(SIMS.get(s, s))} ↗</a></li>' for s in sims) + '</ul>'
+            o += f'<h3>The planetarium</h3><ul class="links"><li><a href="{esc(S.planetarium())}" target="_blank" rel="noopener">Open the planetarium ↗</a></li></ul>'
+            if chs: o += '<h3>Background reading</h3><ul class="links">' + ''.join(f'<li><a href="../book/{c["id"]}.html">{esc(c["title"])}</a> (the book)</li>' for c in chs) + '</ul>'
+            o += '</div>'
+        # part 2: Project time
+        if not whole:
+            k0 = len(ideas)
+            by_blk = {st[3]: (p, st) for p, st in steps if st[3] is not None}
+            o += ('<div class="part proj" id="project"><p class="part-k"><span class="part-n">' + ('Part 2' if ideas else 'All class') + '</span><b>Project time</b>'
+                  f'<span>{MINUTES[1] if ideas else "the whole class"}</span></p><ol class="blocks">')
+            chip = lambda p, st: f'<a class="pchip p{PCOL[p["id"]]} {p["kind"]}" href="../project/{p["id"]}.html">{esc(p["short"])} · {esc(st[1])} →</a>'
+            for i, (k, t, note) in enumerate(proj):
+                ps = by_blk.get(k0 + i)
+                o += blk(k, t, note, chip(*ps) if ps else '')
+            shown = {p['id'] for p, st in steps}
+            for p, st in steps:
+                if st[3] is None:
+                    o += f'<li class="blk step"><span class="blk-k">{esc(st[1])}</span><b>{esc(st[2])}</b>{chip(p, st)}</li>'
+            if not proj and not steps: o += '<li class="blk none"><b>No project step in class today.</b><span class="blk-n">A few minutes to look at your requests.</span></li>'
+            o += '</ol>'
+            pl = [l for l in labs if l in PROJ_LABS]
+            for p, st in steps:
+                for l in proj_guides(p):
+                    if l not in pl and S.lab_guide(l): pl.append(l)
+            if pl: o += '<h3>Guides</h3><ul class="links">' + ''.join(lab_item(l) for l in pl) + '</ul>'
+            also = [p for p in running(n) if p['id'] not in shown]
+            if also:
+                o += '<h3>Also running</h3><ul class="links running">' + ''.join(
+                    f'<li><a href="../project/{p["id"]}.html">{esc(p["title"])}</a>' + (': look at your observation page.' if p['kind'] == 'scope' else '') + '</li>' for p in also) + '</ul>'
+            o += '</div>'
         # the marked place for what Seth adds: the sections of pages/class/s1-NN.html (the editor writes that file), or an
         # empty one saying so. They are the only <section>s of the page, which is what the editor replaces while editing.
         src = os.path.join(S.PAGES, 'class', f's1-{n:02d}.html')
@@ -124,7 +179,9 @@ def calendar():
     for n in range(1, N + 1):
         blocks = C[n - 1][0]
         data[n] = dict(date=S.day(D[n - 1]), title=title_of(blocks), unit=UNITS[unit_of(n)][2], u=unit_of(n), test=is_test(n),
-                       blocks=[[KIND[k], t, note] for k, t, note in blocks],
+                       ideas=[[KIND[k], t, note] for k, t, note in parts_of(n)[0]], proj=[[KIND[k], t, note] for k, t, note in parts_of(n)[1]],
+                       steps=[[p['short'], st[1], st[2], p['id'], PCOL[p['id']]] for p, st in steps_on(n) if st[3] is None], whole=is_test(n),
+                       running=[[p['short'], p['id'], PCOL[p['id']]] for p in running(n)],
                        before=(n - 1 if n > 1 else 0), after=(n if n < N else 0),
                        beforeOk=bridge_written(n - 1) if n > 1 else True, afterOk=bridge_written(n) if n < N else True,
                        iso=D[n - 1].isoformat())
@@ -140,11 +197,26 @@ def calendar():
             o += f'<div class="week brk"><div class="wk"><small>Mar 6 to 14</small><b>Spring break</b></div><div class="nocls">No class</div></div>'
         u = UNITS[unit_of(w[0])]
         rng = f'{d0.strftime("%b")} {d0.day}' + (f' and {D[w[-1] - 1].day}' if len(w) > 1 and D[w[-1] - 1].month == d0.month else (f' and {D[w[-1] - 1].strftime("%b")} {D[w[-1] - 1].day}' if len(w) > 1 else ''))
-        o += f'<div class="week u{unit_of(w[0])}" id="w{wi}"><div class="wk"><small>Week {wi}</small><b>{esc(u[2])}</b><span>{rng}</span></div>'
+        # the project bars of this week: one per project running in it, from its first class of the week to its last;
+        # an end that goes on into another week is cut square
+        bars = ''
+        act = sorted((p for p in PROJECTS if span(p)[0] <= w[-1] and span(p)[1] >= w[0]), key=lambda p: LANE[p['id']])
+        for row, p in enumerate(act, 1):
+            a, b = span(p)
+            i0, i1 = (0 if a <= w[0] else 1), (len(w) - 1 if b >= w[-1] else 0)
+            c0, c1 = 1 + 2 * i0, (2 + 2 * i1 if b <= w[-1] else 5)
+            here = [st for st in p['steps'] if st[0] in w and st[1] not in MARK_DONE]
+            what = ', '.join(dict.fromkeys(st[1].lower() for st in here))
+            bars += (f'<a class="pbar p{PCOL[p["id"]]} {p["kind"]}{" from" if a < w[0] else ""}{" on" if b > w[-1] else ""}" style="grid-column:{c0}/{c1};grid-row:{row}" '
+                     f'href="project/{p["id"]}.html" title="{esc(p["title"])}: class {a} to class {b}"><b>{esc(p["short"])}</b>' + (f'<span>{esc(what)}</span>' if what else '') + '</a>')
+        o += (f'<div class="week u{unit_of(w[0])}{" hasbars" if bars else ""}" id="w{wi}"><div class="wk"><small>Week {wi}</small><b>{esc(u[2])}</b><span>{rng}</span></div>'
+              + (f'<div class="bars">{bars}</div>' if bars else ''))
         for n in w:
             blocks = C[n - 1][0]
             cls = 'cell u%d' % unit_of(n) + (' test' if is_test(n) else '') + (' proj' if is_project(n) else '')
-            lines = ''.join(f'<span class="ln{" fx" if k == "flex" else ""}">{esc(t)}</span>' for k, t, _ in blocks if k != 'flex')
+            ideas, proj = parts_of(n)
+            lines = (''.join(f'<span class="ln">{esc(t)}</span>' for k, t, _ in ideas if k != 'flex')
+                     + ''.join(f'<span class="ln pt">{esc(t)}</span>' for k, t, _ in proj if k != 'flex'))
             o += (f'<a class="{cls}" id="c{n}" href="class/s1-{n:02d}.html" data-sel="{n}"><span class="meta"><span>{S.short(D[n - 1])}</span><span>Class {n}</span></span>'
                   f'{lines}</a>')
             if n < N:
@@ -178,8 +250,14 @@ CAL_JS = r'''<script>
     sel = n;
     var h = '<div class="hd u' + c.u + (c.test ? ' test' : '') + '"><small>' + esc(c.date) + ' · 2:30 p.m. · Class ' + n + '</small>' +
       '<h2 tabindex="-1">' + esc(c.title) + '</h2><span class="unit">' + esc(c.unit) + '</span>' +
-      '<button type="button" class="close" aria-label="Close the card">Close</button></div><div class="bd"><h3>In class</h3>';
-    c.blocks.forEach(function (b) { h += '<div class="item"><span class="k">' + esc(b[0]) + '</span><b>' + esc(b[1]) + '</b>' + (b[2] ? '<span class="nt">' + esc(b[2]) + '</span>' : '') + '</div>'; });
+      '<button type="button" class="close" aria-label="Close the card">Close</button></div><div class="bd">';
+    function item(b) { return '<div class="item"><span class="k">' + esc(b[0]) + '</span><b>' + esc(b[1]) + '</b>' + (b[2] ? '<span class="nt">' + esc(b[2]) + '</span>' : '') + '</div>'; }
+    if (c.ideas.length) { h += '<h3>' + (c.whole ? 'In class' : 'Today’s ideas') + '</h3>'; c.ideas.forEach(function (b) { h += item(b); }); }
+    if (c.proj.length || c.steps.length) {
+      h += '<h3>Project time</h3>'; c.proj.forEach(function (b) { h += item(b); });
+      c.steps.forEach(function (s) { h += '<div class="item"><span class="k">' + esc(s[0]) + ' · ' + esc(s[1]) + '</span><b>' + esc(s[2]) + '</b></div>'; });
+    }
+    if (c.running.length) { h += '<p class="runs">' + c.running.map(function (r) { return '<a class="pchip p' + r[2] + '" href="project/' + r[1] + '.html">' + esc(r[0]) + '</a>'; }).join(' ') + '</p>'; }
     h += '<a class="openb" href="class/s1-' + pad(n) + '.html">Open the class page →</a><h3>Bridges</h3>';
     if (c.before) h += '<a class="bref" href="bridge/s1-' + pad(c.before) + '.html"><small>Due at the start of this class</small>Bridge ' + c.before + ' →' + (c.beforeOk ? '' : '<em>not written yet</em>') + '</a>';
     if (c.after) h += '<a class="bref" href="bridge/s1-' + pad(c.after) + '.html"><small>After this class</small>Bridge ' + c.after + ' →' + (c.afterOk ? '' : '<em>not written yet</em>') + '</a>';
@@ -239,8 +317,35 @@ def sprints_page():
     o += '</ul></main></div>' + bridge_build.SPRINT_JS + '</body></html>\n'
     S.write('sprints/index.html', o)
 
+def project_pages():
+    os.makedirs(os.path.join(S.ROOT, 'project'), exist_ok=True)
+    for p in PROJECTS:
+        a, b = span(p)
+        o = S.head(f'{p["title"]} · PHYS 115', p['about'], 1, css=('site.css',), body_class=f'listpage projpage p{PCOL[p["id"]]}') + S.topbar(1, 'projects')
+        o += (f'<div class="wrap one"><header class="lab"><div class="eyebrow">Project · class {a} to class {b} · {S.short(D[a - 1])} to {S.short(D[b - 1])}</div>'
+              f'<h1>{esc(p["title"])}</h1><p class="lede">{esc(p["about"])}</p></header><main>')
+        o += '<div class="sec"><h2>In class</h2><ol class="ptl">'
+        for n, mark, text, _ in p['steps']:
+            o += (f'<li><a href="../class/s1-{n:02d}.html"><span class="ptl-d">{S.short(D[n - 1])} · Class {n}</span></a>'
+                  f'<span class="ptl-m">{esc(mark)}</span><span class="ptl-t">{esc(text)}</span></li>')
+        o += '</ol><p class="small">Each step is done in Project time, the second part of that class.</p></div>'
+        gs = [l for l in proj_guides(p) if S.lab_guide(l)]
+        if gs: o += '<div class="sec"><h2>Guides</h2><ul class="links">' + ''.join(lab_item(l) for l in gs) + '</ul></div>'
+        o += '<p class="daynav"><span></span><a href="index.html">All projects</a><a href="../index.html">Calendar</a></p></main></div></body></html>\n'
+        S.write(f'project/{p["id"]}.html', S.glossary(o, f'project {p["id"]}'))
+    o = S.head('Projects · PHYS 115', 'The long projects of PHYS 115: what each is, and the classes it runs through.', 1, css=('site.css',), body_class='listpage') + S.topbar(1, 'projects')
+    o += ('<div class="wrap one"><header class="lab"><div class="eyebrow">PHYS 115 · Spring 2027</div><h1>Projects</h1>'
+          '<p class="lede">The work that runs over weeks. Each has a bar on the calendar; its steps are done in Project time, the second part of class.</p></header><main><ul class="projlist">')
+    for p in sorted(PROJECTS, key=lambda p: span(p)):
+        a, b = span(p)
+        o += (f'<li class="p{PCOL[p["id"]]} {p["kind"]}"><a href="{p["id"]}.html"><b>{esc(p["title"])}</b></a><span class="pl-d">{S.short(D[a - 1])} to {S.short(D[b - 1])} · classes {a} to {b}</span>'
+              f'<span class="pl-a">{esc(p["about"])}</span></li>')
+    o += '</ul></main></div></body></html>\n'
+    S.write('project/index.html', o)
+
 def build():
     calendar()
+    project_pages()
     extra = class_pages()
     labs_page()
     sprints_page()

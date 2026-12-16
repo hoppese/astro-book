@@ -117,3 +117,46 @@ ul.plain, ul.links { padding-left: 20px; } ul.links li, ul.plain li { margin: 4p
 .sprint-banner { margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--accent-soft); border-left: 4px solid var(--accent); }
 .sprint-banner[hidden] { display: none; }
 .drills .play.soon { border-style: dashed; color: var(--muted, #6b7280); font-weight: 400; background: transparent; cursor: default; }
+
+/* ---------------------------------------------------------------- the two parts of a class, and the long projects */
+:root { --p0: #3b6fb5; --p1: #5c6bc0; --p2: #b06a1c; --p3: #2f7a4d; --p4: #7a8a2a; --p5: #7a55a8; --p6: #2b7f86; --p7: #a8483a; }
+.p0 { --p: var(--p0); } .p1 { --p: var(--p1); } .p2 { --p: var(--p2); } .p3 { --p: var(--p3); } .p4 { --p: var(--p4); } .p5 { --p: var(--p5); } .p6 { --p: var(--p6); } .p7 { --p: var(--p7); }
+/* bars over the days of a week, like all-day events */
+.week.hasbars .wk { grid-row: 1 / span 2; }
+.bars { grid-column: 2 / -1; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px; gap: 3px 8px; }
+.pbar { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 2px 10px; border-radius: 6px; background: var(--p); color: #fff; font-size: 13.5px; line-height: 1.35;
+  text-decoration: none; white-space: nowrap; overflow: hidden; }
+.pbar b { font-weight: 650; overflow: hidden; text-overflow: ellipsis; } .pbar span { opacity: .88; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+.pbar.from { border-top-left-radius: 0; border-bottom-left-radius: 0; } .pbar.on { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.pbar.day { background: transparent; color: var(--ink); box-shadow: 0 0 0 1.5px var(--p) inset; }
+.pbar:hover { filter: brightness(1.12); } .pbar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cell .ln.pt, .cell .ln + .ln.pt { font-weight: 500; color: var(--ink); font-size: 15px; }
+.cell .ln.pt::before { content: "Project time: "; color: var(--muted); font-size: 13px; }
+.pchip { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 999px; background: var(--p); color: #fff; font-size: 13.5px; font-weight: 600; text-decoration: none; align-self: flex-start; }
+.pchip.day { background: transparent; color: var(--ink); box-shadow: 0 0 0 1.5px var(--p) inset; }
+.side .runs { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; } .side .runs .pchip { margin: 0; }
+@media (max-width: 760px) {
+  .week.hasbars .wk { grid-row: auto; }
+  .bars { grid-column: 1 / -1; grid-row: auto; display: flex; flex-wrap: wrap; gap: 4px; }
+  .pbar { border-radius: 6px !important; }
+}
+/* the class page: two parts, each a tinted band with its name large (as the Bridge's zones) */
+.part { margin: 22px 0; padding: 18px 20px 16px; border-radius: 14px; border: 1px solid var(--rule); background: var(--paper); }
+.part.ideas { border-top: 5px solid var(--u, var(--accent)); }
+.part.proj { border-top: 5px solid var(--ink); background: var(--gap); }
+.part-k { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 15px; color: var(--muted); max-width: none; }
+.part-k b { font: 600 30px/1.1 var(--serif, inherit); letter-spacing: -.01em; color: var(--ink); }
+.part-n { font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.part h3 { margin: 16px 0 4px; font-size: 16px; }
+.part.proj .blk { background: var(--paper); border-left-color: var(--ink); }
+.part .blk.step { padding: 8px 14px; } .part .blk.step b { font-size: 16.5px; }
+.part .blk.none b { font-size: 16.5px; font-weight: 600; }
+/* project pages */
+.projpage header.lab { border-top: 6px solid var(--p); padding-top: 14px; }
+.ptl { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ptl li { display: grid; grid-template-columns: 150px 100px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 8px 12px; border-radius: 8px; background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--p); }
+.ptl-d { font: 600 13px var(--mono); } .ptl-m { font-weight: 650; }
+@media (max-width: 620px) { .ptl li { grid-template-columns: 1fr; gap: 0; } }
+.projlist { list-style: none; padding: 0; display: grid; gap: 10px; }
+.projlist li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 8px; background: var(--paper); border: 1px solid var(--rule); border-left: 5px solid var(--p); }
+.projlist b { font-size: 18px; } .pl-d { font: 600 12.5px var(--mono); color: var(--muted); } .pl-a { color: var(--muted); }

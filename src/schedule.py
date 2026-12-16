@@ -34,21 +34,21 @@ TUTH = dict(id='s1', term='Spring 2027', time='2:30 p.m.', dates=_tuth(_D.date(2
   ([('lec', 'Races across the sky', 'The solar and the sidereal day'), ('sky', 'Your first telescope images', 'Measure Jupiter and the Moon')], [4, 5]),
   ([('lec', 'Phases of the Moon', 'Drawing day'), ('act', 'The Moon’s motion: two kinds of month', 'Planetarium, 15 minutes')], [6, 7]),
   ([('lec', 'Seasons and the Sun’s path', ''), ('out', 'Noon project: build the pinhole gnomon', 'Outside; the lunchtime rota is set')], [8, 'day-noon']),
-  ([('lec', 'Eclipses', ''), ('lec', 'Precession, and your Moon images so far', '')], [9, 10]),
+  ([('lec', 'Eclipses', ''), ('lec', 'Precession', ''), ('sky', 'Your Moon images so far', '')], [9, 10]),
   ([('lec', 'The ancient distance ladder', ''), ('lab', 'How big is the Earth?', 'Planetarium lab (Eratosthenes)')], [11, 12]),
   ([('lec', 'Angles and the small-angle rule', ''), ('lab', 'The Earth’s shadow: the Moon’s size and distance', 'Planetarium lab, then your own image')], [14, 13, 15]),
-  ([('sky', 'Does the Moon change size?', 'The class’s first month of Moon images'), ('lec', 'Aristarchus and the half Moon', '')], [15, 16]),
+  ([('lec', 'Aristarchus and the half Moon', ''), ('sky', 'Does the Moon change size?', 'The class’s first month of Moon images')], [15, 16]),
   ([('lec', 'The year, the tilt and the oval orbit', ''), ('act', 'Noon project: first look', 'Longitude from noon times; the Sun’s climb')], [17, 18, 'day-sun-climb']),
   ([('lec', 'The wanderers: Ptolemy and Copernicus', ''), ('lab', 'The wandering planets', 'Planetarium lab, with the class’s Mars and Jupiter marks')], [19, 20]),
   ([('lec', 'Venus and Galileo', 'Predict Venus in the planetarium'), ('flex', 'Flex block', 'Practice questions on the first half if not needed')], [21]),
-  ([('sky', 'Your Venus images', 'Seven weeks of Venus'), ('lec', 'Kepler’s laws', '')], [22, 23]),
+  ([('lec', 'Kepler’s laws', ''), ('sky', 'Your Venus images', 'Seven weeks of Venus')], [22, 23]),
   ([('lab', 'Kepler’s triangulation of Mars', 'Planetarium lab'), ('act', 'Spring-break Eratosthenes: the results', '')], [24, 'day-eratosthenes']),
   ([('lec', 'Newton’s gravity and the ratio method', ''), ('flex', 'Flex block', 'Practice in pairs if not needed')], [25]),
   ([('lec', 'Kepler’s third law weighs the Sun', ''), ('rev', 'Midterm review', '')], [26, 27]),
   ([('test', 'Midterm exam', 'The full 80 minutes')], [28]),
-  ([('sky', 'Weighing Jupiter with your 14 nights', ''), ('lec', 'Matter in motion', 'Observing project begins: groups form and choose something the class has not observed')], [30, 29]),
-  ([('lec', 'Tides, and the Moon project’s second look', ''), ('lec', 'How big is the solar system? The astronomical unit', '')], [31, 32]),
-  ([('sky', 'The astronomical unit in km from your asteroid', 'Chile and North America'), ('act', 'The whole ladder so far, in one picture', 'Observing project: groups send their image requests today')], [33]),
+  ([('lec', 'Matter in motion', ''), ('sky', 'Weighing Jupiter with your 14 nights', '')], [30, 29]),
+  ([('lec', 'Tides', ''), ('lec', 'How big is the solar system? The astronomical unit', ''), ('sky', 'The Moon project’s second look', 'Two months of Moon images')], [31, 32]),
+  ([('act', 'The whole ladder so far, in one picture', ''), ('sky', 'The astronomical unit in km from your asteroid', 'Chile and North America')], [33]),
   ([('lec', 'A tour of the solar system', ''), ('lec', 'How the solar system formed', '')], [34, 35]),
   ([('lec', 'The terrestrial planets', ''), ('act', 'Observing project: work time', 'Check the images that have come back; ask again if needed')], [36]),
   ([('lec', 'The giant planets and their moons', ''), ('flex', 'Flex block', 'An activity on the giant planets if not needed')], [37]),
@@ -59,6 +59,57 @@ TUTH = dict(id='s1', term='Spring 2027', time='2:30 p.m.', dates=_tuth(_D.date(2
   ([('rev', 'Review for the final', '')], [41]),
 ])
 assert len(TUTH['classes']) == len(TUTH['dates']) == 28 and TUTH['dates'][16].isoformat() == '2027-03-30' and TUTH['dates'][-1].isoformat() == '2027-05-06'
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The two parts of a class (Seth, 2026-12-16): "Today's ideas" first (about 35 minutes: the day's own topic, fed by the
+# Bridge), then "Project time" (about 40 minutes: hands-on work, on a long project when one has a step that day, else a
+# one-day lab). A class's blocks are in that order; IDEAS says how many of them are Today's ideas (default 1). A test
+# is the whole class.
+IDEAS = {4: 2, 6: 2, 16: 2, 19: 2, 21: 2, 26: 0, 27: 0, 28: 1}
+MINUTES = ('about 35 minutes', 'about 40 minutes')
+
+# The long projects: the bars over the calendar, each with its own page (project/<id>.html). First drawn 2026-12-16 from
+# the blocks above and the lab guides' dates (my reading; Seth to adjust).
+#   kind   'scope' a telescope project (requests, waiting, measuring), 'day' done by eye or in daylight (a thin bar)
+#   guides lab ids whose guides belong to it
+#   steps  (class, mark, what happens, block): block is the index of that class's block the step is (None: a short step
+#          with no block of its own, such as sending a request). The bar runs from the first step to the last.
+PROJECTS = [
+  dict(id='first-images', title='Your first telescope images', short='First images', kind='scope', guides=['skynet-first-images'],
+       about='You ask a robotic telescope for pictures of Jupiter, Venus and the Moon, watch the requests, and a week later measure what came back.',
+       steps=[(1, 'Request', 'Set up your Skynet account and ask for your first images', 1), (2, 'Check', 'Look at your observation pages: has anything come back?', None),
+              (3, 'Measure', 'Measure Jupiter and the Moon in your own images', 1)]),
+  dict(id='moon', title='The Moon project: does the Moon change size?', short='Moon project', kind='scope', guides=['skynet-moon-size'],
+       about='Two months of Moon images, shared out between the groups. The class measures the Moon’s width night after night and asks whether it changes.',
+       steps=[(1, 'Request', 'One member of each group asks for the first Moon', None), (6, 'Check', 'Your Moon images so far', 2),
+              (9, 'Measure', 'The class’s first month of Moon images', 1), (19, 'Wrap up', 'The second look: two months of Moon images', 2)]),
+  dict(id='venus', title='Venus, every two weeks', short='Venus', kind='scope', guides=['skynet-venus-phases'],
+       about='You ask for Venus every two weeks for seven weeks, then see how its shape and size changed.',
+       steps=[(1, 'Request', 'Your first Venus request', None), (5, 'Request', 'Ask for Venus again', None), (9, 'Request', 'Ask for Venus again', None),
+              (12, 'Request', 'The last Venus request, before the break', None), (13, 'Measure', 'Seven weeks of Venus: measure your images', 1)]),
+  dict(id='noon', title='The noon project', short='Noon project', kind='day', guides=['day-noon', 'day-sun-climb', 'day-latitude'],
+       about='With a pinhole gnomon the class marks the Sun at local noon, day after day, on a lunchtime rota. The marks give our longitude, the Sun’s climb through the spring, the Earth’s tilt and our latitude.',
+       steps=[(5, 'Start', 'Build the pinhole gnomon; the lunchtime rota is set', 1), (10, 'First look', 'Longitude from noon times; the Sun’s climb', 1),
+              (26, 'Wrap up', 'Tilt and latitude from the whole term’s marks', 0)]),
+  dict(id='eratosthenes', title='Spring-break Eratosthenes', short='Spring-break Eratosthenes', kind='day', guides=['day-eratosthenes'],
+       about='Over spring break each of you measures the Sun’s noon shadow wherever you are. Together the measurements give the size of the Earth.',
+       steps=[(12, 'Start', 'What to measure over the break', None), (14, 'Results', 'The class’s measurements, together', 1)]),
+  dict(id='jupiter-moons', title='Jupiter’s moons: 14 nights', short='Jupiter’s moons', kind='scope', guides=['skynet-jupiter-moons'],
+       about='One picture of Jupiter a night for two weeks. The moons’ back-and-forth gives their periods, and with them the mass of Jupiter.',
+       steps=[(13, 'Request', 'One picture a night for two weeks', None), (15, 'Check', 'Log what has come back', None), (16, 'Check', 'Log what has come back', None),
+              (18, 'Measure', 'Weighing Jupiter with your 14 nights', 1)]),
+  dict(id='asteroid', title='The astronomical unit from an asteroid', short='Asteroid parallax', kind='scope', guides=['skynet-asteroid-parallax'],
+       about='The same asteroid photographed on the same night from Chile and from North America sits in slightly different places among the stars. That shift gives the astronomical unit in kilometers.',
+       steps=[(19, 'Request', 'Ask for the asteroid from both sites, for the same night', None), (20, 'Measure', 'The astronomical unit in km from your asteroid', 1)]),
+  dict(id='observing', title='The observing project', short='Observing project', kind='scope', guides=['skynet-observing-project'],
+       about='Each group observes something the class has not observed, and presents its image, how it was edited, what was measured in it, and its history and the people involved.',
+       steps=[(18, 'Start', 'Groups form and choose something the class has not observed', None), (20, 'Request', 'Groups send their image requests', None),
+              (22, 'Work time', 'Check the images that have come back; ask again if needed', 1), (24, 'Work time', 'Edit your image and measure something in it', 1),
+              (25, 'Work time', 'The history: who observed it first, and who was involved', 1), (26, 'Work time', 'Put the presentation together', 1),
+              (27, 'Present', 'Each group presents', 0)]),
+]
+for _p in PROJECTS:
+    for _n, _m, _t, _b in _p['steps']: assert _b is None or _b < len(TUTH['classes'][_n - 1][0]), (_p['id'], _n)
 
 # The calendar's units: runs of classes on one theme, each its own color (my grouping of the approved map, 2026-12-15;
 # change freely). (first class, last class, name)
