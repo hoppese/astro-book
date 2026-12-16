@@ -82,11 +82,13 @@ def head(title, desc, depth=1, css=(), body_class='', math=False):
             f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{FONTS}{links}{MATHJAX if math else ""}</head>'
             f'<body{f" class={chr(34)}{body_class}{chr(34)}" if body_class else ""}>')
 
-NAV = [('calendar', 'Calendar', ''), ('bridges', 'Bridges', 'bridge/index.html'), ('labs', 'Labs', 'labs/index.html'), ('projects', 'Projects', 'project/index.html'),
+NAV = [('calendar', 'Calendar', ''), ('bridges', 'Bridges', 'bridge/index.html'), ('projects', 'Projects', 'project/index.html'),
        ('book', 'Book', 'book/index.html'), ('sprints', 'Sprints', 'sprints/index.html')]
 
 def topbar(depth, active=''):
-    """The flat bar on every page: Calendar · Bridges · Labs · Book · Sprints · Planetarium (no breadcrumbs)."""
+    """The flat bar on every page: Calendar · Bridges · Projects · Book · Sprints · Planetarium (no breadcrumbs). No Labs tab since
+    2026-12-16 (Seth: "it's all in the bridges"): activities are reached from their class page and Bridge, project guides from
+    the project's page."""
     up = '../' * depth
     a = lambda k, t, h: f'<a href="{(up + h) or "./"}"' + (' aria-current="page"' if k == active else '') + f'>{t}</a>'
     return ('<nav class="band topnav" aria-label="Course"><div class="in">'

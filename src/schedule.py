@@ -1,5 +1,5 @@
 """The PHYS 115 schedule for Spring 2027: Tuesday and Thursday, 2:30 to 3:50 p.m., 28 classes. THE LIVE SCHEDULE: the
-calendar (index.html), the class pages (class/), the Bridges (bridge/) and the Labs page are all built from it.
+calendar (index.html), the class pages (class/), the Bridges (bridge/) and the project pages (project/) are all built from it.
 Moved here from astro-labs planetarium/tools/guide/course_data.py on 2026-12-15.
 """
 import datetime as _D
@@ -30,19 +30,19 @@ def _tuth(a, n, off):
 TUTH = dict(id='s1', term='Spring 2027', time='2:30 p.m.', dates=_tuth(_D.date(2027, 1, 26), 28, {'2027-03-09', '2027-03-11'}),
             breaks={'2027-03-09': 'Spring break (Mar 6-14)'}, classes=[
   ([('lec', 'Welcome: how far away is everything?', 'Powers of ten and ratios'), ('sky', 'Skynet accounts and your first image requests', 'Your first telescope images, part A')], [1, 5]),
-  ([('lec', 'The celestial sphere', ''), ('lab', 'Where on Earth are you?', 'Planetarium lab: latitude from the pole star')], [2, 3]),
+  ([('lec', 'The celestial sphere', ''), ('lab', 'Where on Earth are you?', 'Latitude from the pole star')], [2, 3]),
   ([('lec', 'Races across the sky', 'The solar and the sidereal day'), ('sky', 'Your first telescope images', 'Measure Jupiter and the Moon')], [4, 5]),
   ([('lec', 'Phases of the Moon', 'Drawing day'), ('act', 'The Moon’s motion: two kinds of month', 'Planetarium, 15 minutes')], [6, 7]),
   ([('lec', 'Seasons and the Sun’s path', ''), ('out', 'Noon project: build the pinhole gnomon', 'Outside; the lunchtime rota is set')], [8, 'day-noon']),
   ([('lec', 'Eclipses', ''), ('lec', 'Precession', ''), ('sky', 'Your Moon images so far', '')], [9, 10]),
-  ([('lec', 'The ancient distance ladder', ''), ('lab', 'How big is the Earth?', 'Planetarium lab (Eratosthenes)')], [11, 12]),
-  ([('lec', 'Angles and the small-angle rule', ''), ('lab', 'The Earth’s shadow: the Moon’s size and distance', 'Planetarium lab, then your own image')], [14, 13, 15]),
+  ([('lec', 'The ancient distance ladder', ''), ('lab', 'How big is the Earth?', 'Eratosthenes’ measurement')], [11, 12]),
+  ([('lec', 'Angles and the small-angle rule', ''), ('lab', 'The Earth’s shadow: the Moon’s size and distance', 'Then your own Moon image')], [14, 13, 15]),
   ([('lec', 'Aristarchus and the half Moon', ''), ('sky', 'Does the Moon change size?', 'The class’s first month of Moon images')], [15, 16]),
   ([('lec', 'The year, the tilt and the oval orbit', ''), ('act', 'Noon project: first look', 'Longitude from noon times; the Sun’s climb')], [17, 18, 'day-sun-climb']),
-  ([('lec', 'The wanderers: Ptolemy and Copernicus', ''), ('lab', 'The wandering planets', 'Planetarium lab, with the class’s Mars and Jupiter marks')], [19, 20]),
+  ([('lec', 'The wanderers: Ptolemy and Copernicus', ''), ('lab', 'The wandering planets', 'With the class’s Mars and Jupiter marks')], [19, 20]),
   ([('lec', 'Venus and Galileo', 'Predict Venus in the planetarium'), ('flex', 'Flex block', 'Practice questions on the first half if not needed')], [21]),
   ([('lec', 'Kepler’s laws', ''), ('sky', 'Your Venus images', 'Seven weeks of Venus')], [22, 23]),
-  ([('lab', 'Kepler’s triangulation of Mars', 'Planetarium lab'), ('act', 'Spring-break Eratosthenes: the results', '')], [24, 'day-eratosthenes']),
+  ([('lab', 'Kepler’s triangulation of Mars', ''), ('act', 'Spring-break Eratosthenes: the results', '')], [24, 'day-eratosthenes']),
   ([('lec', 'Newton’s gravity and the ratio method', ''), ('flex', 'Flex block', 'Practice in pairs if not needed')], [25]),
   ([('lec', 'Kepler’s third law weighs the Sun', ''), ('rev', 'Midterm review', '')], [26, 27]),
   ([('test', 'Midterm exam', 'The full 80 minutes')], [28]),
@@ -63,7 +63,7 @@ assert len(TUTH['classes']) == len(TUTH['dates']) == 28 and TUTH['dates'][16].is
 # ---------------------------------------------------------------------------------------------------------------------
 # The two parts of a class (Seth, 2026-12-16): "Today's ideas" first (about 35 minutes: the day's own topic, fed by the
 # Bridge), then "Project time" (about 40 minutes: hands-on work, on a long project when one has a step that day, else a
-# one-day lab). A class's blocks are in that order; IDEAS says how many of them are Today's ideas (default 1). A test
+# one-sitting activity). A class's blocks are in that order; IDEAS says how many of them are Today's ideas (default 1). A test
 # is the whole class.
 IDEAS = {4: 2, 6: 2, 16: 2, 19: 2, 21: 2, 26: 0, 27: 0, 28: 1}
 MINUTES = ('about 35 minutes', 'about 40 minutes')
@@ -124,5 +124,5 @@ assert UNITS[0][0] == 1 and UNITS[-1][1] == len(TUTH['classes']) and all(a[1] + 
 
 # Labs the old plan had that are NOT part of Spring 2027 (Seth, 2026-12-15): the color pictures from red, green and blue
 # images wait for Spring 2028. This term every science image is black and white; a project group that wants a color
-# picture can learn to make one as part of its project. Left out of the class pages, the Labs page and the master calendar.
+# picture can learn to make one as part of its project. Left out of the class pages and the master calendar.
 NOT_THIS_TERM = {'skynet-color-images'}

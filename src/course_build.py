@@ -4,10 +4,9 @@
                       beside the calendar (under the week on a phone) with an Open button to the class page; a Bridge chip
                       goes straight to that Bridge. Without JavaScript every class is a plain link to its page.
   class/s1-NN.html    one page per class, lighter than a Bridge: what the class is about, the two blocks, what to bring, the
-                      links needed in class (lab guides, sims, the planetarium) and the Bridges before and after it. A
+                      links needed in class (activity and project guides, sims, the planetarium) and the Bridges before and after it. A
                       hand-written pages/class/s1-NN.html (any HTML: links, a note), when there is one, fills the marked
                       "More links" place.
-  labs/index.html     the lab guides, by the class they belong to (the guides themselves stay in astro-labs).
   sprints/index.html  the astronomy games for the Weekly Sprint, with Play links and this week's Sprint line.
 The old Monday/Wednesday/Friday plan (mwf_plan.py) is read only for what each class draws on: its labs and the book chapter.
 The lesson plans stay in astro-labs, unlinked from student pages.
@@ -24,7 +23,7 @@ C, D = TUTH['classes'], TUTH['dates']
 N = len(C)
 OLD = SEMESTERS[0]['days']
 CH_OF_DAY = {d: c for c in CHAPTERS if c['sem'] == 's1' for d in c['days']}
-KIND = {'lec': 'Talk', 'lab': 'Planetarium lab', 'sky': 'Your telescope images', 'act': 'Activity', 'out': 'Outside',
+KIND = {'lec': 'Talk', 'lab': 'Planetarium activity', 'sky': 'Your telescope images', 'act': 'Activity', 'out': 'Outside',
         'flex': 'Flex time', 'test': 'Exam', 'rev': 'Review'}
 TIME = '2:30 to 3:50 p.m.'
 
@@ -36,6 +35,7 @@ def bridge_written(k): return os.path.exists(os.path.join(S.PAGES, 'bridge', f's
 
 # ------------------------------------------------------------------ the two parts of a class, and the long projects
 MARK_DONE = {'Check'}
+ACT_H = lambda il: 'Today’s activity' if len(il) == 1 else 'Today’s activities'
 def parts_of(n):
     """(Today's ideas blocks, Project time blocks): a test is all one part (returned as ideas)."""
     blocks = C[n - 1][0]
@@ -112,8 +112,11 @@ def class_pages():
             o += ('<div class="part ideas" id="ideas"><p class="part-k">'
                   + ('<b>In class</b>' if whole else f'<span class="part-n">Part 1</span><b>Today’s ideas</b><span>{MINUTES[0] if proj or steps else "the whole class"}</span>') + '</p><ol class="blocks">')
             o += ''.join(blk(*x) for x in ideas) + '</ol>'
+            # the day's activities (one sitting in the planetarium or a sim): listed in the part whose block is the activity
+            # (Project time when the planetarium block is there, else here). Students never see the word "lab".
             il = [l for l in labs if l not in PROJ_LABS]
-            if il: o += '<h3>Lab guides</h3><ul class="links">' + ''.join(lab_item(l) for l in il) + '</ul>'
+            act_here = not any(k == 'lab' for k, _, _ in proj) or whole
+            if il and act_here: o += f'<h3>{ACT_H(il)}</h3><ul class="links">' + ''.join(lab_item(l) for l in il) + '</ul>'
             if sims: o += '<h3>Sims</h3><ul class="links">' + ''.join(f'<li><a href="{esc(S.sim_url(s))}" target="_blank" rel="noopener">{esc(SIMS.get(s, s))} ↗</a></li>' for s in sims) + '</ul>'
             o += f'<h3>The planetarium</h3><ul class="links"><li><a href="{esc(S.planetarium())}" target="_blank" rel="noopener">Open the planetarium ↗</a></li></ul>'
             if chs: o += '<h3>Background reading</h3><ul class="links">' + ''.join(f'<li><a href="../book/{c["id"]}.html">{esc(c["title"])}</a> (the book)</li>' for c in chs) + '</ul>'
@@ -138,7 +141,9 @@ def class_pages():
             for p, st in steps:
                 for l in proj_guides(p):
                     if l not in pl and S.lab_guide(l): pl.append(l)
-            if pl: o += '<h3>Guides</h3><ul class="links">' + ''.join(lab_item(l) for l in pl) + '</ul>'
+            if pl: o += '<h3>Project guides</h3><ul class="links">' + ''.join(lab_item(l) for l in pl) + '</ul>'
+            il = [l for l in labs if l not in PROJ_LABS]
+            if il and any(k == 'lab' for k, _, _ in proj): o += f'<h3>{ACT_H(il)}</h3><ul class="links">' + ''.join(lab_item(l) for l in il) + '</ul>'
             also = [p for p in running(n) if p['id'] not in shown]
             if also:
                 o += '<h3>Also running</h3><ul class="links running">' + ''.join(
@@ -290,20 +295,7 @@ CAL_JS = r'''<script>
 })();
 </script>'''
 
-# ------------------------------------------------------------------ Labs and Sprints
-def labs_page():
-    o = S.head('Labs · PHYS 115', 'The lab guides of PHYS 115, by the class they belong to.', 1, css=('site.css',), body_class='listpage') + S.topbar(1, 'labs')
-    o += ('<div class="wrap one"><header class="lab"><div class="eyebrow">PHYS 115 · Spring 2027</div><h1>Labs</h1>'
-          '<p class="lede">The guide for each lab, by the class it belongs to. Each Bridge before a lab links its guide too.</p></header><main><ol class="labclasses">')
-    for n in range(1, N + 1):
-        labs = [l for l in labs_of(n) if S.lab_guide(l)]
-        if not labs: continue
-        o += (f'<li><p class="lc-h"><a href="../class/s1-{n:02d}.html"><b>Class {n}</b> <span>{S.short(D[n - 1])}</span></a> {esc(title_of(C[n - 1][0]))}</p>'
-              f'<ul class="links">' + ''.join(lab_item(l) for l in labs) + '</ul></li>')
-    o += (f'</ol><p class="allguides">Every lab guide, including the second semester’s, is in <a href="{esc(S.GUIDE_INDEX)}">the planetarium’s list of lab guides</a>.</p>'
-          '</main></div></body></html>\n')
-    S.write('labs/index.html', o)
-
+# ------------------------------------------------------------------ Sprints
 def sprints_page():
     o = S.head('Sprints · PHYS 115', 'The astronomy games of the Weekly Sprint.', 1, css=('site.css',), body_class='listpage') + S.topbar(1, 'sprints')
     o += ('<div class="wrap one"><header class="lab"><div class="eyebrow">PHYS 115 · Spring 2027</div><h1>Sprints</h1>'
@@ -340,13 +332,13 @@ def project_pages():
         a, b = span(p)
         o += (f'<li class="p{PCOL[p["id"]]} {p["kind"]}"><a href="{p["id"]}.html"><b>{esc(p["title"])}</b></a><span class="pl-d">{S.short(D[a - 1])} to {S.short(D[b - 1])} · classes {a} to {b}</span>'
               f'<span class="pl-a">{esc(p["about"])}</span></li>')
-    o += '</ul></main></div></body></html>\n'
+    o += (f'</ul><p class="allguides">Every guide, the activities’ too, is in <a href="{esc(S.GUIDE_INDEX)}">the planetarium’s list of guides</a>.</p>'
+          '</main></div></body></html>\n')
     S.write('project/index.html', o)
 
 def build():
     calendar()
     project_pages()
     extra = class_pages()
-    labs_page()
     sprints_page()
     return extra

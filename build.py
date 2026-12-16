@@ -6,7 +6,7 @@
   class/              a page for each of the 28 classes  src/course_build.py (+ pages/class/s1-NN.html when written)
   bridge/             the 27 Bridges and their list      src/bridge_build.py, from pages/bridge/
   book/               the book's chapters and index     src/book_build.py, from pages/book/
-  labs/, sprints/     the Labs and Sprints pages         src/course_build.py
+  project/, sprints/  the Projects and Sprints pages     src/course_build.py (no Labs page since 2026-12-16)
 Everything is written in place: GitHub Pages serves this folder (branch main, the root) as https://hoppese.github.io/astro-book/.
 Links into astro-labs (the planetarium, its lab guides, the sims) use /astro-labs/... (see src/common.py; preview with
 python3 tools/preview.py). Then run python3 tools/linkcheck.py.
@@ -23,5 +23,5 @@ print(f'bridges: {n} pages, {w} written; the rest are outlines')
 w = book_build.build(SRC)
 print(f'book: {len(book_build.CHAPTERS)} chapters, {w} written')
 extra = course_build.build()
-print(f'calendar, {course_build.N} class pages ({extra} with a hand-written part), labs, sprints')
+print(f'calendar, {course_build.N} class pages ({extra} with a hand-written part), projects, sprints')
 print(f'links into astro-labs: {common.LABS} (lab list from {"astro-labs" if os.path.exists(os.path.join(common.LABS_DIR, "planetarium", "guide", "labs.json")) else "src/labs.json"})')

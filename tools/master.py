@@ -97,7 +97,7 @@ tr.brk td{{text-align:center;font-style:italic;color:var(--soft)}}
 <p class="sub">Private (intro-astronomy). Built by astro-book/tools/master.py from astro-book/src/schedule.py; rebuild after changing the schedule.
 Tuesdays and Thursdays, 2:30 to 3:50 p.m. Flex blocks: classes {", ".join(map(str, flex))}. Midterm: class 17 ({S.short(D[16])}).
 Public calendar: <a href="{book("")}">{book("")}</a>.</p>
-<table><thead><tr><th>Class</th><th>Blocks</th><th>Draws on (old MWF lesson plans, homework, notes)</th><th>Lab guides and hand-ins</th><th>Bridge after it</th></tr></thead><tbody>
+<table><thead><tr><th>Class</th><th>Blocks</th><th>Draws on (old MWF lesson plans, homework, notes)</th><th>Guides and hand-ins</th><th>Bridge after it</th></tr></thead><tbody>
 {rows}</tbody></table></body></html>
 '''
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
