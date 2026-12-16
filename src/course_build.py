@@ -131,10 +131,8 @@ def calendar():
     o = S.head('PHYS 115 · Spring 2027 calendar', 'PHYS 115, Encounters with the Cosmos: the Spring 2027 calendar, with a page for every class and a Bridge between each pair of classes.',
                0, css=('site.css',), body_class='cal') + S.topbar(0, 'calendar')
     o += ('<div class="cal-wrap"><header class="cal-head"><h1>PHYS 115 <span class="soft">· Spring 2027</span></h1>'
-          f'<p class="sub">{S.COURSE_NAME} · Tuesdays and Thursdays, {TIME}</p><p class="legend">'
-          + ''.join(f'<span class="lg u{i}"><i></i>{esc(u[2])}</span>' for i, u in enumerate(UNITS))
-          + '<span class="lg test"><i></i>Exam</span><span class="lg br"><i></i>Bridge: the page between two classes</span></p>'
-          '<p class="hint">Choose a class for a summary of it; a Bridge opens straight away.</p></header><div class="cal-grid"><div class="weeks" id="weeks">')
+          f'<p class="sub">{S.COURSE_NAME} · Tuesdays and Thursdays, {TIME}</p>'
+          '</header><div class="cal-grid"><div class="weeks" id="weeks">')
     W = weeks()
     for wi, w in enumerate(W, 1):
         d0 = D[w[0] - 1]
