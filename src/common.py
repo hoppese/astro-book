@@ -162,3 +162,5 @@ def dig_layout(body, where):
 WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 def day(d): return f'{WD[d.weekday()]}, {d.strftime("%B")} {d.day}'
 def short(d): return f'{WD[d.weekday()][:3]} {d.strftime("%b")} {d.day}'
+
+from glossary import glossary, WARN as GLOSSARY_WARN, COUNT as GLOSSARY_COUNT    # clickable terms (src/glossary.py)

@@ -214,7 +214,7 @@ def build(here):
               f'<p class="lede">{esc(c["lede"])}</p>' + (f'<p class="bk-q"><b>The big question</b> {esc(q)}</p>' if q else '') + '</header>')
         o += '<nav class="toc" aria-label="On this page"><b>On this page</b><ol>' + ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc) + '</ol></nav>'
         o += f'<main>{body}<p class="daynav">{nav}</p></main></div>{js}</body></html>\n'
-        open(os.path.join(out, c['id'] + '.html'), 'w', encoding='utf8').write(o)
+        open(os.path.join(out, c['id'] + '.html'), 'w', encoding='utf8').write(S.glossary(o, 'book ' + c['id']))
 
     # the index
     o = page_head('Book · PHYS 115', 'The chapters of PHYS 115, with interactive figures, the planetarium labs and the sims.') + band

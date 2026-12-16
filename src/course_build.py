@@ -106,7 +106,7 @@ def class_pages():
         nav = ((f'<a href="s1-{n - 1:02d}.html">‹ Class {n - 1}</a>' if n > 1 else '<span></span>') + f'<a href="../index.html#c{n}">Calendar</a>'
                + (f'<a href="s1-{n + 1:02d}.html">Class {n + 1} ›</a>' if n < N else '<span></span>'))
         o += f'<p class="daynav">{nav}</p></main></div></body></html>\n'
-        S.write(f'class/s1-{n:02d}.html', o)
+        S.write(f'class/s1-{n:02d}.html', S.glossary(o, f'class {n}'))
     return extra
 
 # ------------------------------------------------------------------ the calendar
