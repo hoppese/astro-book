@@ -14,7 +14,7 @@ The lesson plans stay in astro-labs, unlinked from student pages.
 """
 import html, json, os, re
 import common as S
-from schedule import TUTH, UNITS, FINAL, BRING
+from schedule import TUTH, UNITS, FINAL, BRING, NOT_THIS_TERM
 from mwf_plan import SEMESTERS
 from book_data import CHAPTERS, SIMS
 import bridge_build
@@ -40,7 +40,7 @@ def labs_of(n):
     for x in C[n - 1][1]:
         ids = OLD[x - 1][4] if isinstance(x, int) else [x]
         for l in ids:
-            if not l.startswith('new:') and l not in out: out.append(l)
+            if not l.startswith('new:') and l not in out and l not in NOT_THIS_TERM: out.append(l)
     return out
 
 def chapters_of(n):

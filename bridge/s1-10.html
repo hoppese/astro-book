@@ -16,7 +16,7 @@
       <li>Pull the made-up tilt to zero, then the made-up oval to zero. Which part of the figure does each one make?</li>
     </ol>
   </div>
-  <p><b>The noon project:</b> what to hand in is at the end of <a href="/astro-labs/planetarium/guide/day-noon.html#handin">the noon guide</a>.</p>
+  <p><b>The noon project:</b> the board stays out and the class keeps marking it. Nothing to upload yet: the write-up comes at the wrap-up in April (<a href="/astro-labs/planetarium/guide/day-noon.html">the noon guide</a>).</p>
   <a class="txt" href="../book/seasons.html"><span class="dig-k">The book</span> <span class="dig-t">Seasons and the year</span></a>
   <p class="moodle-note">In Moodle, the <b>Practice questions</b> are on the tilt, the oval orbit, and noon and longitude, with made-up numbers.</p>
 </section>
@@ -31,13 +31,11 @@
     <li>The <b>synodic period</b> is the time from one line-up with the Sun to the next, for example from one opposition to the next.</li>
   </ul>
   <figure class="card vidf vid-todo"><div class="card-head"><b>▶ Why Mars goes backward (Seth, 3 minutes or less)</b></div><div class="slot"><span>Video to come</span></div></figure>
-  <div class="hw-try"><b>Try it in the Retrograde Motion sim (not graded)</b>
-    <ol class="hw-steps">
-      <li><a href="/astro-labs/retrograde-motion/" target="_blank" rel="noopener">Open the sim</a>. With <b>Mars</b> chosen and all three boxes ticked, press <b>▶ Play</b>.</li>
-      <li>Watch the sky strip (bottom). When <b>apparent motion</b> in Results says retrograde, where is the Earth compared with Mars in the top view?</li>
-      <li>Does Mars ever stop or turn around in its own orbit?</li>
-    </ol>
-  </div>
+  <div class="sim-pair"><figure class="card simf" data-src="/astro-labs/retrograde-motion/" data-title="Retrograde Motion" style="--h:760px"><div class="slot"><button type="button" class="load">Load Retrograde Motion</button></div></figure><div class="sim-steps"><b class="dig-k">Try this</b><ol>
+    <li>With <b>Mars</b> chosen and all three boxes ticked, press <b>▶ Play</b>.</li>
+    <li>Watch the sky strip (bottom). When <b>apparent motion</b> in Results says retrograde, where is the Earth compared with Mars in the top view?</li>
+    <li>Does Mars ever stop or turn around in its own orbit?</li>
+  </ol></div></div>
   <div class="dig-pair"><details class="dig"><summary><span class="dig-k">Dig deeper</span> <span class="dig-t">Retrograde motion, live</span></summary><div class="dig-body">
     <p>Mars and Jupiter are both in their backward stretch now, moving west among the stars of Leo. Compare your marks from week to week.</p>
   </div></details><p><b>The lab:</b> skim <a href="/astro-labs/planetarium/guide/synodic.html">the wandering-planets guide</a> up to its steps, and bring your Leo chart with your Mars and Jupiter marks.</p></div>
@@ -100,7 +98,7 @@ if ('IntersectionObserver' in window) {
 }
 </script><script>
 (function () {
-  var B = "https://board.sethhopper.com", PLAY = {"scaling": "https://hoppese.github.io/Intro-physics-sims/drills/scaling/?course=astro", "graphs": "https://hoppese.github.io/Intro-physics-sims/drills/graphs/?course=astro"}, COURSE = "astro";
+  var B = "https://board.sethhopper.com", PLAY = {"scaling": "https://hoppese.github.io/Intro-physics-sims/drills/scaling/?course=astro", "graphs": "https://hoppese.github.io/Intro-physics-sims/drills/graphs/?course=astro", "moonphases": "https://hoppese.github.io/Intro-physics-sims/drills/moonphases/?course=astro", "skymotion": "https://hoppese.github.io/Intro-physics-sims/drills/skymotion/?course=astro", "astroformulas": "https://hoppese.github.io/Intro-physics-sims/drills/astroformulas/?course=astro", "constellations": "https://hoppese.github.io/Intro-physics-sims/drills/constellations/?course=astro", "brightstars": "https://hoppese.github.io/Intro-physics-sims/drills/brightstars/?course=astro", "starhop": "https://hoppese.github.io/Intro-physics-sims/drills/starhop/?course=astro", "skyangles": "https://hoppese.github.io/Intro-physics-sims/drills/skyangles/?course=astro", "sunpath": "https://hoppese.github.io/Intro-physics-sims/drills/sunpath/?course=astro", "planets": "https://hoppese.github.io/Intro-physics-sims/drills/planets/?course=astro", "ladder": "https://hoppese.github.io/Intro-physics-sims/drills/ladder/?course=astro", "powersoften": "https://hoppese.github.io/Intro-physics-sims/drills/powersoften/?course=astro", "astroratios": "https://hoppese.github.io/Intro-physics-sims/drills/astroratios/?course=astro"}, COURSE = "astro";
   try { var q = new URLSearchParams(location.search).get('board');
     if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(q)) B = q; } catch (e) {}
   var banner = document.getElementById('sprint-banner'); if (!banner) return;

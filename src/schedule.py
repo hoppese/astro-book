@@ -70,3 +70,8 @@ FINAL = 'Final exam in exam week (May 10 to 13; the day and time are set by the 
 BRING = {'lab': 'A laptop: the planetarium runs in the browser.', 'sky': 'A laptop, and your Skynet login.',
          'out': 'Clothes for outside.', 'test': 'A pencil.', 'act': 'A laptop or tablet, if you have one.'}
 assert UNITS[0][0] == 1 and UNITS[-1][1] == len(TUTH['classes']) and all(a[1] + 1 == b[0] for a, b in zip(UNITS, UNITS[1:]))
+
+# Labs the old plan had that are NOT part of Spring 2027 (Seth, 2026-12-15): the color pictures from red, green and blue
+# images wait for Spring 2028. This term every science image is black and white; a project group that wants a color
+# picture can learn to make one as part of its project. Left out of the class pages, the Labs page and the master calendar.
+NOT_THIS_TERM = {'skynet-color-images'}
