@@ -75,8 +75,11 @@ for n in range(1, N + 1):
               f'<br><small>Due {S.short(D[n])}. Look back draws on homework {", ".join(map(str, back)) or "nothing old"}; look ahead on MWF {", ".join(map(str, ahead)) or "nothing old"}.</small>')
     else:
         br = f'<small>{esc(FINAL)}</small>'
+    # 2026-12-20: no 80-minute lesson plans are written yet; the old MWF plans are source material, written for 50 minutes
+    test = all(k == 'test' for k, _, _ in blocks)
+    plan80 = '' if test else '<div class="src"><span class="tag no">80-minute plan not written</span> <small>the old plans below are source material, written for 50-minute classes</small></div>'
     rows += (f'<tr class="u{CB.unit_of(n)}"><td class="d"><b>{n}</b><br>{S.short(d)}<br><small>{esc(u)}</small><br><a href="{book(f"class/s1-{n:02d}.html")}">class page</a></td>'
-             f'<td>{bl}</td><td>{draws or "<small>new material</small>"}</td><td>{lab or "<small>none</small>"}</td><td>{br}</td></tr>')
+             f'<td>{bl}</td><td>{plan80}{draws or "<small>new material</small>"}</td><td>{lab or "<small>none</small>"}</td><td>{br}</td></tr>')
 
 flex = [n for n in range(1, N + 1) if any(b[0] == 'flex' for b in C[n - 1][0])]
 page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -97,7 +100,7 @@ tr.brk td{{text-align:center;font-style:italic;color:var(--soft)}}
 <p class="sub">Private (intro-astronomy). Built by astro-book/tools/master.py from astro-book/src/schedule.py; rebuild after changing the schedule.
 Tuesdays and Thursdays, 2:30 to 3:50 p.m. Flex blocks: classes {", ".join(map(str, flex))}. Midterm: class 17 ({S.short(D[16])}).
 Public calendar: <a href="{book("")}">{book("")}</a>.</p>
-<table><thead><tr><th>Class</th><th>Blocks</th><th>Draws on (old MWF lesson plans, homework, notes)</th><th>Guides and hand-ins</th><th>Bridge after it</th></tr></thead><tbody>
+<table><thead><tr><th>Class</th><th>Blocks</th><th>Lesson plan; source material (old MWF lesson plans for 50-minute classes, homework, notes)</th><th>Guides and hand-ins</th><th>Bridge after it</th></tr></thead><tbody>
 {rows}</tbody></table></body></html>
 '''
 os.makedirs(os.path.dirname(OUT), exist_ok=True)

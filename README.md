@@ -20,6 +20,8 @@ What students find here, all from one flat top bar (Calendar · Bridges · Labs 
     python3 build.py              # rebuilds every page above, in place
     python3 tools/linkcheck.py    # every internal link and every /astro-labs/... link must resolve (add --labs to check astro-labs' guides too)
     python3 tools/preview.py      # http://localhost:8112/astro-book/ : this site and astro-labs side by side, as on GitHub Pages
+    python3 tools/check_tuth.py   # Spring 2027 is Tue/Thu everywhere: the map, the built pages, and astro-labs' project guides and old MWF pages
+    python3 tools/master.py       # Seth's private master calendar, written into ../intro-astronomy/schedule/master.html
 
 Commit the built pages with their sources: GitHub Pages serves exactly what is in the repository (`.nojekyll` keeps it
 from processing anything).
