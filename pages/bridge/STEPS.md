@@ -2,7 +2,8 @@
 
 Seth, 2026-12-20: "astronomy bridges will also get the staged completion", after the Physics 1 pilot (intro-physics-i
 `afterclass/`, Bridges 1 and 2, 2026-12-18). Built by `src/bridge_steps.py`; run in the browser by `pages/bridge/steps.js`
-(copied to `bridge/steps.js`). Bridges 1 to 7 are stepped; a Bridge without a `<!--CHECKS` block builds as before.
+(copied to `bridge/steps.js`). All 27 Bridges are stepped (1 to 7, 8 to 17 and 18 to 27, all on 2026-12-20); a Bridge
+without a `<!--CHECKS` block would build as before.
 
 ## What a student sees
 
@@ -51,9 +52,19 @@ One block in the Bridge source, right after the `<!--QUESTION:...-->` line:
   boxes, never inside a list or a box). A marker right after the `<h2>` names the section's first step; otherwise the
   first step is titled with the section's topic. Titles get "Practice: " or "Prep: " in front.
 - Natural cuts: the reading, then a sim or a Try it box with what follows it; a second topic in the Prep ("the noon
-  project", "your first telescope images"). Bridges 1 to 7 have 5 or 6 steps.
+  project", "your first telescope images", "your project’s requests"). Bridges have 5 steps (Bridge 4 has 6).
 - Memorize me is always the last step, and has no checks. Every other step must have at least one check (the build
   stops otherwise): join a step with nothing to do to its neighbor.
+
+## Special Bridges
+
+- **Before a test** (Bridge 16 before the midterm, Bridge 27 before the final): the Prep is test preparation only. Say
+  that the test gives a list of formulas with no labels and the constants needed; check that, the no-notes brain dump
+  ("the gaps are your study list") and how to check yourself, never the content of a test question.
+- **After a test** (Bridge 17): Practice is one line, with one check on it.
+- **Project weeks** (Bridges 18 to 26, the observing project): a project paragraph or list rides in the step of the
+  reading or sim next to it; give it a check only when it states something to remember (the targets' hours, Plan B,
+  one measurement, all the talks on one laptop), never a date or a number to copy.
 
 ## What counts as "used"
 
@@ -66,8 +77,8 @@ One block in the Bridge source, right after the `<!--QUESTION:...-->` line:
 
 ## Writing checks
 
-- About one per box or idea, not per sentence: two in the reading of a step, one per sim or Try it box. Bridges 1 to 7
-  have 6 or 7 each.
+- About one per box or idea, not per sentence: two in the reading of a step, one per sim or Try it box. Bridges have 6
+  or 7 each.
 - Close to the page's own words; short; the wrong choice a real confusion (clockwise, 1° a day, the penumbra), with a
   one-line reason that sends the reader back to the text.
 - Never give away or rehearse a graded question: no computations, no "which sets first", no numbers the Moodle

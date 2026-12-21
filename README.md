@@ -37,7 +37,7 @@ only when the repository has a GitHub remote. A page's History shows its earlier
 
 - `pages/bridge/s1-NN.html`: the written Bridges (sources), and `bridge.css`. Bridges without a source are built as short
   outlines that say plainly they are not written yet. House style is in `src/bridge_build.py`.
-- Bridges 1 to 7 are **stepped**: one step at a time, with ungraded fill-in-the-blank reading checks that unlock
+- All 27 Bridges are **stepped**: one step at a time, with ungraded fill-in-the-blank reading checks that unlock
   Continue (the graded questions stay in Moodle, untouched). The rules for writing checks and choosing steps, and what is
   saved where, are in `pages/bridge/STEPS.md`; `src/bridge_steps.py` builds them, `pages/bridge/steps.js` runs them.
   Teacher view: add `?preview=teacher` to a Bridge's address. Tests: `python3 -m unittest discover tests` and
