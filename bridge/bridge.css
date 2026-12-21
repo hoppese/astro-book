@@ -132,3 +132,89 @@ ol.blist small { color: var(--muted); white-space: nowrap; }
 .outline-note { padding: 12px 16px; border: 1px dashed var(--accent); border-radius: 10px; background: var(--accent-soft); margin: 6px 0 14px; }
 .outline-note b { display: block; font: 600 19px/1.3 var(--serif); }
 .outline-list li { margin: 5px 0; }
+/* Steps and reading checks (src/bridge_steps.py, bridge/steps.js; Seth 2026-12-20, after the Physics 1 pilot's
+   afterclass.css). Only on a stepped Bridge, and only once the script has run (body.st-on): without it every step shows. */
+:root { --st-good: #2a6741; --st-good-soft: #e3f1e7; --st-bad: #a63a2a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --st-good: #8fd0a5; --st-good-soft: #13281c; --st-bad: #f0a090; } }
+:root[data-theme="dark"] { --st-good: #8fd0a5; --st-good-soft: #13281c; --st-bad: #f0a090; }
+body.st-on .st-step:not(.st-cur) { display: none; }
+body.st-on main > section:has(> .st-step):not(:has(> .st-step.st-cur)) { display: none !important; }
+body.st-on main > nav.btoc { display: none; }
+body.st-on.bridge main > #ahead { margin-top: 0; }
+body.st-on.bridge main > #ahead::before, body.st-on.bridge main > #ahead::after { content: none; }
+body.st-on.bridge main > #memorize { margin-top: 0; }
+body.ed-on .st-nav, body.ed-on .st-foot, body.ed-on .st-fin { display: none; }
+.st-step:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.st-nav { margin: 4px 0 22px; padding: 12px 14px 10px; border: 1px solid var(--rule); border-left: 5px solid var(--accent); border-radius: 12px; background: var(--paper); }
+.st-where { margin: 0 0 8px; font-size: 16px; line-height: 1.4; }
+.st-where b { color: var(--accent); }
+.st-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.st-list li { margin: 0; }
+.st-dot { font: inherit; font-size: 15px; font-weight: 700; min-width: 40px; height: 40px; padding: 0 6px; border-radius: 99px; border: 2px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+.st-dot.done { border-color: var(--st-good); color: var(--st-good); }
+.st-dot.done::after { content: " ✓"; font-size: 12px; }
+.st-dot.cur { background: var(--accent); border-color: var(--accent); color: var(--paper); cursor: default; }
+.st-dot:disabled { opacity: .45; cursor: default; border-style: dashed; }
+.st-dot:focus-visible, .st-btn:focus-visible, .rc-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-how { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
+.st-teacher { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 14.5px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.st-teacher-say { color: var(--muted); }
+.st-btn { font: inherit; font-weight: 700; font-size: 16px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--accent); background: var(--paper); color: var(--accent); cursor: pointer; }
+.st-btn[hidden] { display: none; }
+.st-foot { margin: 28px 0 4px; padding-top: 14px; border-top: 2px solid var(--zl, var(--rule)); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.st-left { flex: 1 1 240px; margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+.st-left.ok { color: var(--st-good); font-weight: 600; }
+.st-left:empty { display: none; }
+.st-left.st-flash { animation: st-flash 1.1s ease-out; }
+@keyframes st-flash { 0%, 40% { background: var(--accent-soft); } 100% { background: transparent; } }
+.st-go { margin-left: auto; font-size: 17px; padding: 9px 20px; background: var(--accent); color: var(--paper); }
+.st-go.st-blocked { background: var(--rule); border-color: var(--rule); color: var(--muted); cursor: not-allowed; }
+.st-fin { margin: 26px 0 0; padding: 14px 16px; border: 2px solid var(--st-good); border-radius: 12px; background: var(--st-good-soft); }
+.st-fin p { margin: 4px 0; } .st-fin-h { font-size: 19px; font-weight: 700; color: var(--st-good); }
+@media (max-width: 560px) {
+  .st-foot { gap: 8px; }
+  .st-go { margin-left: 0; flex: 1 1 100%; order: 3; }
+  .st-back { order: 2; }
+  .st-left { order: 1; flex-basis: 100%; }
+  .st-dot { min-width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .st-left.st-flash { animation: none; } }
+.rc { display: block; margin: 8px 0 6px; padding: 8px 12px 9px; border: 1.5px dashed var(--accent); border-radius: 10px; background: var(--accent-soft); font-size: 16px; line-height: 1.45; font-weight: 400; }
+.rc[hidden] { display: none; }
+.knowlist .rc:not(.rc-done) { background: var(--paper); }
+.rc-head { display: block; }
+.rc-k { font-size: 12.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.rc-ng { font-size: 13px; color: var(--muted); }
+.rc-ask { display: block; margin: 4px 0 2px; }
+.rc-opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 7px 0 2px; }
+.rc-opt { font: inherit; font-size: 16px; min-height: 42px; padding: 4px 16px; border-radius: 99px; border: 1.5px solid var(--accent); background: var(--paper); color: var(--ink); cursor: pointer; text-align: left; max-width: 100%; }
+.rc-opt:hover:not(:disabled) { background: var(--bg); box-shadow: 0 0 0 2px var(--accent-soft); }
+.rc-opt.rc-no { border-color: var(--st-bad); color: var(--muted); text-decoration: line-through; cursor: default; }
+.rc-opt.rc-yes { border-color: var(--st-good); background: var(--st-good-soft); color: var(--ink); cursor: default; }
+.rc-fb { display: block; margin-top: 4px; font-size: 15px; }
+.rc-fb:empty { display: none; }
+.rc-fb.bad b { color: var(--st-bad); } .rc-fb.good { color: var(--st-good); font-weight: 600; }
+.rc.rc-done { border: 0; background: transparent; padding: 0; margin: 2px 0 4px; }
+.rc.rc-done .rc-head, .rc.rc-done .rc-opts { display: none; }
+.rc.rc-done .rc-fb { margin: 0; font-size: 14.5px; }
+.rc.rc-done.rc-try { border-left: 3px solid var(--st-good); padding-left: 10px; }
+.rc.rc-done.rc-try .rc-ask { color: var(--muted); font-size: 15px; margin: 0; }
+.rc.rc-done.rc-try .rc-opts { display: flex; margin: 3px 0; } .rc.rc-done.rc-try .rc-opt:not(.rc-yes) { display: none; }
+.rc.rc-done.rc-try .rc-opt { min-height: 0; padding: 2px 12px; font-size: 15px; }
+/* the teacher view: every choice stays, the right one green, the wrong ones struck out with their reasons */
+.rc.rc-done.rc-teacher { border: 1.5px dashed var(--st-good); padding: 6px 10px; border-radius: 10px; }
+.rc.rc-done.rc-teacher .rc-opts { display: flex; margin: 3px 0; }
+.rc.rc-done.rc-teacher .rc-opt { display: inline-block !important; min-height: 0; padding: 2px 12px; font-size: 15px; }
+.rc-why.rc-why-t { display: block; font-size: 14px; color: var(--muted); }
+.rc-why.rc-why-t::before { content: "Wrong choice: "; font-weight: 600; }
+.rc-blank { display: inline-block; min-width: 3.4em; height: 1.15em; vertical-align: -0.2em; border-bottom: 2.5px solid var(--accent); background: var(--accent-soft); border-radius: 4px 4px 0 0; }
+.rc-blank::after { content: "?"; display: block; text-align: center; font-weight: 700; color: var(--accent); line-height: 1.15em; }
+.rc-ans.rc-hide { display: none; }
+.rc-ans.rc-filled { background: var(--st-good-soft); border-radius: 4px; box-shadow: 0 0 0 2px var(--st-good-soft); }
+ol li.rc-li { list-style: none; margin-left: -1.2em; }
+@media print {
+  body.st-on .st-step { display: block !important; } body.st-on main > section { display: block !important; }
+  .st-nav, .st-foot, .rc, .rc-blank { display: none !important; }
+  .rc-ans.rc-hide { display: inline !important; }
+}

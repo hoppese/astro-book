@@ -26,12 +26,16 @@ sim or an equation (the build warns); extras in Dig deeper. Tags:
                                 sims and auto-graded questions only, and the tests are the paper work. Kept in case that changes.
   <aside class="dig" data-title="…">…</aside>   Dig deeper, as in the lab guides (build.py dig_layout): in the right
                                 margin on a wide screen, an ordinary fold on a phone.
+Stepped Bridges (Seth, 2026-12-20; Bridges 1 to 7 so far): a <!--CHECKS ... --> block and <!--STEP:title--> markers make
+the Bridge come one step at a time, with ungraded fill-in-the-blank reading checks (src/bridge_steps.py, bridge/steps.js;
+the rules are in pages/bridge/STEPS.md).
 Links to the planetarium and its lab guides are written as their public paths, "/astro-labs/planetarium/..." (common.fix_links).
 The look: guide.css (the astronomy pages' colors, fonts and dark theme) plus bridge/bridge.css (the Bridge layout; its
 source is pages/bridge/bridge.css).
 """
 import html, json, os, re, shutil
 import tags, common as S
+import bridge_steps
 from schedule import TUTH
 from mwf_plan import SEMESTERS
 from book_data import CHAPTERS, SIMS
@@ -247,23 +251,31 @@ def build(here, moodle=None):
     os.makedirs(out, exist_ok=True)
     moodle = moodle or {}
     shutil.copy(os.path.join(src_dir, 'bridge.css'), os.path.join(out, 'bridge.css'))
+    shutil.copy(os.path.join(src_dir, 'steps.js'), os.path.join(out, 'steps.js'))
     dig_layout = S.dig_layout
     def page_head(t, d): return S.head(t, d, 1, css=('bridge/bridge.css',), body_class='bridge', math=True)
     band = S.topbar(1, 'bridges')
     C, D = TUTH['classes'], TUTH['dates']
-    n_br, written, warns, wanted = len(C) - 1, 0, [], []
+    n_br, written, warns, wanted, step_report = len(C) - 1, 0, [], [], []
     old = SEMESTERS[0]['days']
     for i in range(n_br):
         k = i + 1
         (blk, srcs), (nblk, nsrcs), d, nd = C[i], C[i + 1], D[i], D[i + 1]
         src = os.path.join(src_dir, f's1-{k:02d}.html')
-        question = ''
+        question, stepped = '', None
         if os.path.exists(src):
             body = open(src, encoding='utf8').read(); written += 1
             qm = re.search(r'<!--QUESTION:(.*?)-->', body, re.S); question = qm.group(1).strip() if qm else ''
             body = re.sub(r'<!--QUESTION:.*?-->', '', body, flags=re.S)
             if body.lstrip().startswith('<!--') and not re.match(r'\s*<!--\s*(SIM|VIDEO|OPENSTAX|BOOK|WRITTEN)', body): body = body[body.index('-->') + 3:]
+            body, checks = bridge_steps.parse_checks(body, k)
             warns.extend(lint(k, body))
+            if checks:   # a stepped Bridge (pages/bridge/STEPS.md): the checks into the text, then the steps
+                body = bridge_steps.place_checks(body, checks, k)
+                body, titles = bridge_steps.make_steps(body, k)
+                stepped = (len(titles), len(checks), sum(1 for c in checks if c.get('tryit')))
+                step_report.append(f'bridge {k}: {len(titles)} steps, {len(checks)} checks ({stepped[2]} try-it)')
+            else: body = re.sub(r'<!--STEP:.*?-->\s*', '', body, flags=re.S)
             body = S.fix_links(body)
             body = re.sub(r'<!--WRITTEN:(\d\d)-->', lambda m: written_set(here, k, m.group(1)), body)
             body = re.sub(r'<!--SIM:([\w-]+)(\?[^>]*?)?-->', lambda m: sim(m.group(1), m.group(2) or ''), body)
@@ -305,8 +317,9 @@ def build(here, moodle=None):
               f'<h1>Bridge {k}</h1><dl class="facts"><dt>After</dt><dd><a href="../class/s1-{k:02d}.html">{esc(title_of(blk))}</a> ({day(d)})</dd>'
               f'<dt>Before</dt><dd><a href="../class/s1-{k + 1:02d}.html">{esc(title_of(nblk))}</a></dd><dt>Due</dt><dd><b>{day(nd)}, at the start of class ({TUTH["time"]})</b></dd></dl>'
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'<span class="qslot"></span>{go}</div></header>')
-        o += '<main class="in"><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else '')
-        o += body + f'<p class="bnav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}</body></html>\n'
+        o += (f'<main class="in"{f" data-steps=\"s1-{k:02d}\"" if stepped else ""}><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else ''))
+        o += body + f'<p class="bnav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}'
+        o += (f'<script src="steps.js?v={S.ver("bridge/steps.js")}"></script>' if stepped else '') + '</body></html>\n'
         open(os.path.join(out, f's1-{k:02d}.html'), 'w', encoding='utf8').write(S.glossary(o, f'Bridge {k}'))
     # the list of Bridges
     o = page_head('Bridges · PHYS 115', 'PHYS 115 Bridges, one between each pair of classes.') + band
@@ -318,6 +331,7 @@ def build(here, moodle=None):
               f'<small>due {short(D[i + 1])}{"" if ok else " · not written yet"}</small></a></li>')
     o += '</ol></main></body></html>\n'
     open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(o)
+    if step_report: print('  stepped Bridges (pages/bridge/STEPS.md):\n    ' + '\n    '.join(step_report))
     if wanted: print('  bridge videos wanted:\n    ' + '\n    '.join(wanted))
     if warns: print('  BRIDGE STYLE:\n' + '\n'.join(warns))
     return n_br, written
