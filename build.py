@@ -4,6 +4,7 @@
 
   index.html          the calendar (front page)         src/course_build.py, from src/schedule.py
   class/              a page for each of the 28 classes  src/course_build.py (+ pages/class/s1-NN.html when written)
+  plan/               the instructor's lesson plans     src/plan_build.py, from pages/plan/s1-NN.html (not linked from student pages)
   bridge/             the 27 Bridges and their list      src/bridge_build.py, from pages/bridge/
   book/               the book's chapters and index     src/book_build.py, from pages/book/
   project/, sprints/  the Projects and Sprints pages     src/course_build.py (no Labs page since 2026-12-16)
@@ -15,7 +16,7 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
 sys.path.insert(0, SRC)
-import common, bridge_build, book_build, course_build
+import common, bridge_build, book_build, course_build, plan_build
 
 open(os.path.join(HERE, '.nojekyll'), 'w').close()
 n, w = bridge_build.build(SRC)
@@ -24,4 +25,6 @@ w = book_build.build(SRC)
 print(f'book: {len(book_build.CHAPTERS)} chapters, {w} written')
 extra = course_build.build()
 print(f'calendar, {course_build.N} class pages ({extra} with a hand-written part), projects, sprints')
+w = plan_build.build()
+print(f'lesson plans: {w} of {course_build.N} classes written (80 minutes each; plan/index.html lists them)')
 print(f'links into astro-labs: {common.LABS} (lab list from {"astro-labs" if os.path.exists(os.path.join(common.LABS_DIR, "planetarium", "guide", "labs.json")) else "src/labs.json"})')

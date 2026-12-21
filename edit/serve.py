@@ -7,6 +7,7 @@ so the planetarium, the lab guides and the sims work), and adds the editor to ev
   Bridge        bridge/s1-NN.html   from pages/bridge/s1-NN.html (a Bridge still an outline has no source: Claude writes it first)
   class page    class/s1-NN.html    from pages/class/s1-NN.html, the "More for this class" part (made on the first Save)
   book chapter  book/<id>.html      from pages/book/<id>.html
+  lesson plan   plan/s1-NN.html     from pages/plan/s1-NN.html (a plan not yet written has no source: Claude writes it first)
 The editor is added HERE, never by the build, so the public site carries no Edit switch. Each Save rewrites the source,
 rebuilds the site (python3 build.py), and makes ONE COMMIT holding only that page (its source, its built page, pictures).
 The commit is pushed only when this repository has a GitHub remote (as the Physics 1 editor does); with none, it stays on
@@ -27,7 +28,7 @@ PAGES = os.path.join(REPO, 'pages')
 IMG = os.path.join(PAGES, 'img')
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8137
 MARK = 'Saved from the page editor.'
-KEY = r'(bridge|class|book)/([\w-]+)'
+KEY = r'(bridge|class|book|plan)/([\w-]+)'
 sys.path.insert(0, os.path.join(REPO, 'src'))
 CSS_VARS = ':root { --acc: var(--accent); --acc-soft: var(--accent-soft); --good: #2e7d4f; --know: var(--warn); --know-line: var(--warn-line); }\n'
 INJECT = '<script>window.__EDIT = %s;</script><link rel="stylesheet" href="/_edit/editor.css"><script defer src="/_edit/editor.js"></script></body>'
@@ -112,6 +113,10 @@ def config(kind, pid, page):
         n = int(pid.split('-')[1])
         return {'key': f'class/{pid}', 'label': f'Class {n}', 'end': '#after', 'q': None, 'keyClass': 'knowlist', 'math': False,
                 'supsub': True, 'calc': False, 'dig': None, 'skip': ['vid', 'key', 'fig', 'deeper']}
+    if kind == 'plan':
+        n = int(pid.split('-')[1])
+        return {'key': f'plan/{pid}', 'label': f'Lesson plan {n}', 'end': 'p.daynav', 'q': None, 'keyClass': 'knowlist', 'math': False,
+                'supsub': True, 'calc': False, 'dig': None, 'skip': ['vid', 'key', 'fig', 'deeper']}
     return {'key': f'book/{pid}', 'label': 'Book: ' + name, 'end': 'p.daynav', 'q': None, 'keyClass': 'knowlist', 'math': True,
             'supsub': True, 'calc': False, 'figs': ['/astro-book/pages/book/figs/'], 'dig': 'aside'}
 
@@ -159,7 +164,7 @@ class H(SimpleHTTPRequestHandler):
         if m:
             kind, pid, rev = m.groups(); src = at(kind, pid, rev)
             return self.send({'source': src, 'before': at(kind, pid, rev + '^')} if src else {'error': 'That version could not be read.'})
-        m = re.match(r'^/astro-book/(bridge|class|book)/([\w-]+)\.html$', p)
+        m = re.match(r'^/astro-book/(bridge|class|book|plan)/([\w-]+)\.html$', p)
         if m and m.group(2) != 'index' and os.path.isfile(built_path(*m.groups())) and (os.path.exists(src_path(*m.groups())) or starter(*m.groups())):
             page = open(built_path(*m.groups()), encoding='utf8').read()
             return self.send(page.replace('</body>', INJECT % json.dumps(config(*m.groups(), page))), 'text/html')
@@ -199,7 +204,7 @@ class H(SimpleHTTPRequestHandler):
                     return self.send({'error': 'The page was written but could not be recorded in the history. Tell Claude.'})
             up, note = publish() if (changed or remote()) else (True, '')
             return self.send({'ok': True, 'changed': changed, 'uploaded': up, 'note': note, 'warnings': warns, **({'merged': merged} if merged else {})})
-        if kind == 'class': return self.send({'error': 'Pictures cannot be added to this page here yet.'}, code=400)
+        if kind in ('class', 'plan'): return self.send({'error': 'Pictures cannot be added to this page here yet.'}, code=400)
         name = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(data.get('name') or 'figure')[0].lower()).strip('-')[:40] or 'figure'
         ext = {'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'image/webp': 'webp'}.get(data.get('type'))
         if not ext: return self.send({'error': 'That file is not a picture (use PNG, JPEG, GIF, SVG or WebP).'}, code=400)

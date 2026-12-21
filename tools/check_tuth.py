@@ -17,6 +17,12 @@ Checks (added 2026-12-20, when the last leftovers of the old Monday/Wednesday/Fr
   astro-labs tools/guide/tuth_map.py (its copy of the map) still matches TUTH; every old MWF class page (course/s1-NN) and
   homework page (homework/s1-NN) carries its old-plan note; the Fall 2027 and Spring 2028 pages say their meeting days
   are not set.
+- the lesson plans (added 2026-12-20; template pages/plan/PLAN-TEMPLATE.md): every written plan pages/plan/s1-NN.html runs
+  from 2:30 to 3:50 with no gap or overlap (80 minutes), has Today's ideas then Project time (each header's times and
+  minutes match its rows), a Kickoff first (from class 2 on) and an exit ticket last, mini-lectures of 10 minutes or less,
+  the four labels (Screen, Students, Teacher, Done when) in every segment, the sections of the template, the Bridge
+  before and after linked, and only lab ids the planetarium has; no plan for the exam. The built plan/ pages are also
+  scanned for old-plan phrases, like the student pages.
 """
 import datetime as D, os, re, sys
 
@@ -70,7 +76,7 @@ OLD = [r'\bMWF\b', r'Monday,? Wednesday,? (and )?Friday', r'\bM/W/F\b', r'\b50[-
        r'\bclass(es)? (29|3\d|4[01])\b', r'\bof 41\b', r'\bHomework \d+\b', r'\b(January|Jan) 25\b[^.]{0,40}\bclass', r'\bclass[^.]{0,40}\bMay 7\b',
        r'\b(Monday|Wednesday|Friday)\b[^.]{0,25}\b(class|lab day|in class)\b(?! ?Sprint)', r'\b(next|this|on|by) (Monday|Wednesday|Friday)\b[^.]{0,25}\bclass\b']
 ALLOW = [r'Sprint', r'5 p\.m\.', r'evening']
-pages = ['index.html'] + [os.path.join(d, f) for d in ('class', 'bridge', 'project', 'book', 'sprints')
+pages = ['index.html'] + [os.path.join(d, f) for d in ('class', 'bridge', 'project', 'book', 'sprints', 'plan')
                           if os.path.isdir(os.path.join(ROOT, d)) for f in sorted(os.listdir(os.path.join(ROOT, d))) if f.endswith('.html')]
 for p in pages:
     t = text(os.path.join(ROOT, p))
@@ -123,6 +129,61 @@ if os.path.isdir(LABS):
         if re.match(r's(1f|2)(-\d\d)?\.html$', f) and 'meeting days are not set' not in open(os.path.join(LABS, 'course', f), encoding='utf8').read():
             bad.append(f'astro-labs course/{f}: not marked as a later term with meeting days not set')
 
+# ---- the lesson plans
+PLANS = os.path.join(ROOT, 'pages', 'plan')
+LABJSON = next((p for p in (os.path.join(ROOT, '..', 'astro-labs', 'planetarium', 'guide', 'labs.json'), os.path.join(ROOT, 'src', 'labs.json')) if os.path.exists(p)))
+import json
+LAB_IDS = {l['id'] for l in json.load(open(LABJSON, encoding='utf8'))['labs']}
+SECTIONS = ('question', 'goals', 'before', 'flow', 'explore', 'watch', 'exit', 'after', 'timing', 'regrouped')
+LABELS = ('<i>Screen:</i>', '<i>Students:</i>', '<i>Teacher:</i>', '<i>Done when:</i>')
+clock = lambda t: (int(t.split(':')[0]) % 12 + 12) * 60 + int(t.split(':')[1])      # every class time is p.m.
+hm = lambda m: f'{(m // 60 - 1) % 12 + 1}:{m % 60:02d}'
+nplans = 0
+for f in sorted(os.listdir(PLANS)) if os.path.isdir(PLANS) else []:
+    m = re.match(r's1-(\d\d)\.html$', f)
+    if not m: continue
+    n, nplans, raw = int(m.group(1)), nplans + 1, open(os.path.join(PLANS, f), encoding='utf8').read()
+    where = f'pages/plan/{f}'
+    if not 1 <= n <= 28: bad.append(f'{where}: there is no class {n}'); continue
+    if any(b[0] == 'test' for b in classes[n - 1][0]): bad.append(f'{where}: class {n} is the exam; it needs no plan')
+    sec = dict(re.findall(r'<section id="([\w-]+)">(.*?)</section>', raw, flags=re.S))
+    for sid in SECTIONS:
+        if sid not in sec: bad.append(f'{where}: no <section id="{sid}">')
+    if n > 1 and f'bridge/s1-{n - 1:02d}.html' not in sec.get('before', ''): bad.append(f'{where}: "before" does not link Bridge {n - 1} (its Prep is due today)')
+    if n < 28 and f'bridge/s1-{n:02d}.html' not in sec.get('after', ''): bad.append(f'{where}: "after" does not link Bridge {n}')
+    for lid in re.findall(r'[?&](?:amp;)?lab=([\w-]+)', raw):
+        if lid not in LAB_IDS: bad.append(f'{where}: ?lab={lid} is not a lab the planetarium has')
+    tab = re.search(r'<table class="plan-flow">(.*?)</table>', sec.get('flow', ''), flags=re.S)
+    if not tab: bad.append(f'{where}: no <table class="plan-flow"> in the flow section'); continue
+    parts = []
+    for attrs, body in re.findall(r'<tr([^>]*)>(.*?)</tr>', tab.group(1), flags=re.S):
+        pm = re.search(r'class="part (ideas|project)"', attrs)
+        if pm: parts.append((pm.group(1), re.sub(r'<[^>]+>', ' ', body), [])); continue
+        tm = re.match(r'\s*<td>(\d{1,2}:\d\d)–(\d{1,2}:\d\d)</td>', body)
+        if not tm: bad.append(f'{where}: a row without a time "h:mm–h:mm": {re.sub(r"<[^>]+>", " ", body)[:60].strip()}'); continue
+        if not parts: bad.append(f'{where}: a segment before the first part header'); continue
+        title = re.sub(r'<[^>]+>', '', (re.search(r'<b>(.*?)</b>', body, flags=re.S) or [None, ''])[1])
+        parts[-1][2].append((clock(tm.group(1)), clock(tm.group(2)), title, body))
+    if [p[0] for p in parts] != ['ideas', 'project']: bad.append(f'{where}: the parts are {[p[0] for p in parts]}, not Today’s ideas then Project time'); continue
+    segs = [s_ for p in parts for s_ in p[2]]
+    if not all(p[2] for p in parts): bad.append(f'{where}: a part with no segment'); continue
+    if segs[0][0] != clock('2:30') or segs[-1][1] != clock('3:50'): bad.append(f'{where}: runs {hm(segs[0][0])} to {hm(segs[-1][1])}, not 2:30 to 3:50')
+    for (a, b, t, _), (c, _d, t2, _b) in zip(segs, segs[1:]):
+        if b != c: bad.append(f'{where}: "{t}" ends at {hm(b)} but "{t2}" starts at {hm(c)}')
+    for a, b, t, body in segs:
+        if b <= a: bad.append(f'{where}: "{t}" ends before it starts')
+        if t.lower().startswith('mini-lecture') and b - a > 10: bad.append(f'{where}: mini-lecture "{t}" is {b - a} minutes (10 at most)')
+        for lab in LABELS:
+            if lab not in body: bad.append(f'{where}: "{t}" has no {re.sub("<[^>]+>", "", lab)}')
+    if sum(b - a for a, b, _, _ in segs) != 80: bad.append(f'{where}: the segments add to {sum(b - a for a, b, _, _ in segs)} minutes, not 80')
+    for kind, head_, ss in parts:
+        mm = sum(b - a for a, b, _, _ in ss)
+        if f'{hm(ss[0][0])} to {hm(ss[-1][1])}' not in head_ or f'{mm} min' not in head_:
+            bad.append(f'{where}: the {kind} header says "{" ".join(head_.split())}", its rows run {hm(ss[0][0])} to {hm(ss[-1][1])}, {mm} min')
+    if n > 1 and 'kickoff' not in parts[0][2][0][2].lower(): bad.append(f'{where}: Today’s ideas does not open with the Kickoff')
+    if 'exit ticket' not in segs[-1][2].lower(): bad.append(f'{where}: the class does not end with the exit ticket')
+
+print(f'lesson plans: {nplans} written, checked (80 minutes, both parts)')
 print(f'TUTH: {len(dates)} classes, {sum(1 for d in dates if d.weekday() == 1)} Tuesdays and {sum(1 for d in dates if d.weekday() == 3)} Thursdays; '
       f'{len(pages)} built pages scanned; {checked} astro-labs project guides scanned')
 if bad:

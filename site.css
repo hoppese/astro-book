@@ -160,3 +160,20 @@ ul.plain, ul.links { padding-left: 20px; } ul.links li, ul.plain li { margin: 4p
 .projlist { list-style: none; padding: 0; display: grid; gap: 10px; }
 .projlist li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 8px; background: var(--paper); border: 1px solid var(--rule); border-left: 5px solid var(--p); }
 .projlist b { font-size: 18px; } .pl-d { font: 600 12.5px var(--mono); color: var(--muted); } .pl-a { color: var(--muted); }
+/* lesson plans (plan/, for the instructor): the schedule box, the run of the class with its two parts */
+.planpage main > section { padding-top: 22px; }
+.planmeta { margin-top: 8px; padding: 12px 16px; border-radius: 10px; background: var(--paper); border: 1px solid var(--rule); }
+.pm-note { margin: 0 0 8px; color: var(--muted); font-size: 15px; } .pm-soft { color: var(--muted); font-size: 14.5px; }
+dl.pm { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 15.5px; }
+dl.pm dt { font-weight: 650; } dl.pm dd { margin: 0; }
+.planpage .plan-flow tr.part th { text-align: left; padding: 14px 10px 6px; font: 600 22px/1.2 var(--serif, inherit); border-bottom: 2px solid var(--u, var(--accent)); }
+.planpage .plan-flow tr.part.project th { border-bottom-color: var(--ink); }
+.planpage .plan-flow tr.part th span { font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-left: 10px; }
+.planpage ul.seg { margin: 4px 0 0; padding-left: 0; list-style: none; }
+.planpage ul.seg li { margin: 2px 0; } .planpage ul.seg li > i:first-child { font-style: normal; font-weight: 650; color: var(--muted); }
+.planpage ul.seg li.end { color: var(--ink); } .planpage ul.seg li.end > i:first-child { color: var(--accent); }
+@media (max-width: 620px) {
+  dl.pm { grid-template-columns: 1fr; gap: 0; } dl.pm dd { margin-bottom: 6px; }
+  .planpage .plan-flow, .planpage .plan-flow tbody, .planpage .plan-flow tr, .planpage .plan-flow td, .planpage .plan-flow th { display: block; width: auto; }
+  .planpage .plan-flow td:first-child { width: auto; padding-bottom: 0; border-bottom: 0; }
+}

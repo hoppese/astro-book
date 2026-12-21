@@ -9,7 +9,7 @@
                       "More links" place.
   sprints/index.html  the astronomy games for the Weekly Sprint, with Play links and this week's Sprint line.
 The old Monday/Wednesday/Friday plan (mwf_plan.py) is read only for what each class draws on: its labs and the book chapter.
-The lesson plans stay in astro-labs, unlinked from student pages.
+The old lesson plans stay in astro-labs and the 80-minute ones are built in plan/ (plan_build.py); both are unlinked from student pages.
 """
 import html, json, os, re
 import common as S

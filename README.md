@@ -14,6 +14,7 @@ What students find here, all from one flat top bar (Calendar · Bridges · Labs 
 | `book/<id>.html` | The **book**: background reading, one chapter per topic, linked from the Bridges. |
 | `labs/index.html` | The lab guides, by class. The guides themselves live in astro-labs (below). |
 | `sprints/index.html` | The astronomy games of the Weekly Sprint. |
+| `plan/s1-NN.html` | For the instructor, not linked from student pages: the **80-minute lesson plan** of a class, once written (`plan/index.html` lists them). |
 
 ## Build
 
@@ -29,7 +30,7 @@ from processing anything).
 ## Editing in the browser
 
 Double-click `edit/Edit the course site.command` (or `python3 edit/serve.py`, port 8137) and flip the Edit switch on a
-Bridge, a class page or a book chapter. Each Save rewrites the source, rebuilds, and makes one commit here; it is pushed
+Bridge, a class page, a lesson plan or a book chapter. Each Save rewrites the source, rebuilds, and makes one commit here; it is pushed
 only when the repository has a GitHub remote. A page's History shows its earlier versions with the changes marked.
 
 ## Where things are
@@ -37,6 +38,9 @@ only when the repository has a GitHub remote. A page's History shows its earlier
 - `pages/bridge/s1-NN.html`: the written Bridges (sources), and `bridge.css`. Bridges without a source are built as short
   outlines that say plainly they are not written yet. House style is in `src/bridge_build.py`.
 - `pages/class/s1-NN.html`: optional, the "More for this class" part of a class page (links Seth adds).
+- `pages/plan/s1-NN.html`: the instructor's 80-minute lesson plans (Today's ideas, then Project time), built by
+  `src/plan_build.py`; `pages/plan/PLAN-TEMPLATE.md` is the template and its conventions. `tools/check_tuth.py` checks each
+  written plan adds to 80 minutes with both parts; `tools/master.py` links them.
 - `pages/book/<id>.html`: the chapters; `pages/book/BOOK.md` is the chapter standard; `pages/book/figs/` the still figures
   (a script per chapter); `book/ix/<id>.js` the interactive figures, `book/book.js` and `book/ix/kit.js` their shared code.
 - `src/schedule.py`: **the live schedule** (`TUTH`: the 28 classes, two blocks each, and what each draws on), the units
