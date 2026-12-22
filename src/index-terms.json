@@ -1,0 +1,177 @@
+{
+  "how": "The index is collected by the build: every glossary term the book uses, and words in bold in the chapters. This file corrects it. add: an entry and the words to look for ([] = the entry itself), or {\"at\": [\"kepler#tycho\"]} for exact places (chapter#section). leave_out: bold words that are not index terms. see: \"this\": \"look there\". Then run: python3 build.py",
+  "add": {
+    "Bradley, James": [
+      "James Bradley"
+    ],
+    "Brahe, Tycho": [
+      "Tycho Brahe",
+      "Tycho"
+    ],
+    "Cannon, Annie Jump": [
+      "Annie Jump Cannon"
+    ],
+    "Copernicus, Nicolaus": [
+      "Copernicus"
+    ],
+    "ellipse, focus of": {
+      "at": [
+        "kepler#ellipse"
+      ]
+    },
+    "Eratosthenes": [],
+    "galaxies, elliptical": [
+      "Ellipticals"
+    ],
+    "galaxies, irregular": [
+      "Irregulars"
+    ],
+    "galaxies, spiral": [
+      "Spirals"
+    ],
+    "giant planets": [],
+    "giant stars": {
+      "at": [
+        "hr#groups"
+      ]
+    },
+    "inferior and superior planets": {
+      "at": [
+        "copernicus#inner-outer"
+      ]
+    },
+    "Kepler, Johannes": [
+      "Johannes Kepler"
+    ],
+    "Kepler space telescope": {
+      "at": [
+        "exoplanets#transit"
+      ]
+    },
+    "light, speed of": [
+      "speed of light"
+    ],
+    "Milky Way, bulge": {
+      "at": [
+        "milky-way#parts"
+      ]
+    },
+    "Milky Way, disk": {
+      "at": [
+        "milky-way#parts"
+      ]
+    },
+    "Milky Way, halo": {
+      "at": [
+        "milky-way#parts"
+      ]
+    },
+    "Newton, Isaac": [
+      "Newton"
+    ],
+    "Payne, Cecilia": [
+      "Cecilia Payne"
+    ],
+    "Rømer, Ole": [
+      "Ole Rømer",
+      "Rømer"
+    ],
+    "Galileo": []
+  },
+  "leave_out": [
+    "across",
+    "angles",
+    "annular",
+    "at the equinoxes",
+    "big crescent",
+    "calibration",
+    "collect light",
+    "color",
+    "configurations",
+    "conserved",
+    "continuous",
+    "daily",
+    "dense",
+    "disk",
+    "distance",
+    "diurnal",
+    "eastward",
+    "ellipticals",
+    "fastest at perihelion",
+    "fingerprint",
+    "flat",
+    "foci",
+    "full but small",
+    "giants",
+    "halo",
+    "bulge",
+    "hot jupiters",
+    "in northern summer",
+    "in northern winter",
+    "inferior",
+    "irregulars",
+    "James Bradley",
+    "Johannes Kepler",
+    "Kepler",
+    "know the distance",
+    "know the luminosity",
+    "least",
+    "leftovers",
+    "less than half",
+    "motion",
+    "never gibbous, never full",
+    "never gibbous",
+    "new and full Moon",
+    "North",
+    "Ole Rømer",
+    "orbit",
+    "parallel",
+    "partial",
+    "penumbral",
+    "planet",
+    "quarter Moons",
+    "size",
+    "slowest at aphelion",
+    "Space itself is expanding",
+    "speeding up",
+    "spirals",
+    "stretched",
+    "superior",
+    "tangent",
+    "tapers",
+    "Earth’s spin slows",
+    "Moon",
+    "nearest star",
+    "same distance",
+    "same make-up",
+    "same time",
+    "Sun",
+    "Sun sets first",
+    "thin",
+    "time",
+    "total",
+    "twice the mass",
+    "two kinds of month",
+    "Tycho Brahe",
+    "Cecilia Payne",
+    "Annie Jump Cannon",
+    "Copernicus",
+    "visible",
+    "westward",
+    "moons",
+    "nucleus",
+    "shell",
+    "jets",
+    "dust",
+    "iron",
+    "helium",
+    "pressure",
+    "temperature"
+  ],
+  "see": {
+    "elliptical galaxies": "galaxies, elliptical",
+    "spiral galaxies": "galaxies, spiral",
+    "irregular galaxies": "galaxies, irregular",
+    "Hubble’s law": "Hubble law"
+  }
+}

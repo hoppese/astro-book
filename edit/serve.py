@@ -193,7 +193,7 @@ class H(SimpleHTTPRequestHandler):
             out = build()
             warns = [l.strip() for l in out.splitlines() if (f' {pid}' in l and ('sentences in a row' in l or 'warning' in l.lower())) or 'Traceback' in l or 'Error' in l]
             paths = [rel(f), rel(built_path(kind, pid))] + ([rel(IMG)] if os.path.isdir(IMG) else [])
-            if kind == 'book': paths.append(rel(os.path.join(REPO, 'book', 'index.html')))
+            if kind == 'book': paths += [f'book/{x}' for x in ('index.html', 'book-index.html', 'search.json')]      # its contents, index and search, rebuilt with it
             git('add', '--', *[x for x in paths if os.path.exists(os.path.join(REPO, x))])
             if git('diff', '--cached', '--quiet', '--', rel(f), *([rel(IMG)] if os.path.isdir(IMG) else []))[0]:
                 git('reset', '-q', '--', *[x for x in paths if os.path.exists(os.path.join(REPO, x))])

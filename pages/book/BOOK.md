@@ -48,7 +48,7 @@ labs and guides, telescope labs, sims, OpenStax sections). Do not repeat those.
   (the build writes the address). **OpenStax: links only. Never read, fetch, quote or paraphrase OpenStax text** (its
   licence forbids AI use). Write from your own knowledge. Do not use `<!--OPENSTAX:-->` embeds.
 - Sims: `<!--SIM:folder-->` (only if the chapter has something to say about it; the build lists the chapter's sims anyway).
-  Videos Seth will make: `<!--VIDEO:todo|Title (Seth)-->`.
+  Videos: see section 7.
 
 ## 3. Accuracy
 
@@ -134,3 +134,23 @@ canvas, no libraries). Keep labels `sm` or larger.
    scroll at 390, no console errors, every figure legible. Drag, touch and key the interactive.
 3. Read the main column aloud once: cut every sentence a student would not miss.
 4. Re-check every number against your own knowledge and against `LABS.md` and the lesson plans (no lab answers).
+
+## 7. Videos: always the full video
+
+In the book a video plays straight through. It never stops for questions; that belongs to the Bridges (Seth, 2026-12-21).
+- **A recorded video:** `<!--VIDEO:youtube-id|Title-->` on a line of its own. The id is the part after `watch?v=` in the
+  YouTube address. This is the plain player.
+- **When a Bridge has a stopping version of the same video,** the chapter uses the same id with this plain tag. Never copy a
+  Bridge's stopping player or its questions into a chapter (a test fails if one appears).
+- **Not recorded yet:** `<!--VIDEO:todo|Title (Seth)-->` shows one quiet line, "Video to come: Title", and the build lists it.
+  When it is recorded, replace `todo` with the id. Never invent an id or a link.
+
+## 8. Contents, index and search: made by the build
+
+Nothing to do by hand: `python3 build.py` (and every Save in the editor) remakes them from the chapters' headings and words.
+- **Index:** every glossary term the book uses (`src/glossary.json`), and words in bold in the running text. Bold a term
+  where you define it: that section becomes its link. To add or remove an entry, edit `src/index-terms.json` (`add`,
+  `leave_out`, `see`; its first line says how). The build warns, and a test fails, if an added entry is found nowhere.
+- **Search:** covers every section except "This chapter in the course". A glossary word also shows its definition.
+- **Section ids are addresses.** Keep a section's `id` when you reword its heading.
+- No graded questions, quiz answers or question-bank text in the book, ever.

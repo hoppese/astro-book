@@ -2,7 +2,10 @@
 (2026-12-15; history there up to commit 3e1e8be). In this repository: sources pages/book/, figures pages/book/figs/, the
 chapters' interactive figures book/ix/, and the shared kit at the root (guide.js, bodies.js, guide.css).
 
-  book/index.html   both semesters' chapters
+  book/index.html   the contents: both semesters' chapters by unit, each with its sections (src/bookfind.py)
+  book/book-index.html, book/search.json   the back-of-book index and what the search reads, collected from the built
+                          chapters by src/bookfind.py; src/index-terms.json adds and removes index entries. book/find.js and
+                          book/find.css are the strip at the top of every chapter (Contents, search, Index).
   book/<id>.html    one chapter: pages/book/<id>.html (a header comment, then <section id> blocks each starting
                           with an <h2>) when written, else an outline; then, from the schedule, the chapter's place in the
                           course: its classes, homework pages, planetarium labs and guides, sims, what is due, the reading.
@@ -26,7 +29,9 @@ In a chapter source:
   \\( ... \\), \\[ ... \\]                 equations in LaTeX (MathJax), as on the homework pages
   <section id="check">                 Check yourself: prompts to explain or predict, no answers
   <section id="memorize">              Memorize me (as on the homework pages)
-  <!--SIM:folder-->, <!--VIDEO:id|title-->   a sim card, a video (tags.py)
+  <!--SIM:folder-->            a sim card (tags.py)
+  <!--VIDEO:youtube-id|title-->    a FULL video: it plays straight through, never stopping for questions (video() below).
+                                       'todo' as the id: one quiet "Video to come" line. Only Bridges have videos that stop.
   Older forms still built: <details class="deeper"> (a fold in the text column), <details class="check"> (a question with its
   answer folded: not used in new chapters), <!--OPENSTAX:4.5|Subsection--> (OpenStax's page in a frame: not used in new
   chapters; links only).
@@ -40,8 +45,9 @@ forbid feeding it to generative AI).
 import glob, hashlib, html, os, re, subprocess, sys
 from book_data import CHAPTERS, SIMS
 from mwf_plan import SEMESTERS
-from schedule import TUTH
-import tags, common as S
+from schedule import TUTH, UNITS
+import bookfind, tags, common as S
+from glossary import CASED
 
 OPENSTAX = 'https://openstax.org/books/astronomy-2e/pages/1-introduction'
 esc = html.escape
@@ -135,7 +141,15 @@ def build(here):
         return body
 
     chs = list(CHAPTERS)
-    written, wanted, counts, first = 0, [], [], {}
+    written, wanted, counts, first, pages = 0, [], [], {}, []
+    book = bookfind.Book(os.path.join(here, 'glossary.json'), CASED, os.path.join(here, 'index-terms.json'), skip_sections=('course', 'outline'),
+                         quiet=('check', 'memorize'), name='the PHYS 115 book')
+    FIND = f'<link rel="stylesheet" href="find.css?v={v(os.path.join(out, "find.css"))}"><script defer src="find.js?v={v(os.path.join(out, "find.js"))}"></script></head>'
+    def unit(c):
+        """The unit of the chapter's first class this term (schedule.UNITS); the second semester has no units yet."""
+        n = min((n for d in c['days'] for n in T_OF.get(d, [])), default=None) if c['sem'] == 's1' else None
+        if n is None: return sem[c['sem']]['name'] + ('' if c['sem'] == 's1' else f' ({sem[c["sem"]]["term"]})')
+        return next(name for a, b, name in UNITS if a <= n <= b)
     for k, c in enumerate(chs):
         s = sem[c['sem']]
         n_in_sem = [x['id'] for x in chs if x['sem'] == c['sem']].index(c['id']) + 1
@@ -163,7 +177,7 @@ def build(here):
             if os.path.exists(p): return open(p, encoding='utf8').read()
             return f'<p class="sketch-note">[figure {esc(n)} to come]</p>'
         body = re.sub(r'<!--FIG:([\w-]+)-->', fig, body)
-        body = tags.expand(here, body, c['id'], wanted)
+        body = tags.expand(here, videos(body, c['id'], wanted), c['id'], wanted)
         body = links(body)
         body = re.sub(r'<a href="os:([\d.]+)"', lambda m: f'<a href="{esc(os_url(m.group(1))[0])}" target="_blank" rel="noopener" class="os"', body)
         if not body:
@@ -200,43 +214,54 @@ def build(here):
         parts.append('<h3>Read more</h3><p>OpenStax <i>Astronomy 2e</i> (free online): ' + ', '.join(os_link(o) for o in c['os']) + '.</p>')
         parts.append('</section>')
         body += ''.join(parts)
+        body = book.add(c['id'], c['id'] + '.html', unit(c), c['title'], body, lede=c['lede'], num=f'Semester {c["sem"][1]}, chapter {n_in_sem}')
 
         toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
         prev_, next_ = (chs[k - 1] if k > 0 else None), (chs[k + 1] if k + 1 < len(chs) else None)
-        nav = ((f'<a href="{prev_["id"]}.html">‹ {esc(prev_["title"])}</a>' if prev_ else '<span></span>') + '<a href="index.html">All chapters</a>' +
+        nav = ((f'<a href="{prev_["id"]}.html">‹ {esc(prev_["title"])}</a>' if prev_ else '<span></span>') + '<a href="index.html">Contents</a>' +
                (f'<a href="{next_["id"]}.html">{esc(next_["title"])} ›</a>' if next_ else '<span></span>'))
         js = IMAP + f'<script type="module" src="book.js?v={JSV}"></script>'
         if mod_src: js += f'<script type="module" src="ix/{c["id"]}.js?v={v(mod)}"></script>'
-        o = page_head(f'{c["title"]} · PHYS 115 book', c['lede']) + band
+        o = page_head(f'{c["title"]} · PHYS 115 book', c['lede']) + band + '<!--BF-->'
         o += '<div class="wrap has-dig">' if dig else '<div class="wrap">'
         q = meta.get('question', '').strip()
         o += (f'<header class="lab"><div class="eyebrow">{esc(s["name"].split(":")[0])} · chapter {n_in_sem}</div><h1>{esc(c["title"])}</h1>'
               f'<p class="lede">{esc(c["lede"])}</p>' + (f'<p class="bk-q"><b>The big question</b> {esc(q)}</p>' if q else '') + '</header>')
         o += '<nav class="toc" aria-label="On this page"><b>On this page</b><ol>' + ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc) + '</ol></nav>'
         o += f'<main>{body}<p class="daynav">{nav}</p></main></div>{js}</body></html>\n'
-        open(os.path.join(out, c['id'] + '.html'), 'w', encoding='utf8').write(S.glossary(o, 'book ' + c['id']))
+        pages.append((c['id'] + '.html', S.glossary(o, 'book ' + c['id'])))
 
-    # the index
-    o = page_head('Book · PHYS 115', 'The chapters of PHYS 115, with interactive figures, the planetarium labs and the sims.') + band
-    o += ('<div class="wrap one"><header class="lab"><div class="eyebrow">PHYS 115 · Encounters with the Cosmos</div><h1>The book</h1>'
-          '<p class="lede">Background reading for the course, one chapter for each topic, in the order of the classes. '
-          'Each Bridge links the chapter it draws on.</p></header><main>')
-    for x in SEMESTERS:
-        label = 'this term' if x['id'] == 's1' else 'the second semester'
-        o += f'<section id="{x["id"]}"><h2>{esc(x["name"])} <small class="bk-term">{label}</small></h2><ol class="bk-list">'
-        for c in [y for y in chs if y['sem'] == x['id']]:
-            ok = os.path.exists(os.path.join(src_dir, c['id'] + '.html'))
-            f = first.get(c['id'])
-            o += (f'<li><a href="{c["id"]}.html"><b>{esc(c["title"])}</b>{"" if ok else " <span class=sketch>not written yet</span>"}'
-                  f'<span>{esc(c["lede"])}</span>' + (f'<small>from {f.strftime("%b")} {f.day}</small>' if f else '') + '</a></li>')
-        o += '</ol></section>'
-    o += ('<p class="bk-credit">Text and figures: written for PHYS 115 from the course’s lectures. The reading for each chapter is in '
-          f'<a href="{OPENSTAX}" target="_blank" rel="noopener">OpenStax <i>Astronomy 2e</i></a> (Fraknoi, Morrison and Wolff; free online), linked, not reproduced.</p>')
-    o += '</main></div></body></html>\n'
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(o)
+    for ch, (name, o) in zip(book.chs, pages):
+        open(os.path.join(out, name), 'w', encoding='utf8').write(o.replace('</head>', FIND, 1).replace('<!--BF-->', book.bar(ch), 1))
+
+    # the contents, the index, the search
+    def front(name, title, desc, lede, body, page):
+        o = page_head(title, desc).replace('</head>', FIND, 1) + band + book.bar(page=page)
+        o += (f'<div class="wrap one"><header class="lab"><div class="eyebrow">PHYS 115 · Encounters with the Cosmos</div><h1>{"The book" if page == "contents" else "Index"}</h1>'
+              f'<p class="lede">{lede}</p></header><main>{body}</main></div></body></html>\n')
+        open(os.path.join(out, name), 'w', encoding='utf8').write(o)
+    front('index.html', 'Book · PHYS 115', 'The contents of the PHYS 115 book: every chapter and section.',
+          'Every chapter is open all term. Browse the contents, look a word up in the <a href="book-index.html">index</a>, or search.',
+          book.contents().replace('class="bf-ch"', 'class="bf-ch bf-wide"') +
+          '<p class="bk-credit">Text and figures: written for PHYS 115 from the course’s lectures. The reading for each chapter is in '
+          f'<a href="{OPENSTAX}" target="_blank" rel="noopener">OpenStax <i>Astronomy 2e</i></a> (Fraknoi, Morrison and Wolff; free online), linked, not reproduced.</p>', 'contents')
+    front('book-index.html', 'Index · PHYS 115 book', 'The index of the PHYS 115 book: every term, with the sections that explain it.',
+          'Each term links to the sections that explain it.', book.index(), 'index')
+    open(os.path.join(out, 'search.json'), 'w', encoding='utf8').write(book.search_json())
+    print(book.report())
     if counts and os.environ.get('BOOK_WORDS'): print('  book, main-column words: ' + ', '.join(counts))
     if wanted: print('  book videos wanted: ' + '; '.join(wanted))
     return written
 
+
+def videos(body, cid, wanted):
+    """The book's videos (Seth, 2026-12-21): the full video, played straight through. A video that stops for questions
+    belongs to a Bridge; its chapter shows the same video id with this plain tag."""
+    def one(m):
+        vid, title = m.group(1), m.group(2)
+        if vid != 'todo': return tags.video(vid, title)
+        wanted.append(f'{cid}: {title}')
+        return f'<p class="vid-soon">Video to come: {esc(re.sub(r"\s*[(]Seth.*?[)]$", "", title))}</p>'
+    return re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', one, body)
 
 def title_of(blocks): return '; '.join(b[1] for b in blocks if b[0] != 'flex')

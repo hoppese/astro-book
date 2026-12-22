@@ -11,7 +11,7 @@ What students find here, all from one flat top bar (Calendar · Bridges · Labs 
 | `index.html` | The **calendar** (front page). A click on a class shows a summary card with an Open button; a Bridge chip opens that Bridge. |
 | `class/s1-NN.html` | One page per **class**: what it is about, its two blocks, what to bring, the links needed in class. |
 | `bridge/s1-NN.html` | The **Bridges**, one between each pair of classes (the main thing students do). Bridge NN comes after class NN and is due at the start of class NN+1. |
-| `book/<id>.html` | The **book**: background reading, one chapter per topic, linked from the Bridges. |
+| `book/index.html`, `book/<id>.html` | The **book**: one chapter per topic, linked from the Bridges. Every chapter is open all term. The front page is its contents by unit; `book/book-index.html` is its index; every page can search the book. |
 | `labs/index.html` | The lab guides, by class. The guides themselves live in astro-labs (below). |
 | `sprints/index.html` | The astronomy games of the Weekly Sprint. |
 | `plan/s1-NN.html` | For the instructor, not linked from student pages: the **80-minute lesson plan** of a class, once written (`plan/index.html` lists them). |
@@ -48,6 +48,9 @@ only when the repository has a GitHub remote. A page's History shows its earlier
   written plan adds to 80 minutes with both parts; `tools/master.py` links them.
 - `pages/book/<id>.html`: the chapters; `pages/book/BOOK.md` is the chapter standard; `pages/book/figs/` the still figures
   (a script per chapter); `book/ix/<id>.js` the interactive figures, `book/book.js` and `book/ix/kit.js` their shared code.
+- `src/bookfind.py`: the book's contents page, index and search, made by every build (never edited by hand); `book/find.js`
+  and `book/find.css` run them on the page; `src/index-terms.json` adds or removes index entries. The three code files are
+  the same in physics1-book: change one, copy it to the other. Tests: `tests/test_bookfind.py`, `tests/find.test.js`.
 - `src/schedule.py`: **the live schedule** (`TUTH`: the 28 classes, two blocks each, and what each draws on), the units
   that color the calendar, the final exam line, what to bring by kind of block.
 - `src/mwf_plan.py`: the old Monday/Wednesday/Friday plan, frozen; the schedule names its classes for their labs and chapters.
