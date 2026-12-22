@@ -1,23 +1,21 @@
 <!--
 chapter: kepler
 question: How do the planets move, and why?
-sources: written for PHYS 115 from standard astronomy, following the lesson plans s1-23 and s1-24 and the guide for Kepler's triangulation of Mars. OpenStax is linked, not read. Deliberately not given: Mars's period, its distances from the Sun, the shape and eccentricity of its orbit, the Earth's eccentricity and the date of perihelion, and the planets' periods; those are what the labs measure. The third-law examples use an asteroid, a made-up body and Halley's comet.
+sources: written for PHYS 115 from standard astronomy, following the lesson plans s1-23 and s1-24 and the guide for Kepler's triangulation of Mars. OpenStax is linked, not read. Deliberately not given: Mars's period, its distances from the Sun, the shape and eccentricity of its orbit, the Earth's eccentricity and the date of perihelion, and the planets' periods; those are what the labs measure. Kepler's triangulation of Mars is a Dig deeper since 2026-12-21 (Seth: too advanced for required work). The third-law examples use an asteroid, a made-up body and Halley's comet.
 -->
 <section id="tycho">
   <h2>The best data in the world</h2>
   <p>Copernicus kept the old idea that planets move on circles at steady speeds. His model needed small epicycles too, and it predicted the planets no better than Ptolemy’s.</p>
   <p>The way forward came from measurement. The Danish nobleman <b>Tycho Brahe</b> spent twenty years, from his observatory on the island of Hven, measuring the planets’ positions with huge instruments, without a telescope, to an arcminute or two: far better than anyone before him. In 1600 he hired a young German mathematician, <b>Johannes Kepler</b>. Tycho died the next year, and Kepler inherited the data, above all the observations of Mars.</p>
-  <p>Kepler tried circle after circle for Mars. His best one still missed Tycho’s positions by 8 arcminutes: a small angle, but several times bigger than Tycho’s errors. He trusted the data, threw out the circle, and found that the orbit is an <b>ellipse</b>.</p>
-</section>
-
-<section id="triangulation">
-  <h2>Mapping Mars from a moving Earth</h2>
-    <p>Kepler could measure only directions, never distances. His trick: Mars comes back to exactly the same point in its orbit once every Mars year, but the Earth, with its shorter year, is somewhere else each time. Two sightings of Mars, one Mars year apart, are two views of one point from two different places. Where the two lines of sight cross is Mars.</p>
+  <p>Kepler tried circle after circle for Mars. His best one still missed Tycho’s positions by 8 arcminutes: a small angle, about a quarter of the Moon’s width in the sky, but several times larger than Tycho’s errors. He trusted the data, threw out the circle, and found that the orbit is an <b>ellipse</b>.</p>
+  <aside class="dig" id="triangulation" data-title="Advanced: mapping Mars from a moving Earth">
+    <p>Kepler could measure only directions, never distances. His trick: Mars comes back to exactly the same point of its orbit once every Mars year, but the Earth, with its shorter year, is somewhere else each time. Two sightings of Mars, one Mars year apart, are two views of one point from two different places. Where the two lines of sight cross is Mars.</p>
     <figure>
       <!--FIG:kepler-triangulation-->
       <figcaption><b>Two sightings, one Mars year apart.</b> Mars is back at the same place. The Earth has gone round almost twice and is a little short of where it started. The two lines of sight cross at Mars.</figcaption>
     </figure>
-    <p>Repeat it for many pairs of dates and you map the orbit point by point. You do it yourself in <a href="kepler-mars.html">Kepler’s triangulation of Mars</a>.</p>
+    <p>Repeat it for many pairs of dates and you map the orbit point by point. If you want to try it, the planetarium has <a href="kepler-mars.html">Kepler’s triangulation of Mars</a>.</p>
+  </aside>
 </section>
 
 <section id="ellipse">
@@ -43,6 +41,7 @@ sources: written for PHYS 115 from standard astronomy, following the lesson plan
     <p class="ix-ask"><b>Try it.</b> Make the orbit very oval, then drag the planet round it. Every shaded wedge takes the same time. Where are the wedges long and thin? Where short and fat? Where is the planet fastest?</p>
     <div class="ix-fallback">This figure is interactive and needs JavaScript. In words: the dots mark where the planet is at equal steps of time. Near the Sun they are far apart (the planet is fast); far from the Sun they bunch up (it is slow). Each wedge from the Sun between two dots has the same area.</div>
   </figure>
+  <p>This law compares a planet with itself, at different places in its own orbit. To compare one planet with another, you need the third law.</p>
   <p>The Earth’s orbit is nearly a circle, so its speed changes only a little over the year. Even so, the change shows: the seasons are not all the same length.</p>
   <aside class="dig" data-title="Halley’s comet">
     <p>Halley’s comet has a long, thin orbit. At perihelion it comes inside the orbit of Venus and races past the Sun; at aphelion it is beyond Neptune, crawling. It spends most of its 76 years far out, and only a few months bright enough to see. It was last near the Sun in 1986 and returns in 2061.</p>
@@ -50,7 +49,7 @@ sources: written for PHYS 115 from standard astronomy, following the lesson plan
 </section>
 
 <section id="harmonic">
-  <h2>Law 3: bigger orbits take longer</h2>
+  <h2>Law 3: wider orbits take longer</h2>
   <p><b>Kepler’s third law</b> ties a planet’s period \(P\) to the size of its orbit, its semimajor axis \(a\). With \(P\) in years and \(a\) in au,</p>
   <p>\[ P^2 = a^3 \]</p>
   <p>The Earth checks it: 1 year and 1 au, and \(1^2 = 1^3\). Some other examples:</p>
@@ -60,11 +59,11 @@ sources: written for PHYS 115 from standard astronomy, following the lesson plan
     <tr><td>a made-up body</td><td>16</td><td>4,096</td><td>64</td></tr>
     <tr><td>Halley’s comet</td><td>about 18</td><td>about 5,800</td><td>about 76</td></tr>
   </table>
-  <p>The law also works as a ratio, which is how you will use it most. Make an orbit 4 times bigger and its period grows by \(\sqrt{4^3} = \sqrt{64} = 8\) times. Farther planets have longer years for two reasons: they have farther to go, and they move more slowly.</p>
+  <p>The law also works as a ratio, which is how you will use it most. Make an orbit 4 times wider and its period grows by \(\sqrt{4^3} = \sqrt{64} = 8\) times. Farther planets have longer years for two reasons: they have farther to go, and they move more slowly. The three laws hold for everything that goes around the Sun: planets, asteroids and comets.</p>
   <aside class="dig" data-title="The ratio method, step by step">
     <p>For two bodies going round the same Sun,</p>
     <p>\[ \left(\dfrac{P_1}{P_2}\right)^2 = \left(\dfrac{a_1}{a_2}\right)^3 \]</p>
-    <p>so any units cut out, as long as both periods use the same unit and both distances the same unit. Going from periods to distances, cube root the square: an orbit with a period 8 times longer is \(\sqrt[3]{8^2} = \sqrt[3]{64} = 4\) times bigger.</p>
+    <p>so any units cut out, as long as both periods use the same unit and both distances the same unit. Going from periods to distances, cube root the square: an orbit with a period 8 times longer is \(\sqrt[3]{8^2} = \sqrt[3]{64} = 4\) times wider.</p>
   </aside>
   <aside class="dig" data-title="Why the laws hold">
     <p>Kepler found his laws in the data but could not say why they hold. Newton could: all three follow from his law of gravity, and the third, in Newton’s form, lets you weigh the Sun and the planets (<a href="gravity.html">Newton’s gravity and orbits</a>).</p>
@@ -77,8 +76,8 @@ sources: written for PHYS 115 from standard astronomy, following the lesson plan
   <ol>
     <li>With two pins and a loop of string, draw ellipses with the pins close together and far apart. Mark the Sun on one and its perihelion and aphelion.</li>
     <li>Draw a clearly oval orbit and shade two areas the planet sweeps out in the same time, one near perihelion and one near aphelion. Use them to explain where it moves fastest.</li>
-    <li>Explain to a friend why Kepler had to take his two sightings of Mars one Mars year apart, not one Earth year apart.</li>
-    <li>Predict, then check with the ratio method: if an orbit is made 9 times bigger, does its period grow by more or less than 9 times?</li>
+    <li>Two planets go around the same star, one close in and one far out. Give two reasons why the outer one has the longer year.</li>
+    <li>Predict, then check with the ratio method: if an orbit is made 9 times wider, does its period grow by more or less than 9 times?</li>
     <li>Kepler threw out a circle that missed by 8 arcminutes. Why could he not have done that with Ptolemy’s data?</li>
   </ol>
 </section>

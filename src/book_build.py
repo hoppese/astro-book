@@ -144,7 +144,7 @@ def build(here):
     written, wanted, counts, first, pages = 0, [], [], {}, []
     book = bookfind.Book(os.path.join(here, 'glossary.json'), CASED, os.path.join(here, 'index-terms.json'), skip_sections=('course', 'outline'),
                          quiet=('check', 'memorize'), name='the PHYS 115 book')
-    FIND = f'<link rel="stylesheet" href="find.css?v={v(os.path.join(out, "find.css"))}"><script defer src="find.js?v={v(os.path.join(out, "find.js"))}"></script></head>'
+    FIND = f'<link rel="stylesheet" href="find.css?v={v(os.path.join(out, "find.css"))}"><script defer src="find.js?v={v(os.path.join(out, "find.js"))}"></script>' + S.calculator()
     def unit(c):
         """The unit of the chapter's first class this term (schedule.UNITS); the second semester has no units yet."""
         n = min((n for d in c['days'] for n in T_OF.get(d, [])), default=None) if c['sem'] == 's1' else None

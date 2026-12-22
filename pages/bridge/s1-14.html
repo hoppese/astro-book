@@ -1,22 +1,25 @@
-<!-- Bridge 14: after class 14 (Thu Mar 18: the planetarium lab "Kepler's triangulation of Mars"; then the spring-break
+<!-- Bridge 14: after class 14 (Thu Mar 18: Kepler's laws watched from the Sun in the planetarium; then the spring-break
      Eratosthenes results), before class 15 (Tue Mar 23: Newton's gravity and the ratio method; a flex block).
-     Drawn from the MWF homework pages s1-24 (the Mars lab, look back; Newton's gravity, get ready), cut, and the daylight
+     Drawn from the MWF homework pages s1-24 (Newton's gravity, get ready; the Mars lab dropped 2026-12-21), cut, and the daylight
      guide day-eratosthenes (its hand-in). After a lab: Look back says what to finish and where it is handed in, with none
-     of its numbers (no Mars distance, no shortfall angle, no circumference). Prepare does not settle class 15's opening
+     of its numbers (no distances of Mars, no circumference). Prepare does not settle class 15's opening
      vote (how strong gravity is at the Space Station), so the Space Station is not mentioned.
      The graded questions will be a Moodle quiz (private repository); none of them appear on this public page. -->
 <!--QUESTION:Why do the planets obey Kepler’s laws at all? Newton’s answer, gravity, is the tool that will weigh the Sun and the planets.-->
 <!--CHECKS (reading checks, never graded: pages/bridge/STEPS.md. "id: section | quoted words | blank", "id: section | try | words of a Try-this step", "? question", "+ right", "- wrong :: why")
-tycho: back | Kepler did this with Tycho Brahe’s observations | Tycho Brahe’s
+closest: back | A planet moves fastest where it is <b>closest</b> to the Sun | <b>closest</b>
+  + closest
+  - farthest :: Far out it crawls. Think of Halley’s Comet.
+tycho: back | Kepler worked from Tycho Brahe’s observations | Tycho Brahe’s
   - Galileo’s :: Kepler worked from Tycho Brahe’s careful naked-eye records.
   + Tycho Brahe’s
 data: back | He trusted the data: out went the circle | the data
   + the data
   - the circle :: The circle missed the observations by 8 arcminutes, so the circle had to go.
-try-stars: back | try | Is it in front of the same stars? Why not?
-  ? One Mars year later, Mars is in front of…
-  - the same stars :: Mars is back at the same point, but the Earth is not, so we see it from somewhere else.
-  + different stars
+try-earth: back | try | When is the Earth closest to the Sun?
+  ? The Earth is closest to the Sun in…
+  - July :: Read <b>Distance</b> in January and again in July: which number is smaller?
+  + January
 centers: ahead | \(r\) is the distance between their centers | their centers
   + their centers
   - their surfaces :: Gravity is measured from center to center.
@@ -29,24 +32,25 @@ try-flux: ahead | try | By what factor did \(F\) drop?
   - grows :: Farther away, the same light is spread over more squares.
 -->
 <section id="back">
-  <h2>Practice: Kepler’s triangulation of Mars, and Eratosthenes for real</h2>
-  <p><b>Your Mars write-up:</b> what to upload to Moodle is listed at the end of <a href="/astro-labs/planetarium/guide/kepler-mars.html#handin">the guide</a>. If you measured the noon Sun during the break, what to upload to Moodle for that is listed at the end of <a href="/astro-labs/planetarium/guide/day-eratosthenes.html#handin">the Eratosthenes guide</a>.</p>
+  <h2>Practice: Kepler’s laws at work, and Eratosthenes for real</h2>
+  <p><b>Your Eratosthenes write-up:</b> if you measured the noon Sun during the break, what to upload to Moodle is listed at the end of <a href="/astro-labs/planetarium/guide/day-eratosthenes.html#handin">the guide</a>.</p>
   <ul class="knowlist">
-    <li>You measured the Sun–Mars angle on two dates one Mars year apart, and how far the Earth had moved around its orbit in between.</li>
-    <li>A drawing to scale put the Earth’s two places, the two sight lines, and Mars where they cross.</li>
-    <li>Kepler did this with Tycho Brahe’s observations. His best circle missed them by 8 arcminutes, a quarter of the Moon’s width. He trusted the data: out went the circle, in came the ellipse.</li>
+    <li><b>The shape:</b> from the Sun, each planet’s distance grows and shrinks once a lap. A circle would keep one distance; an ellipse does not.</li>
+    <li><b>The speed:</b> A planet moves fastest where it is <b>closest</b> to the Sun, and slowest where it is farthest.</li>
+    <li><b>The year:</b> the farther out a planet’s orbit, the longer its lap: more path to cover, and a slower planet.</li>
+    <li><b>How Kepler knew:</b> Kepler worked from Tycho Brahe’s observations. His best circle for Mars missed them by 8 arcminutes, a quarter of the Moon’s width. He trusted the data: out went the circle, in came the ellipse.</li>
     <li><b>Eratosthenes, with the class’s numbers:</b> the difference between two places’ noon Sun angles is the angle between them at the Earth’s center. That angle, and the north–south distance between them, give the size of the whole Earth.</li>
   </ul>
-  <!--VIDEO:todo|Kepler’s triangle, and why 8 arcminutes mattered (Seth, 3 minutes or less)-->
+  <!--VIDEO:todo|Kepler’s ellipse, and why 8 arcminutes mattered (Seth, 3 minutes or less)-->
   <!--STEP:in the planetarium-->
   <div class="hw-try"><b>Try it in the planetarium (not graded)</b>
     <ol class="hw-steps">
-      <li><a href="/astro-labs/planetarium/?t=2027-03-19T01:30:00Z&amp;lat=39.83&amp;lon=-84.89&amp;place=Richmond&amp;tz=America/Indiana/Indianapolis&amp;target=Mars&amp;fov=60&amp;on=conLines,conNames" target="_blank" rel="noopener">Open Mars on the evening of the activity</a>. Which constellation is it in?</li>
-      <li>Click the date and time at the bottom and press <b>+1 Mars yr</b>. Mars is back at the same point of its orbit. Is it in front of the same stars? Why not?</li>
+      <li><a href="/astro-labs/planetarium/?t=2027-03-18T18:00:00Z&amp;from=Sun&amp;target=Earth&amp;track=1&amp;fov=40&amp;on=conLines,conNames" target="_blank" rel="noopener">Stand on the Sun and look at the Earth</a>. Read its <b>Distance</b>.</li>
+      <li>Click the date and time at the bottom and press <b>+1 month</b> until you have gone all the way around. When is the Earth closest to the Sun?</li>
     </ol>
   </div>
   <!--BOOK:kepler-->
-  <p class="moodle-note">In Moodle, the <b>Practice questions</b> are on the method: where the angle is measured, why one Mars year, and Kepler’s 8 arcminutes.</p>
+  <p class="moodle-note">In Moodle, the <b>Practice questions</b> are on Kepler’s three laws, and on Kepler’s 8 arcminutes.</p>
 </section>
 
 <section id="ahead">

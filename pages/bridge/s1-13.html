@@ -1,11 +1,12 @@
 <!-- Bridge 13: after class 13 (Tue Mar 16: your Venus images, seven weeks of Venus; then Kepler's laws), before class 14
-     (Thu Mar 18: the planetarium lab "Kepler's triangulation of Mars"; then the spring-break Eratosthenes results).
+     (Thu Mar 18: Kepler's laws watched from the Sun in the planetarium; then the spring-break Eratosthenes results).
+     2026-12-21 (Seth): Kepler's triangulation of Mars is not required work; it is a Dig deeper here, with an extra-credit question.
      Drawn from the MWF homework pages s1-22 (Venus images, look back), s1-23 (Kepler's laws, look back; the Mars lab, get
      ready), cut hard: a telescope-image session in Look back and a lab ahead.
      After an image session: Look back says what to finish and where it is handed in, with no Venus numbers (sizes, lit
      fractions, distances). Before a lab: no Mars distance, no shortfall angle; the Kepler's Laws sim's Mars preset is not
      used (it shows Mars's a). The graded questions will be a Moodle quiz (private repository); none appear here. -->
-<!--QUESTION:How far is Mars from the Sun? Kepler found out with nothing but directions in the sky and a clever choice of dates.-->
+<!--QUESTION:Why is one planet’s year three months long and another’s twenty-nine years? Kepler’s laws, watched at work.-->
 <!--CHECKS (reading checks, never graded: pages/bridge/STEPS.md. "id: section | quoted words | blank", "id: section | try | words of a Try-this step", "? question", "+ right", "- wrong :: why")
 circle: back | is very nearly a circle, with the Sun slightly off center | very nearly a circle
   + very nearly a circle
@@ -17,16 +18,16 @@ try-halley: back | try | Where does the comet spend most of its time: near the S
   ? Halley’s Comet spends most of its time…
   + far out
   - near the Sun :: Watch its speed: it rushes past the Sun and crawls far out.
-directions: ahead | Kepler could measure only directions, never distances. | directions
-  - distances :: Distances were what he wanted; the sky gave him only directions.
-  + directions
-cross: ahead | Where they cross is Mars. | Mars
-  + Mars
-  - the Sun :: The two sight lines run from the Earth’s two places to the same point of Mars’s orbit.
-try-marsyr: ahead | try | To what date does it jump?
-  ? Pressing <b>+1 Mars yr</b> moves the date…
-  - exactly one year later :: A Mars year is 687 days: read the date it jumps to.
-  + nearly two years later
+fastnear: ahead | It moves faster when it is <b>closer</b> to the Sun | <b>closer</b>
+  - farther :: That is Halley’s Comet the wrong way round: it crawls when it is far out.
+  + closer
+slower: ahead | The outer planet has farther to go, and it also moves more slowly. | more slowly
+  + more slowly
+  - faster :: If it moved faster it might keep up. Outer planets lose on both counts.
+try-mercury: ahead | try | Does the number stay the same?
+  ? As Mercury goes around, its distance from the Sun…
+  - stays exactly the same :: Step on a week at a time and read <b>Distance</b> again.
+  + changes
 -->
 <section id="back">
   <h2>Practice: your Venus images, and Kepler’s laws</h2>
@@ -51,28 +52,35 @@ try-marsyr: ahead | try | To what date does it jump?
 </section>
 
 <section id="ahead">
-  <h2>Prep: Kepler’s triangulation of Mars, and Eratosthenes’ results</h2>
-  <p>Kepler could measure only directions, never distances. Thursday you use his trick, in the planetarium, to find how far Mars is from the Sun.</p>
+  <h2>Prep: Kepler’s laws at work, and Eratosthenes’ results</h2>
+  <!--STEP:three laws for every planet-->
+  <p>Thursday you stand on the Sun, in the planetarium, and watch the planets go around you. Look for the three laws:</p>
   <ul class="knowlist">
-    <li>Mars goes around the Sun in 687 days. After that it is back at <b>exactly the same point</b> of its orbit.</li>
-    <li>The Earth is not: 687 days is a little short of two Earth years.</li>
-    <li>So two sightings one Mars year apart are two <b>sight lines from two different places to the same point</b>. Where they cross is Mars.</li>
-    <li>The angle you measure is <b>at the Earth</b>: from the Sun to Mars in the sky.</li>
+    <li><b>The shape.</b> An orbit is an ellipse, so a planet’s distance from the Sun changes as it goes around. For most planets it changes only a little: their orbits look like circles.</li>
+    <li><b>The speed.</b> It moves faster when it is <b>closer</b> to the Sun, slower when it is farther out. This is one planet, at different places in its own orbit.</li>
+    <li><b>The year.</b> The farther out a planet is, the longer its year: Mercury’s is about 3 months, Saturn’s about 29 of our years.</li>
+    <li>There are two reasons for that. The outer planet has farther to go, and it also moves more slowly.</li>
+    <li>The laws hold for anything that goes around the Sun: planets, asteroids and comets.</li>
   </ul>
-  <!--VIDEO:todo|Kepler’s trick: one Mars year, two sight lines (Seth, 3 minutes or less)-->
-  <!--STEP:in the guide and the planetarium-->
-  <div class="hw-try"><b>Try it (not graded)</b>
+  <!--VIDEO:todo|Kepler’s laws at work: closer is faster, farther is longer (Seth, 3 minutes or less)-->
+  <!--STEP:in the planetarium-->
+  <div class="hw-try"><b>Try it in the planetarium (not graded)</b>
     <ol class="hw-steps">
-      <li>Read <a href="/astro-labs/planetarium/guide/kepler-mars.html">the guide</a> up to “In the planetarium, step by step”. Drag the Earth around in its figure: where do the two sight lines become nearly parallel?</li>
-      <li><a href="/astro-labs/planetarium/" target="_blank" rel="noopener">Open the planetarium</a> and search (<kbd>/</kbd>) for Mars. Press <kbd>R</kbd>, click Mars, then Jupiter: how far apart are they?</li>
-      <li>Click the date and time at the bottom and press <b>+1 Mars yr</b>. To what date does it jump? Press <b>−1 Mars yr</b> to come back.</li>
+      <li><a href="/astro-labs/planetarium/?t=2027-03-18T18:00:00Z&amp;from=Sun&amp;target=Mercury&amp;track=1&amp;fov=40&amp;on=conLines,conNames" target="_blank" rel="noopener">Stand on the Sun and look at Mercury</a>. Read its <b>Distance</b> in the panel.</li>
+      <li>Click the date and time at the bottom and press <b>+1 week</b> a few times, reading <b>Distance</b> each time. Does the number stay the same?</li>
+      <li>Leave the time running faster (<kbd>L</kbd>) and watch the stars behind Mercury. It is you, on the Sun, turning to follow it.</li>
     </ol>
   </div>
-  <p><b>Bring</b> a ruler and a protractor (a phone protractor app works), a charged laptop, and your spring-break noon numbers with the photo of your sheet.</p>
-  <aside class="dig" data-title="If it is clear tonight">
-    <p>After dark, Jupiter is the brightest point high in the east-southeast, in Leo. Reddish Mars is about six finger-widths to its left: the planet you triangulate on Thursday.</p>
+  <p><b>Bring</b> a charged laptop, and your spring-break noon numbers with the photo of your sheet.</p>
+  <aside class="dig" data-title="Extra: Kepler’s triangle, how he mapped Mars">
+    <p>This is advanced, and needed only for an extra-credit question. Kepler could measure directions, never distances.</p>
+    <p>Mars goes around the Sun in 687 days, a little short of two Earth years. After 687 days Mars is back at exactly the same point of its orbit, but the Earth is not.</p>
+    <p>So two sightings one Mars year apart look at the same point from two different places. Where the two sight lines cross is Mars. <a href="/astro-labs/planetarium/guide/kepler-mars.html">The guide</a> has a figure to drag.</p>
   </aside>
-  <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on the activity’s idea: why one Mars year, where the angle is measured, and which dates to avoid.</p>
+  <aside class="dig" data-title="If it is clear tonight">
+    <p>After dark, Jupiter is the brightest point high in the east-southeast, in Leo. Reddish Mars is about six finger-widths to its left: the planet whose orbit gave Kepler his ellipse.</p>
+  </aside>
+  <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on what the three laws say about real planets. The extra-credit question is on Kepler’s triangle, in the Dig deeper.</p>
 </section>
 
 <section id="memorize">
@@ -80,6 +88,7 @@ try-marsyr: ahead | try | To what date does it jump?
   <ul>
     <li>\(P^2 = a^3\), with \(P\) in years and \(a\) in au.</li>
     <li>The Earth is closest to the Sun, and fastest, in early January.</li>
-    <li>Mars is back at the same point of its orbit every 687 days; the Earth is not.</li>
+    <li>A planet moves faster when it is closer to the Sun.</li>
+    <li>The farther a planet is from the Sun, the longer its year: a longer path, and a slower planet.</li>
   </ul>
 </section>

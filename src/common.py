@@ -96,6 +96,12 @@ def topbar(depth, active=''):
             + ''.join(a(*x) for x in NAV)
             + f'<a href="{planetarium()}">Planetarium</a></div></nav>')
 
+def calculator(depth=1):
+    """The calculator and unit converter at the bottom right (calc.js, calc.css; Seth, 2026-12-21): on every Bridge and every
+    page of the book. Goes into the page's <head>."""
+    up = '../' * depth
+    return f'<link rel="stylesheet" href="{up}calc.css?v={ver("calc.css")}"><script defer src="{up}calc.js?v={ver("calc.js")}" data-mount></script></head>'
+
 def write(rel, text):
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)

@@ -253,7 +253,7 @@ def build(here, moodle=None):
     shutil.copy(os.path.join(src_dir, 'bridge.css'), os.path.join(out, 'bridge.css'))
     shutil.copy(os.path.join(src_dir, 'steps.js'), os.path.join(out, 'steps.js'))
     dig_layout = S.dig_layout
-    def page_head(t, d): return S.head(t, d, 1, css=('bridge/bridge.css',), body_class='bridge', math=True)
+    def page_head(t, d): return S.head(t, d, 1, css=('bridge/bridge.css',), body_class='bridge', math=True).replace('</head>', S.calculator(), 1)
     band = S.topbar(1, 'bridges')
     C, D = TUTH['classes'], TUTH['dates']
     n_br, written, warns, wanted, step_report = len(C) - 1, 0, [], [], []

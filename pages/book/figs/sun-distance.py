@@ -50,5 +50,5 @@ s += [k.sun(E[0] + ds, E[1], rs, glow=False), k.moon(E[0] + dm, E[1], rm),
       k.note(W, H, 'not to scale: the Sun is far bigger and farther than drawn')]
 F.save('same-size', k, W, H, 'The Sun and the Moon cover the same angle',
        'From the Earth on the left, two lines of sight spread out at a small angle. The Moon, small and near, just fills the angle. '
-       'Much farther along, the Sun, much bigger, fills the same angle. So the Sun is bigger than the Moon by the same factor that it is farther away. '
+       'Much farther along, the Sun, much wider, fills the same angle. So the Sun is wider than the Moon by the same factor that it is farther away. '
        'Not to scale.', s)

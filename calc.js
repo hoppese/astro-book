@@ -1,0 +1,337 @@
+// calc.js: the calculator on the Bridges and the book's chapters (Seth, 2026-12-21): a round button at the bottom right,
+// a small panel with two modes. Calculate: type an expression, words such as "million" welcome. Convert: type "0.7 au",
+// pick km; the line under the answer says which factor was used.
+//
+// One file, no imports, no outside requests, nothing saved but the last few lines (sessionStorage, this browser session).
+// - A page of this site loads it with <script defer src="calc.js" data-mount>, which puts the button on the page.
+// - The graded question packages (intro-astronomy questions/build.py) put this same file and calc.css in their bundle and
+//   call globalThis.phys115Calc.mount() themselves, in place of the Physics 1 calculator.
+// - Node: require('./calc.js') gives the arithmetic and the conversions (tests/calc.test.js).
+// The expressions are read by the small parser below. Nothing typed is ever run as code.
+(function () {
+  'use strict';
+
+  // ------------------------------------------------------------------ the parser
+  const WORDS = { thousand: 1e3, million: 1e6, millions: 1e6, billion: 1e9, billions: 1e9, trillion: 1e12, trillions: 1e12 };
+  const rad = Math.PI / 180;
+  const FN = {      // angles in degrees
+    sqrt: Math.sqrt, cbrt: Math.cbrt,
+    sin: (x) => Math.sin(x * rad), cos: (x) => Math.cos(x * rad), tan: (x) => Math.tan(x * rad),
+    asin: (x) => Math.asin(x) / rad, acos: (x) => Math.acos(x) / rad, atan: (x) => Math.atan(x) / rad,
+  };
+  const oops = (m) => { const e = new Error(m); e.plain = true; return e; };
+
+  /** The text cut into pieces: { n: number } | { w: word } | { o: sign } */
+  function pieces(text) {
+    const s = String(text).toLowerCase().replace(/[\u2212\u2013\u2014]/g, '-').replace(/[\u00d7\u22c5\u00b7]/g, '*').replace(/\u00f7/g, '/').replace(/\u221a/g, ' sqrt ')
+      .replace(/\u221b/g, ' cbrt ').replace(/\u03c0/g, ' pi ').replace(/\u00b2/g, '^2').replace(/\u00b3/g, '^3').replace(/\*\*/g, '^').replace(/[\u00a0\u2009\u202f]/g, ' ');
+    const out = [];
+    let i = 0;
+    while (i < s.length) {
+      const rest = s.slice(i);
+      let m;
+      if ((m = /^\s+/.exec(rest))) { i += m[0].length; continue; }
+      if ((m = /^(\d[\d,]*\.?\d*|\.\d+)(e[+-]?\d+)?/.exec(rest))) {
+        const whole = m[1].split('.')[0];
+        if (whole.includes(',') && !/^\d{1,3}(,\d{3})+$/.test(whole)) throw oops('Commas go between groups of three digits: 384,000. For a decimal, use a point: 0.7.');
+        out.push({ n: Number(m[0].replace(/,/g, '')) }); i += m[0].length; continue;
+      }
+      if ((m = /^[a-z]+/.exec(rest))) { out.push({ w: m[0] }); i += m[0].length; continue; }
+      if ('+-*/^()'.includes(s[i])) { out.push({ o: s[i] }); i++; continue; }
+      throw oops(`I cannot read “${s[i]}”.`);
+    }
+    return out;
+  }
+
+  /** The value of an expression. ans: the last answer. Throws an Error with a plain message. */
+  function evaluate(text, ans) {
+    const T = pieces(text);
+    let i = 0, depth = 0;
+    if (!T.length) throw oops('Type something to work out.');
+    const is = (o) => i < T.length && T[i].o === o;
+    function sum() {
+      let v = product();
+      while (is('+') || is('-')) { const o = T[i++].o, b = product(); v = o === '+' ? v + b : v - b; }
+      return v;
+    }
+    function product() {
+      let v = signed();
+      for (;;) {
+        if (is('*')) { i++; v *= signed(); } else if (is('/')) {
+          i++; const b = signed();
+          if (b === 0) throw oops('That divides by zero.');
+          v /= b;
+        } else if (i < T.length && (is('(') || (T[i].w && !(T[i].w in WORDS) && T[i].w !== 'x'))) v *= power();      // 2(3 + 4), 2 pi
+        else if (i < T.length && T[i].w === 'x') { i++; v *= signed(); }                                            // 2 x 3
+        else return v;
+      }
+    }
+    function signed() {
+      if (is('-')) { i++; return -signed(); }
+      if (is('+')) { i++; return signed(); }
+      return power();
+    }
+    function power() {      // -3^2 is -9, and 2^3^2 is 2^9, as in a textbook
+      const b = atom();
+      if (!is('^')) return b;
+      i++;
+      const v = Math.pow(b, signed());
+      return v;
+    }
+    function atom() {
+      let v = bare();
+      while (i < T.length && T[i].w in WORDS) v *= WORDS[T[i++].w];
+      return v;
+    }
+    function bare() {
+      if (++depth > 400) throw oops('That is too long.');
+      const t = T[i++];
+      if (!t) throw oops('It stops too early: something is missing at the end.');
+      if (t.n !== undefined) {
+        if (i < T.length && T[i].n !== undefined) throw oops('Two numbers in a row: put a sign between them.');
+        return t.n;
+      }
+      if (t.o === '(') {
+        const v = sum();
+        if (is(')')) i++; else if (i < T.length) throw oops('I cannot read that: check the parentheses.');      // a last ) may be left out
+        return v;
+      }
+      if (t.w === 'pi') return Math.PI;
+      if (t.w === 'ans') { if (typeof ans !== 'number') throw oops('There is no last answer yet.'); return ans; }
+      if (t.w && Object.prototype.hasOwnProperty.call(FN, t.w)) return FN[t.w](is('(') ? bare() : power());
+      if (t.w) throw oops(`I do not know “${t.w}”. For units, use Convert.`);
+      throw oops(t.o === ')' ? 'There is a ) with no ( before it.' : `A number is missing next to “${{ '*': '×', '/': '÷', '-': '−' }[t.o] || t.o}”.`);
+    }
+    const v = sum();
+    if (i < T.length) throw oops(T[i].o === ')' ? 'There is a ) with no ( before it.' : 'I cannot read that: a sign is missing.');
+    if (Number.isNaN(v)) throw oops('That has no answer (the square root of a negative number, for example).');
+    if (!Number.isFinite(v)) throw oops('That is too large to work out.');
+    return v;
+  }
+
+  // ------------------------------------------------------------------ showing a number
+  const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  const minus = (s) => s.replace('-', '−');
+  const near = (a, b) => Math.abs(a - b) <= 1e-12 * Math.abs(b);
+  /** Up to 4 significant figures (all of them when the number has 5 or fewer, such as 365.25); "million", "billion", "trillion" from a million up. */
+  function rounded(x) {
+    if (x === 0) return 0;
+    if (Math.abs(x) >= 1 && Math.abs(x) < 1e6 && near(Math.round(x), x)) return Math.round(x);
+    const five = Number(x.toPrecision(5));
+    return near(five, x) ? five : Number(x.toPrecision(4));
+  }
+  function say(x) {
+    const r = rounded(x), a = Math.abs(r);
+    const plain = (y) => minus(y.toLocaleString('en-US', { maximumFractionDigits: 12, useGrouping: true }));
+    const scaled = (d, w) => plain(Number((r / d).toPrecision(6))) + ' ' + w;
+    if (a === 0) return '0';
+    if (a >= 1e18 || a < 1e-9) {
+      const [m, e] = r.toExponential().split('e');
+      return minus(m) + ' × 10' + String(Number(e)).split('').map((c) => SUP[c]).join('');
+    }
+    if (a >= 1e12) return scaled(1e12, 'trillion');
+    if (a >= 1e9) return scaled(1e9, 'billion');
+    if (a >= 1e6) return scaled(1e6, 'million');
+    if (a >= 1e-6) return plain(r);
+    return scaled(1e-9, 'billionths');
+  }
+  const eq = (x) => (near(rounded(x), x) || x === 0 ? '= ' : '≈ ') + say(x);
+
+  // ------------------------------------------------------------------ the units
+  // Definitions and nominal values:
+  //   au        149,597,870,700 m exactly (IAU 2012 Resolution B2)
+  //   light     c = 299,792,458 m/s exactly (SI); a light-year is c for a Julian year of 365.25 days (IAU)
+  //   parsec    648,000/π au exactly (IAU 2015 Resolution B2)
+  //   mile      1,609.344 m exactly (international mile)
+  //   radii     the Sun 695,700 km, the Earth 6,378.1 km at the equator (IAU 2015 Resolution B3, nominal)
+  //   masses    GM divided by G: GM of the Sun 1.3271244e20 and of the Earth 3.986004e14 m³/s² (IAU 2015 B3, nominal),
+  //             G = 6.67430e-11 m³/(kg s²) (CODATA 2018 and 2022)
+  //   year      365.25 days of 86,400 s (Julian year)
+  const AU = 149597870.7, C = 299792.458, DAY = 86400, YEAR = 365.25 * DAY, G = 6.6743e-11;
+  const UNITS = [      // [kind, one, many, size in the kind's base unit, other ways to type it]
+    ['length', 'km', 'km', 1, 'kilometer kilometers kilometre kilometres kms'],
+    ['length', 'm', 'm', 0.001, 'meter meters metre metres'],
+    ['length', 'mile', 'miles', 1.609344, 'mi'],
+    ['length', 'au', 'au', AU, 'a.u. astronomical-unit astronomical-units'],
+    ['length', 'light-second', 'light-seconds', C, 'ls lightsecond lightseconds'],
+    ['length', 'light-minute', 'light-minutes', C * 60, 'lm lightminute lightminutes light-min'],
+    ['length', 'light-year', 'light-years', C * YEAR, 'ly lyr lightyear lightyears'],
+    ['length', 'parsec', 'parsecs', AU * 648000 / Math.PI, 'pc'],
+    ['length', 'Earth radius', 'Earth radii', 6378.1, 'r_earth r⊕'],
+    ['length', 'solar radius', 'solar radii', 695700, 'sun-radius sun-radii r_sun r☉ r⊙'],
+    ['angle', 'degree', 'degrees', 1, '° deg degs'],
+    ['angle', 'arcminute', 'arcminutes', 1 / 60, '′ \' arcmin arcmins'],
+    ['angle', 'arcsecond', 'arcseconds', 1 / 3600, '″ " arcsec arcsecs'],
+    ['angle', 'radian', 'radians', 180 / Math.PI, 'rad rads'],
+    ['time', 'second', 'seconds', 1, 's sec secs'],
+    ['time', 'minute', 'minutes', 60, 'min mins'],
+    ['time', 'hour', 'hours', 3600, 'h hr hrs'],
+    ['time', 'day', 'days', DAY, 'd'],
+    ['time', 'year', 'years', YEAR, 'yr yrs y'],
+    ['mass', 'kg', 'kg', 1, 'kilogram kilograms kgs'],
+    ['mass', 'Earth mass', 'Earth masses', 3.986004e14 / G, 'm_earth m⊕'],
+    ['mass', 'solar mass', 'solar masses', 1.3271244e20 / G, 'sun-mass sun-masses m_sun m☉ m⊙'],
+  ].map(([kind, one, many, size, more]) => ({ kind, one, many, size, more: more.split(' ') }));
+  const KINDS = { length: 'Distance', angle: 'Angle', time: 'Time', mass: 'Mass' };
+  const DEFAULT = { km: 'au', m: 'km', mile: 'km', au: 'km', 'light-second': 'km', 'light-minute': 'au', 'light-year': 'au', parsec: 'light-year', 'Earth radius': 'km', 'solar radius': 'km',
+    degree: 'arcminute', arcminute: 'degree', arcsecond: 'degree', radian: 'degree', second: 'minute', minute: 'hour', hour: 'day', day: 'year', year: 'day', kg: 'Earth mass', 'Earth mass': 'kg', 'solar mass': 'Earth mass' };
+  const key = (s) => s.toLowerCase().trim().replace(/^of /, '').replace(/[\s-]+/g, '-');
+  const NAMES = new Map();
+  for (const u of UNITS) for (const n of [u.one, u.many, ...u.more]) NAMES.set(key(n), u);
+  const unit = (s) => NAMES.get(key(String(s))) || null;
+
+  /** "0.7 AU", "0.7 au to km", "4 light years in au" -> { x, from, to (or null) } */
+  function readConvert(text, ans) {
+    let s = String(text).trim(), to = null;
+    if (!s) throw oops('Type a number and its unit, such as 0.7 au.');
+    const m = /^(.*?)\s+(?:to|in|into|as|=)\s+(\S.*)$/i.exec(s);
+    if (m) { to = unit(m[2]); if (!to) throw oops(`I do not know the unit “${m[2].trim()}”.`); s = m[1].trim(); }
+    for (let i = 0; i < s.length; i++) {      // the longest ending that is a unit
+      if (i && /[a-z]/i.test(s[i - 1]) && /[a-z]/i.test(s[i])) continue;      // never inside a word
+      const from = unit(s.slice(i));
+      if (!from) continue;
+      const num = s.slice(0, i).trim();
+      return { x: num ? evaluate(num, ans) : 1, from, to };
+    }
+    let bare = true; try { evaluate(s, ans); } catch (e) { bare = false; }
+    throw oops(bare ? 'Add a unit after the number, such as 0.7 au.' : 'I cannot read that. Type a number and its unit, such as 0.7 au.');
+  }
+  const named = (x, u) => (say(x) === '1' ? u.one : u.many);
+  /** { value, text, factor }: the answer, and one line with the factor that gave it. */
+  function convert(x, from, to) {
+    if (from.kind !== to.kind) throw oops(`${from.many} measure ${KINDS[from.kind].toLowerCase()}, and ${to.many} measure ${KINDS[to.kind].toLowerCase()}: they cannot be converted.`);
+    const f = from.size / to.size, value = from === to ? x : x * f;
+    const line = from === to ? 'The same unit: nothing to do.'
+      : f >= 1 ? `1 ${from.one} ${eq(f)} ${named(f, to)}, so multiply by ${say(f)}.`
+        : `1 ${to.one} ${eq(1 / f)} ${named(1 / f, from)}, so divide by ${say(1 / f)}.`;
+    return { value, text: `${say(x)} ${named(x, from)} ${eq(value)} ${named(value, to)}`, factor: line };
+  }
+
+  const api = { evaluate, say, eq, rounded, UNITS, unit, readConvert, convert, DEFAULT, mount };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+  globalThis.phys115Calc = api;
+  const me = document.currentScript;
+  if (me && me.hasAttribute('data-mount')) { try { mount(); } catch (e) { console.error('calculator: not shown', e); } }
+
+  // ------------------------------------------------------------------ the button and the panel
+  /** opts.button, opts.body: extra classes for the button and the page; opts.clear: see place() below (all for the question packages). */
+  function mount(opts) {
+    const doc = document, o = opts || {};
+    if (doc.getElementById('pc-panel')) return null;
+    const el = (tag, attrs, ...kids) => { const n = doc.createElement(tag); for (const a in attrs || {}) n.setAttribute(a, attrs[a]); for (const k of kids) if (k != null) n.append(k); return n; };
+    const KEY = 'phys115-calc-v1';
+    let S = {}; try { S = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { /* private mode */ }
+    let hist = Array.isArray(S.h) ? S.h.filter((x) => x && typeof x.e === 'string' && Number.isFinite(x.v)).slice(-5) : [];
+    let ans = hist.length ? hist[hist.length - 1].v : undefined, mode = S.m === 'v' ? 'v' : 'c';
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ h: hist, m: mode })); } catch (e) { /* private mode, full */ } };
+
+    const btn = el('button', { type: 'button', class: ('pc-btn ' + (o.button || '')).trim(), 'aria-label': 'Calculator and unit converter', title: 'Calculator and unit converter', 'aria-expanded': 'false', 'aria-controls': 'pc-panel' });
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="4.5" y="2.5" width="15" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7.5" y="5.5" width="9" height="4" rx="1" fill="currentColor"/><g fill="currentColor"><circle cx="8.6" cy="13.2" r="1.15"/><circle cx="12" cy="13.2" r="1.15"/><circle cx="15.4" cy="13.2" r="1.15"/><circle cx="8.6" cy="17.4" r="1.15"/><circle cx="12" cy="17.4" r="1.15"/><circle cx="15.4" cy="17.4" r="1.15"/></g></svg>';
+    const tab = (id, t, pane) => el('button', { type: 'button', role: 'tab', id, class: 'pc-tab', 'aria-controls': pane }, t);
+    const tC = tab('pc-tc', 'Calculate', 'pc-c'), tV = tab('pc-tv', 'Convert', 'pc-v');
+    const shut = el('button', { type: 'button', class: 'pc-x', 'aria-label': 'Close the calculator', title: 'Close (Esc)' }, '✕');
+    const field = (id, ph) => el('input', { type: 'text', id, class: 'pc-in', placeholder: ph, autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'go' });
+
+    const list = el('ol', { class: 'pc-hist', 'aria-label': 'The last few lines' });
+    const inC = field('pc-e', '150 million / 384,000'), outC = el('p', { class: 'pc-out', role: 'status' });
+    const goC = el('button', { type: 'button', class: 'pc-go', 'aria-label': 'Work it out' }, '=');
+    const KEYS = [['+', '+', 'plus'], ['−', '−', 'minus'], ['×', '×', 'times'], ['÷', '÷', 'divided by'], ['(', '(', 'open parenthesis'], [')', ')', 'close parenthesis'],
+      ['x²', '²', 'squared'], ['xʸ', '^', 'to the power'], ['√', '√(', 'square root'], ['million', ' million ', 'million'], ['billion', ' billion ', 'billion'], ['Ans', 'Ans', 'last answer']];
+    const keys = el('div', { class: 'pc-keys' }, ...KEYS.map(([k, t, say_]) => {
+      const b = el('button', { type: 'button', class: 'pc-key', 'aria-label': say_ }, k);
+      b.addEventListener('mousedown', (e) => e.preventDefault());      // the cursor stays in the box
+      b.addEventListener('click', () => {
+        const a = inC.selectionStart ?? inC.value.length, z = inC.selectionEnd ?? a;
+        inC.setRangeText(t, a, z, 'end'); inC.focus({ preventScroll: true });
+      });
+      return b;
+    }));
+    const paneC = el('div', { class: 'pc-pane', role: 'tabpanel', id: 'pc-c', 'aria-labelledby': 'pc-tc' }, list,
+      el('label', { for: 'pc-e', class: 'pc-lab' }, 'Type a calculation, then Enter'), el('div', { class: 'pc-row' }, inC, goC), outC, keys);
+
+    const inV = field('pc-q', '0.7 au'), sel = el('select', { id: 'pc-to', class: 'pc-sel' });
+    for (const k in KINDS) sel.append(el('optgroup', { label: KINDS[k] }, ...UNITS.filter((u) => u.kind === k).map((u) => el('option', { value: u.one }, u.many))));
+    sel.value = 'km';
+    const goV = el('button', { type: 'button', class: 'pc-go pc-gow' }, 'Convert');
+    const outV = el('p', { class: 'pc-out', role: 'status' }), how = el('p', { class: 'pc-how' });
+    const paneV = el('div', { class: 'pc-pane', role: 'tabpanel', id: 'pc-v', 'aria-labelledby': 'pc-tv' },
+      el('label', { for: 'pc-q', class: 'pc-lab' }, 'Type a number and its unit'), inV,
+      el('div', { class: 'pc-row pc-torow' }, el('label', { for: 'pc-to', class: 'pc-lab' }, 'to'), sel, goV), outV, how,
+      el('p', { class: 'pc-hint' }, 'You can also type it all: 4 light-years to au.'));
+
+    const panel = el('div', { class: 'pc-panel', id: 'pc-panel', role: 'dialog', 'aria-label': 'Calculator and unit converter' },
+      el('div', { class: 'pc-bar' }, el('div', { class: 'pc-tabs', role: 'tablist', 'aria-label': 'Calculate or convert' }, tC, tV), shut), paneC, paneV);
+    panel.hidden = true;
+    doc.body.append(btn, panel);
+    doc.body.classList.add('pc-has', ...(o.body ? [o.body] : []));
+
+    const bad = (out, e) => { out.textContent = e && e.plain ? e.message : 'I cannot read that.'; out.className = 'pc-out pc-bad'; };
+    function drawHist() {
+      list.hidden = !hist.length;
+      list.replaceChildren(...hist.map((x) => {
+        const b = el('button', { type: 'button', title: 'Use this line again' }, `${x.e} ${eq(x.v)}`);
+        b.addEventListener('click', () => { inC.value = x.e; inC.focus({ preventScroll: true }); });
+        return el('li', null, b);
+      }));
+      list.scrollTop = list.scrollHeight;
+    }
+    function calc() {
+      const e = inC.value.trim();
+      try {
+        const v = evaluate(e, ans);
+        ans = v; outC.textContent = eq(v); outC.className = 'pc-out';
+        hist = hist.filter((x) => x.e !== e).concat({ e: e.slice(0, 200), v }).slice(-5); drawHist(); save(); inC.select();
+      } catch (err) { bad(outC, err); }
+    }
+    let picked = false;
+    function conv() {
+      how.textContent = '';
+      try {
+        const q = readConvert(inV.value, ans);
+        if (q.to) { sel.value = q.to.one; picked = true; }
+        let to = unit(sel.value);
+        if (to.kind !== q.from.kind && !q.to && !picked) { to = unit(DEFAULT[q.from.one]); sel.value = to.one; }
+        const r = convert(q.x, q.from, to);
+        outV.textContent = r.text; outV.className = 'pc-out'; how.textContent = r.factor;
+      } catch (err) { bad(outV, err); }
+    }
+    // the unit typed decides what the list offers first; a choice the student made stays while it can
+    inV.addEventListener('input', () => {
+      let from; try { from = readConvert(inV.value, ans).from; } catch (e) { return; }
+      if (from && (unit(sel.value).kind !== from.kind || (!picked && unit(sel.value) === from))) { sel.value = DEFAULT[from.one]; picked = false; }
+    });
+    sel.addEventListener('change', () => { picked = true; if (inV.value.trim()) conv(); });
+    goC.addEventListener('click', calc); goV.addEventListener('click', conv);
+    const enter = (box, run) => box.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); run(); } });
+    enter(inC, calc); enter(inV, conv);
+
+    function pick(m, focus) {
+      mode = m;
+      for (const [t, p, k] of [[tC, paneC, 'c'], [tV, paneV, 'v']]) { const on = k === m; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; p.hidden = !on; }
+      if (focus) (m === 'c' ? inC : inV).focus({ preventScroll: true });
+      save();
+    }
+    tC.addEventListener('click', () => pick('c', true)); tV.addEventListener('click', () => pick('v', true));
+    for (const t of [tC, tV]) t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); pick(mode === 'c' ? 'v' : 'c'); (mode === 'c' ? tC : tV).focus();
+    });
+    const isOpen = () => !panel.hidden;
+    function open() { panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); doc.body.classList.add('pc-open'); pick(mode, true); }
+    function close(back) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); doc.body.classList.remove('pc-open'); if (back) btn.focus({ preventScroll: true }); }
+    btn.addEventListener('click', () => (isOpen() ? close(true) : open()));
+    shut.addEventListener('click', () => close(true));
+    doc.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen() && !e.defaultPrevented) { const inside = panel.contains(doc.activeElement) || doc.activeElement === btn; e.preventDefault(); close(inside); } });
+    // opts.clear: the id of something else at the bottom right (the packages' score): left of it, or above it on a phone
+    function place() {
+      const x = o.clear && doc.getElementById(o.clear), r = x && !x.hidden && x.offsetWidth ? x.getBoundingClientRect() : null, H = innerHeight;
+      btn.style.right = btn.style.bottom = '';
+      if (!r) return;
+      if (innerWidth > 560 && r.left >= btn.offsetWidth + 14) { btn.style.right = Math.round(innerWidth - r.left + 8) + 'px'; btn.style.bottom = Math.max(4, Math.round(H - r.bottom + (r.height - btn.offsetHeight) / 2)) + 'px'; }
+      else btn.style.bottom = Math.round(H - r.top + 8) + 'px';
+    }
+    if (o.clear) { addEventListener('resize', place); const x = doc.getElementById(o.clear); if (x && globalThis.ResizeObserver) new ResizeObserver(place).observe(x); place(); }
+    drawHist(); pick(mode);
+    return { open, close, isOpen, btn, panel };
+  }
+})();

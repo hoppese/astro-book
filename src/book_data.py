@@ -16,7 +16,7 @@ Chapters without a source page are built as outlines (their question, classes, l
 CHAPTERS = [
   # ---------------------------------------------------------------- semester 1
   dict(id='scale', sem='s1', title='How far away is everything?', days=[1, 5], sims=['cosmic-distance-ladder'], os=['1.1-1.7', 'App. C'],
-       lede='The sizes and distances in astronomy run over more powers of ten than anything else in science. Powers of ten and ratios are the tools to handle them.'),
+       lede='The sizes and distances in astronomy run from a small planet to billions of light-years. Ratios, “how many times farther?”, are the tool to handle them.'),
   dict(id='sky', sem='s1', title='The sky and the celestial sphere', days=[2, 3, 4], sims=['celestial-sphere'], os=['2.1', '4.1', '4.3'],
        lede='The whole sky turns around us once a day. Where its pole stands tells you your latitude, and the Sun and the stars do not keep quite the same time.'),
   dict(id='moon', sem='s1', title='The Moon: phases and motion', days=[6, 7], sims=['moon-phases'], os=['4.5'],
@@ -38,7 +38,7 @@ CHAPTERS = [
   dict(id='copernicus', sem='s1', title='Copernicus, Galileo and the phases of Venus', days=[21, 22], sims=['planetary-configurations'], os=['2.4', '3.1'],
        lede='How far Venus and Mercury stray from the Sun gives the sizes of their orbits, and Venus’s phases decided between the two pictures.'),
   dict(id='kepler', sem='s1', title='Kepler’s laws', days=[23, 24], sims=['keplers-laws'], os=['3.1'],
-       lede='Kepler found the shape of Mars’s orbit by triangulation: an ellipse, swept at a rate set by the law of areas.'),
+       lede='Three laws describe how every planet moves: the shape of its orbit, where it goes faster, and how long its year is.'),
   dict(id='gravity', sem='s1', title='Newton’s gravity and orbits', days=[25, 26, 30], sims=[], os=['3.2', '3.3', '3.6'],
        lede='One law of gravity explains falling apples and orbiting moons, and Kepler’s third law becomes a way to weigh the Sun and the planets.'),
   dict(id='motion', sem='s1', title='Matter in motion', days=[29], sims=[], os=['3.2', '3.4'],
