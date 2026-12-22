@@ -15,8 +15,8 @@ spread: back | The <b>spread</b> of repeated readings is your uncertainty | <b>s
   - average :: The average is your value; the spread of the readings is how sure you are.
 try-polaris: back | try | read its altitude, the second number of <b>Az / Alt</b>
   ? The first number of <b>Az / Alt</b> (the azimuth) says Polaris is…
-  - due south :: An azimuth near 0° is due north: Polaris is the pole star of the north.
-  + due north, near 0°
+  - due south :: Azimuth goes around from 0° (north) to 360° (north again), so 359° is almost due north: Polaris is the pole star of the north.
+  + due north, within a degree of 0° (359° is just west of north)
 laptop: ahead | so all the talks run from one laptop | one laptop
   + one laptop
   - each group’s own laptop :: The slides come by Monday evening so that all the talks run from one laptop.
@@ -35,6 +35,7 @@ try-light: ahead | try | How long ago did the light in your own image leave your
     <li>The noon Sun climbed from January to now because its <b>declination</b> grew: the tilt of the Earth’s axis, not a change in our distance from the Sun.</li>
     <li>A spring semester catches the Sun crossing the celestial equator, where it climbs fastest, but neither turning point. So the tilt comes from the <b>climb</b>, not from the top of the curve.</li>
     <li>Your latitude two ways: the altitude of the pole by night, and \(\varphi = 90^\circ - a + \delta\) from the noon Sun by day.</li>
+    <li>The same rule gives the Sun’s declination if you know your latitude: \(\delta = a + \varphi - 90^\circ\). At latitude 30° with the noon Sun 65° high, \(\delta = 65^\circ + 30^\circ - 90^\circ = +5^\circ\).</li>
     <li>The <b>spread</b> of repeated readings is your uncertainty. Two results agree if they are closer than their spreads.</li>
   </ul>
   <!--STEP:Polaris, and your noon write-ups-->
@@ -65,9 +66,10 @@ try-light: ahead | try | How long ago did the light in your own image leave your
   <!--STEP:your object on the ladder-->
   <!--SIM:cosmic-distance-ladder-->
   <ol class="steps">
-    <li>Find your object’s distance in one of your sources. Drag <b>distance (log scale)</b> to it.</li>
+    <li>Find your object’s distance in one of your sources. Drag <b>distance (log scale)</b> to it. The sim uses parsecs: 1 pc is 3.26 light-years, and 1 Mpc is 3.26 million.</li>
     <li>Read <b>most direct method</b> and <b>light travel time</b>. How long ago did the light in your own image leave your object?</li>
-    <li>Click <b>the Sun</b>, the edge of this semester’s ladder. How many faint gridlines (each 10 times farther) lie between it and your object?</li>
+    <li>Drag through the other galaxies, near and far. Which kind of star measures the near ones, and what measures the very far ones?</li>
+    <li>Click <b>the Sun</b>, the edge of this semester’s ladder, and read its <b>light travel time</b>. How does it compare with your object’s?</li>
   </ol>
   <!--BOOK:scale-->
   <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on the distance ladder: which rung reaches which kind of object.</p>

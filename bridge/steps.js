@@ -39,7 +39,7 @@
   function leftText({ blanks = 0, tries = 0, videos = 0 }) {
     const parts = [];
     if (blanks) parts.push(blanks === 1 ? 'fill in the blank' : `fill in the ${blanks} blanks`);
-    if (tries) parts.push(tries === 1 ? 'answer the question under Try this' : `answer the ${tries} questions under Try this`);
+    if (tries) parts.push(tries === 1 ? 'answer “What did you see?”' : `answer the ${tries} “What did you see?” questions`);
     if (videos) parts.push(videos === 1 ? 'start the video' : `start the ${videos} videos`);
     if (!parts.length) return '';
     return 'To unlock Continue: ' + (parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1]) + '.';
@@ -104,6 +104,7 @@
       let blank = null;
       if (ans) {
         blank = el('span', { class: 'rc-blank' }, el('span', { class: 'sr' }, 'blank, fill it in below'));
+        if (ans.getAttribute('data-n')) blank.setAttribute('data-n', ans.getAttribute('data-n'));
         ans.parentNode.insertBefore(blank, ans);
         ans.classList.add('rc-hide');
       }
@@ -162,7 +163,7 @@
     const toc = main.querySelector('nav.btoc');
     if (toc) toc.after(nav); else main.prepend(nav);
 
-    const quiz = doc.querySelector('a.hw-go');
+    const quiz = doc.querySelector('a.hw-go'), num = +(main.getAttribute('data-steps').match(/\d+$/) || [0])[0];
     const feet = steps.map((st, k) => {
       const say = el('p', { class: 'st-left', id: `st-left-${k + 1}`, 'aria-live': 'polite' });
       const back = el('button', { type: 'button', class: 'st-btn st-back' }, '‹ Back');
@@ -183,7 +184,8 @@
         });
       } else {
         fin = el('div', { class: 'st-fin', role: 'status' }, el('p', { class: 'st-fin-h' }, '✓ You have finished the reading for this Bridge.'),
-          el('p', {}, 'The graded questions are in Moodle', quiz ? ': ' : '.', quiz ? (() => { const a = quiz.cloneNode(true); a.className = ''; return a; })() : null));
+          quiz ? el('p', {}, 'Next, the graded questions in Moodle: ', (() => { const a = quiz.cloneNode(true); a.className = ''; return a; })())
+            : el('p', {}, 'Next, the graded questions. They are in Moodle: on the course page’s Schedule, tap ', el('b', {}, `Bridge ${num}`), ', then ', el('b', {}, `Open Bridge ${num} questions`), '.'));
       }
       st.append(...[fin, el('div', { class: 'st-foot' }, back, say, goBtn)].filter(Boolean));
       if (!st.hasAttribute('tabindex')) st.setAttribute('tabindex', '-1');
@@ -219,10 +221,22 @@
       steps[k].setAttribute('aria-label', `Step ${k + 1} of ${S}: ${title(k)}`);
     }
     doc.body.classList.add('st-on');
-    // a link to a place on the page (#ahead, a term) opens its step if that step is open already
+    // a link to a place on the page (#ahead, #st-3, a term) opens its step if that step is open already; if not, a line
+    // under the step list says which step the link meant. ?at=words (the links from the graded questions) then goes to the
+    // paragraph or list item of that step that starts with those words, and marks it for a moment.
+    const flat = (t) => t.replace(/\s+/g, ' ').trim();
+    const spot = (st) => { const at = flat(new URLSearchParams(location.search).get('at') || ''); if (!at) return null;
+      return [...st.querySelectorAll('li, p, td')].find((e) => flat(e.textContent).startsWith(at)) || null; };
+    const notYet = el('p', { class: 'st-notyet', role: 'status' }); notYet.hidden = true; nav.append(notYet);
     const toHash = () => { let t = null; try { t = location.hash.length > 1 && doc.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {} if (!t) return false;
       const k = t.classList && t.classList.contains('st-step') ? steps.indexOf(t) : stepOf(t) >= 0 ? stepOf(t) : t.querySelector && t.querySelector('.st-step') ? stepOf(t.querySelector('.st-step')) : -1;
-      if (k >= 0 && M.reachable(k)) { go(k, { focus: false }); t.scrollIntoView(); return true; } return false; };
+      if (k < 0) return false;
+      notYet.hidden = M.reachable(k);
+      if (!M.reachable(k)) { notYet.textContent = `That link goes to step ${k + 1}, “${title(k)}”. It opens when you have finished the steps before it.`; return false; }
+      go(k, { focus: false });
+      const s = t === steps[k] ? spot(t) : null;
+      if (s) { s.classList.add('st-spot'); setTimeout(() => s.classList.remove('st-spot'), 6000); s.scrollIntoView({ block: 'center' }); } else t.scrollIntoView();
+      return true; };
     go(cur, { focus: false });
     toHash();
     addEventListener('hashchange', toHash);

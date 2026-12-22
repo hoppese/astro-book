@@ -24,7 +24,8 @@
   /** The text cut into pieces: { n: number } | { w: word } | { o: sign } */
   function pieces(text) {
     const s = String(text).toLowerCase().replace(/[\u2212\u2013\u2014]/g, '-').replace(/[\u00d7\u22c5\u00b7]/g, '*').replace(/\u00f7/g, '/').replace(/\u221a/g, ' sqrt ')
-      .replace(/\u221b/g, ' cbrt ').replace(/\u03c0/g, ' pi ').replace(/\u00b2/g, '^2').replace(/\u00b3/g, '^3').replace(/\*\*/g, '^').replace(/[\u00a0\u2009\u202f]/g, ' ');
+      .replace(/\u221b/g, ' cbrt ').replace(/\u03c0/g, ' pi ').replace(/\u00b2/g, '^2').replace(/\u00b3/g, '^3').replace(/\*\*/g, '^').replace(/[\u00a0\u2009\u202f]/g, ' ')
+      .replace(/(\d|\))\s*\u00b0/g, '$1 ');      // cos 84° is cos 84: angles are in degrees anyway
     const out = [];
     let i = 0;
     while (i < s.length) {
@@ -236,7 +237,7 @@
     const inC = field('pc-e', '150 million / 384,000'), outC = el('p', { class: 'pc-out', role: 'status' });
     const goC = el('button', { type: 'button', class: 'pc-go', 'aria-label': 'Work it out' }, '=');
     const KEYS = [['+', '+', 'plus'], ['−', '−', 'minus'], ['×', '×', 'times'], ['÷', '÷', 'divided by'], ['(', '(', 'open parenthesis'], [')', ')', 'close parenthesis'],
-      ['x²', '²', 'squared'], ['xʸ', '^', 'to the power'], ['√', '√(', 'square root'], ['million', ' million ', 'million'], ['billion', ' billion ', 'billion'], ['Ans', 'Ans', 'last answer']];
+      ['x²', '²', 'squared'], ['xʸ', '^', 'to the power'], ['√', '√(', 'square root'], ['∛', '∛(', 'cube root'], ['cos', 'cos(', 'cosine, angle in degrees'], ['million', ' million ', 'million'], ['billion', ' billion ', 'billion'], ['Ans', 'Ans', 'last answer']];
     const keys = el('div', { class: 'pc-keys' }, ...KEYS.map(([k, t, say_]) => {
       const b = el('button', { type: 'button', class: 'pc-key', 'aria-label': say_ }, k);
       b.addEventListener('mousedown', (e) => e.preventDefault());      // the cursor stays in the box

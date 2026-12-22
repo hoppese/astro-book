@@ -26,8 +26,8 @@ test('saved progress is cleaned', () => {
 test('what is left, in words', () => {
   assert.strictEqual(B.leftText({}), '');
   assert.strictEqual(B.leftText({ blanks: 1 }), 'To unlock Continue: fill in the blank.');
-  assert.strictEqual(B.leftText({ blanks: 2, tries: 1 }), 'To unlock Continue: fill in the 2 blanks and answer the question under Try this.');
-  assert.strictEqual(B.leftText({ blanks: 2, tries: 2, videos: 1 }), 'To unlock Continue: fill in the 2 blanks, answer the 2 questions under Try this and start the video.');
+  assert.strictEqual(B.leftText({ blanks: 2, tries: 1 }), 'To unlock Continue: fill in the 2 blanks and answer “What did you see?”.');
+  assert.strictEqual(B.leftText({ blanks: 2, tries: 2, videos: 1 }), 'To unlock Continue: fill in the 2 blanks, answer the 2 “What did you see?” questions and start the video.');
 });
 
 const tasks = [{ id: 'a', step: 0, kind: 'blank' }, { id: 'b', step: 0, kind: 'try' }, { id: 'c', step: 1, kind: 'blank' }, { id: 'video:0', step: 2, kind: 'video' }];
@@ -42,7 +42,7 @@ test('Continue waits for every task of the step', () => {
   assert.ok(M.complete('a'));
   assert.ok(!M.complete('a'));                              // only once
   assert.ok(!M.complete('nope'));
-  assert.strictEqual(M.left(0).text, 'To unlock Continue: answer the question under Try this.');
+  assert.strictEqual(M.left(0).text, 'To unlock Continue: answer “What did you see?”.');
   M.complete('b');
   assert.ok(M.canContinue(0));
   assert.ok(M.advance(0));

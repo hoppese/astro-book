@@ -33,10 +33,10 @@ body.pc-has:not(.ac-has-calc) { padding-bottom: 72px; }      /* the end of the p
 .pc-hist li { margin: 0; padding: 0; }
 .pc-hist button { width: 100%; text-align: right; border: 0; background: transparent; padding: 2px 4px; border-radius: 6px; font-size: 14px !important; color: var(--pc-muted) !important; cursor: pointer; overflow-wrap: anywhere; }
 .pc-hist button:hover { background: var(--pc-bg); }
-.pc-keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 8px; }
+.pc-keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
 .pc-key { height: 36px; padding: 0; border: 1px solid var(--pc-rule); border-radius: 8px; background: var(--pc-bg); font-size: 15px !important; cursor: pointer; }
 .pc-key:hover { border-color: var(--pc-acc); }
-.pc-key:nth-child(n+10) { font-size: 13px !important; }
+.pc-key:nth-child(n+11) { font-size: 13px !important; }
 @media (max-width: 1100px) { body.pc-open { padding-bottom: 430px; } }      /* the page can be scrolled clear of the open panel */
 @media (max-width: 560px) {      /* a phone: a sheet along the bottom; the page can still be scrolled above it */
   .pc-btn:not(.ac-calc-btn) { right: 8px; bottom: 8px; width: 44px; height: 44px; }

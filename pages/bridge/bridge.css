@@ -70,12 +70,14 @@ body.bridge { overflow-x: clip; }
 .bridge .vid-todo .slot { aspect-ratio: 16 / 6; border: 2px dashed var(--rule); color: var(--muted); font-weight: 700; background: transparent; }
 /* a sim with its steps: beside it in the side margin on a wide screen, under it otherwise */
 .sim-pair { margin: 20px 0; } .sim-pair figure.simf { margin: 0; }
-.sim-steps { margin-top: 12px; font-size: 16px; line-height: 1.45; }
+.sim-pair { display: flex; flex-direction: column; } .sim-pair > .sim-steps { order: -1; }   /* narrow: what to do, then the sim */
+.sim-steps { margin: 0 0 14px; font-size: 16px; line-height: 1.45; }
 .sim-steps .dig-k, .bridge .hw-try > b { display: block; font: 700 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--zi, var(--accent)); margin-bottom: 4px; }
 .sim-steps ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
 @media (min-width: 1180px) {
   .sim-pair { display: grid; grid-template-columns: minmax(0, var(--col)) minmax(0, 1fr); gap: 24px; align-items: start; margin-right: calc(-1 * var(--side)); }
-  .sim-steps { margin-top: 4px; font-size: 15.5px; border-left: 3px solid var(--zl, var(--rule)); padding-left: 12px; }
+  .sim-pair > .sim-steps { order: 0; }
+  .sim-steps { margin: 4px 0 0; font-size: 15.5px; border-left: 3px solid var(--zl, var(--rule)); padding-left: 12px; }
 }
 /* Dig deeper (build.py dig_layout) and the textbook and book links: in the side margin on a wide screen, folds in the
    column otherwise (guide.css gives the narrow layout below 1180px) */
@@ -209,7 +211,10 @@ body.ed-on .st-nav, body.ed-on .st-foot, body.ed-on .st-fin { display: none; }
 .rc-why.rc-why-t { display: block; font-size: 14px; color: var(--muted); }
 .rc-why.rc-why-t::before { content: "Wrong choice: "; font-weight: 600; }
 .rc-blank { display: inline-block; min-width: 3.4em; height: 1.15em; vertical-align: -0.2em; border-bottom: 2.5px solid var(--accent); background: var(--accent-soft); border-radius: 4px 4px 0 0; }
+.st-notyet { margin: 8px 0 0; font-size: 15px; color: var(--st-bad); }
+.st-spot { background: var(--accent-soft); border-radius: 6px; box-shadow: 0 0 0 5px var(--accent-soft); }
 .rc-blank::after { content: "?"; display: block; text-align: center; font-weight: 700; color: var(--accent); line-height: 1.15em; }
+.rc-blank[data-n]::after { content: attr(data-n) "?"; }
 .rc-ans.rc-hide { display: none; }
 .rc-ans.rc-filled { background: var(--st-good-soft); border-radius: 4px; box-shadow: 0 0 0 2px var(--st-good-soft); }
 ol li.rc-li { list-style: none; margin-left: -1.2em; }
@@ -218,3 +223,9 @@ ol li.rc-li { list-style: none; margin-left: -1.2em; }
   .st-nav, .st-foot, .rc, .rc-blank { display: none !important; }
   .rc-ans.rc-hide { display: inline !important; }
 }
+
+/* A small table inside a reading list (an angle and its number). */
+table.mini { border-collapse: collapse; margin: 8px 0 2px; font-size: 0.95em; }
+table.mini th { text-align: left; font-weight: 600; padding: 3px 10px 3px 0; }
+table.mini td { text-align: right; padding: 3px 8px; border-left: 1px solid rgba(128,128,128,0.3); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { table.mini { font-size: 0.85em; } table.mini td { padding: 3px 5px; } }

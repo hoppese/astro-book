@@ -105,12 +105,13 @@ def _section(body, k, sid):
     if not m: fail(k, f'no <section id="{sid}">')
     return m.start(), m.end()
 
-def rc_panel(c):
-    """A check's panel (bridge/steps.js makes it work): the choices as buttons, a feedback line, each choice's words."""
+def rc_panel(c, n=0):
+    """A check's panel (bridge/steps.js makes it work): the choices as buttons, a feedback line, each choice's words.
+    n: which blank of its paragraph it fills, when the paragraph has more than one (0: the only one)."""
     right = [i for i, ch in enumerate(c['choices']) if ch[1]][0]
     opts = ''.join(f'<button type="button" class="rc-opt" data-k="{i}">{ch[0]}</button>' for i, ch in enumerate(c['choices']))
     whys = ''.join(f'<span class="rc-why" data-k="{i}" hidden>{ch[2]}</span>' for i, ch in enumerate(c['choices']) if ch[2])
-    label = 'What did you see?' if c.get('tryit') else 'Fill in the blank'
+    label = 'What did you see?' if c.get('tryit') else f'Fill in blank {n}' if n else 'Fill in the blank'
     return (f'<span class="rc{" rc-try" if c.get("tryit") else ""}" data-rc="{esc(c["id"])}" data-v="{fnv(c["id"] + "|" + str(right))}" '
             f'role="group" aria-label="{label} (not graded)" hidden>'
             f'<span class="rc-head"><span class="rc-k">{label}</span> <span class="rc-ng">not graded</span></span>'
@@ -124,7 +125,7 @@ def place_checks(body, checks, k):
     and the panel goes at the end of the list item or paragraph it is in (before a list or box inside it). A try-it check:
     `at` must be found exactly once in its section, inside an <ol class="steps"> (a sim's Try this) or <ol class="hw-steps">
     (a Try it box); the panel becomes the last step of that list."""
-    edits = []
+    edits, texts = [], []
     maths = [(m.start(), m.end()) for m in re.finditer(r'\\\(.*?\\\)|\\\[.*?\\\]', body, re.S)]
     tree = S._Tree(body)
     def chain(a, b):
@@ -147,7 +148,7 @@ def place_checks(body, checks, k):
             ols = [n for n in chain(p0, p0 + len(at)) if n['tag'] == 'ol' and set((n['attrs'].get('class') or '').split()) & {'steps', 'hw-steps'}]
             if not ols: fail(k, f'check {cid}: a try-it check quotes words of a Try-this list (<ol class="steps"> or <ol class="hw-steps">); "{at}" is not in one')
             ol = ols[-1]
-            edits.append((ol['close_start'], ol['close_start'], '<li class="rc-li">' + rc_panel(c) + '</li>'))
+            edits.append((ol['close_start'], ol['close_start'], '<li class="rc-li">' + rc_panel(c) + '</li>', len(edits)))
             continue
         blank = c['blank']
         i = at.find(blank)
@@ -159,10 +160,16 @@ def place_checks(body, checks, k):
         if not hosts: fail(k, f'check {cid}: "{at}" is not inside a list item or a paragraph')
         host = hosts[-1]
         stop = next((kk['start'] for kk in host['kids'] if kk['tag'] in ('ul', 'ol', 'div', 'figure', 'table') and kk['start'] >= b), host['close_start'])
-        edits += [(a, a, f'<span class="rc-ans" data-rc="{esc(cid)}">'), (b, b, '</span>'), (stop, stop, rc_panel(c))]
-    # from the end, so earlier positions stay right; at one position: the end of a blank, then a panel, then a blank's start
+        texts.append((stop, a, b, c))
+    # a paragraph with more than one blank: its panels in the order of the blanks, and both numbered ("Fill in blank 1")
+    for stop, a, b, c in texts:
+        same = sorted(t[1] for t in texts if t[0] == stop)
+        n = same.index(a) + 1 if len(same) > 1 else 0
+        edits += [(a, a, f'<span class="rc-ans" data-rc="{esc(c["id"])}"{f" data-n=\"{n}\"" if n else ""}>', 0), (b, b, '</span>', 0), (stop, stop, rc_panel(c, n), a)]
+    # from the end, so earlier positions stay right; at one position: the end of a blank, then the panels (in the order of
+    # their blanks), then a blank's start
     order = lambda t: 0 if t == '</span>' else 2 if t.startswith('<span class="rc-ans"') else 1
-    for s, e, text in sorted(edits, key=lambda x: (x[0], order(x[2])), reverse=True):
+    for s, e, text, _ in sorted(edits, key=lambda x: (x[0], order(x[2]), x[3]), reverse=True):
         body = body[:s] + text + body[e:]
     return body
 

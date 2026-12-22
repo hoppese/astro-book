@@ -137,5 +137,22 @@ class TheBridges(unittest.TestCase):
             self.assertTrue(0 in rights and 1 in rights, f'{f}: the right choice is always in the same place')
         self.assertGreaterEqual(n, 7)
 
+class TwoBlanks(unittest.TestCase):
+    def test_panels_in_the_order_of_the_blanks_and_numbered(self):
+        page = '''<!--CHECKS
+b: back | second thing | second
+  + second
+  - other :: no
+a: back | first thing | first
+  + first
+  - other :: no
+-->
+<section id="back"><h2>Practice: x</h2><p>The first thing and the second thing.</p></section>'''
+        body, checks = B.parse_checks(page, 1)
+        out = B.place_checks(body, checks, 1)
+        self.assertLess(out.index('class="rc" data-rc="a"'), out.index('class="rc" data-rc="b"'))
+        self.assertIn('data-rc="a" data-n="1"', out); self.assertIn('data-rc="b" data-n="2"', out)
+        self.assertIn('Fill in blank 1', out); self.assertIn('Fill in blank 2', out); self.assertNotIn('Fill in the blank', out)
+
 if __name__ == '__main__':
     unittest.main()
