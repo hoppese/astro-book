@@ -53,7 +53,7 @@ Read `s1-03.html` or `s1-05.html` as worked examples.
   about 40 and 40; the schedule sometimes forces otherwise (class 4: 61 and 19), and the header says so honestly.
 - Every segment has the four labels: **Screen**, **Students**, **Teacher**, **Done when**. Someone who was not in the
   planning must be able to run it from the plan alone.
-- Today's ideas opens with the **Kickoff** (from class 2 on): 6 minutes, 2 points, in Moodle, on the Prep of Bridge n−1,
+- Today's ideas opens with the **Kickoff** (from class 2 on): 6 minutes of class, 2 points, in Moodle (it closes at 2:45, 15 minutes after class starts: Seth, 2026-12-22), on the Prep of Bridge n−1,
   described by topic only ("three questions on the phases and the two kinds of month"), never the questions.
 - The shape of Today's ideas: Kickoff, **Predict** (a commitment before any explanation, on a pair whiteboard or by hands),
   **Explore** (the planetarium or a sim, students driving), **Mini-lecture** (titled "Mini-lecture: …", 10 minutes or
