@@ -18,6 +18,8 @@ sim or an equation (the build warns); extras in Dig deeper. Tags:
                                 to it, and its frame takes the sim's own height (same site), so nothing is cut off. The sims
                                 carry their own name, so the frame has no title bar. An <ol class="steps"> right after it
                                 sits beside it on a wide screen ("Try this"), under it otherwise.
+  <!--FIG:name-->               a still drawing (goes in a <figure> with a <figcaption>): pages/bridge/figs/name.svg.html, or the
+                                book's own pages/book/figs/name.svg.html
   <!--VIDEO:youtube-id|title-->  a video, loaded on request; 'todo' shows a marked "Video to come" space
   <!--OPENSTAX:2.1-->           a link (only a link) to that OpenStax Astronomy 2e section, set like Dig deeper
   <!--BOOK:id-->                a link to that chapter of the course's own book (book_data.CHAPTERS), set the same way
@@ -77,6 +79,13 @@ ASTRO_SPRINTS = {d: SIMS_SITE + 'drills/' + d + '/?course=' + SPRINT_COURSE
 def day(d): return f'{WD[d.weekday()]}, {d.strftime("%B")} {d.day}'
 def short(d): return f'{WD[d.weekday()][:3]} {d.strftime("%b")} {d.day}'
 def title_of(blocks): return '; '.join(b[1] for b in blocks if b[0] != 'flex')
+
+def still(here, name, k):
+    """A still drawing (<!--FIG:name-->), from the Bridges' figs folder or the book's."""
+    for d in ('bridge', 'book'):
+        p = os.path.join(here, '..', 'pages', d, 'figs', name + '.svg.html')
+        if os.path.exists(p): return open(p, encoding='utf8').read().strip()
+    raise SystemExit(f'bridge {k}: no drawing named {name} in pages/bridge/figs or pages/book/figs')
 
 def sim(sid, q=''):
     u = S.sim_url(sid, q)
@@ -278,6 +287,7 @@ def build(here, moodle=None):
             else: body = re.sub(r'<!--STEP:.*?-->\s*', '', body, flags=re.S)
             body = S.fix_links(body)
             body = re.sub(r'<!--WRITTEN:(\d\d)-->', lambda m: written_set(here, k, m.group(1)), body)
+            body = re.sub(r'<!--FIG:([\w-]+)-->', lambda m: still(here, m.group(1), k), body)
             body = re.sub(r'<!--SIM:([\w-]+)(\?[^>]*?)?-->', lambda m: sim(m.group(1), m.group(2) or ''), body)
             body = re.sub(r'(<figure class="card simf".*?</figure>)\s*(<ol class="steps">.*?</ol>)',
                           lambda m: '<div class="sim-pair">' + m.group(1) + '<div class="sim-steps"><b class="dig-k">Try this</b>' + m.group(2).replace('<ol class="steps">', '<ol>', 1) + '</div></div>', body, flags=re.S)
