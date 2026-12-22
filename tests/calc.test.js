@@ -52,3 +52,25 @@ test('what students type', () => {
   assert.equal(a.text, '0.7 au ≈ 104.7 million km'); assert.equal(a.factor, '1 au ≈ 149.6 million km, so multiply by 149.6 million.');
   assert.equal(C.convert(30, C.unit('arcmin'), C.unit('degrees')).factor, '1 degree = 60 arcminutes, so divide by 60.');
 });
+
+test('readings as the planetarium writes them: angles, clock times, dates', () => {
+  const a = (t) => C.answer(C.work(t));
+  assert.equal(a('40° 27′ 05″'), '≈ 40.4514°, which is 40° 27′ 05″');
+  assert.equal(a('40 deg 27\' 5"'), a('40° 27′ 05″'));
+  assert.equal(a('(40° 27′ 05″ + 41° 10′ 0″)/2'), '≈ 40.809°, which is 40° 48′ 33″');
+  assert.equal(a('90° - 40° 27′'), '= 49.55°, which is 49° 33′ 00″');
+  assert.equal(a('40° 30′ / 0° 30′'), '= 81');      // a ratio of two angles is a plain number
+  assert.equal(a('15:11:20 − 09:41:51'), '≈ 5.49139 hours, which is 5 h 29 min 29 s');
+  assert.equal(a('42 h 28 m 40 s'), '≈ 42.4778 hours, which is 42 h 28 min 40 s');
+  assert.equal(a('2035-09-15 - 2020-10-13'), '= 5,450 days');
+  assert.throws(() => C.work('2027-02-30'), /no date/);
+  assert.throws(() => C.work('log(3)'), /No logs/);
+  assert.equal(a('cos 84°'), '≈ 0.1045');           // a bare number of degrees answers as before
+});
+test('degrees, arcminutes and arcseconds convert both ways', () => {
+  let q = C.readConvert('40° 27′ 05″ to arcseconds');
+  assert.equal(C.convert(q.x, q.from, q.to, 4, q.typed).text, '40° 27′ 05″ = 145,625 arcseconds');
+  q = C.readConvert('40.4514 degrees to dms');
+  assert.equal(C.convert(q.x, q.from, q.to).text, '40.4514 degrees = 40° 27′ 05″');
+  q = C.readConvert('12 arcminutes'); assert.equal(q.x, 12);      // one unit alone stays that unit
+});

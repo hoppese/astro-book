@@ -43,6 +43,7 @@ only when the repository has a GitHub remote. A page's History shows its earlier
   Teacher view: add `?preview=teacher` to a Bridge's address. Tests: `python3 -m unittest discover tests` and
   `node --test tests/*.test.js`.
 - `pages/class/s1-NN.html`: optional, the "More for this class" part of a class page (links Seth adds).
+- `MAIN` in `src/course_build.py`: the one planetarium activity each class page marks "do this one"; the others are marked optional.
 - `pages/plan/s1-NN.html`: the instructor's 80-minute lesson plans (Today's ideas, then Project time), built by
   `src/plan_build.py`; `pages/plan/PLAN-TEMPLATE.md` is the template and its conventions. `tools/check_tuth.py` checks each
   written plan adds to 80 minutes with both parts; `tools/master.py` links them.

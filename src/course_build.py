@@ -77,11 +77,20 @@ def chapters_of(n):
 
 def sims_of(n): return list(dict.fromkeys(s for c in chapters_of(n) for s in c['sims']))
 
-def lab_item(lid):
+# The one activity to do in class when several are linked (the time each takes was measured by working through them: see
+# astro-labs planetarium/AUDIT-2026-12-22-labs.md). The others are marked optional. Seth's to change: class -> lab id.
+MAIN = {2: 'polaris-latitude', 4: 'months', 8: 'eclipse-timing', 9: 'half-moon', 10: 'obliquity', 11: 'retrograde', 13: 'elongation', 14: 'kepler-mars', 20: 'mars-parallax'}
+LONG = {'kepler-earth', 'kepler-orbit', 'venus-transit-1769'}      # 90 minutes and more: longer than any class
+def main_first(n, il): m = MAIN.get(n); return ([m] + [l for l in il if l != m]) if m in il else il
+def lab_list(n, il):
+    il = sorted(main_first(n, il), key=lambda l: l in LONG); two = len(il) > 1 and MAIN.get(n) in il
+    return '<ul class="links">' + ''.join(lab_item(l, ('' if not two else 'do this one' if l == MAIN[n] else 'a project: longer than a class' if l in LONG else 'optional, if you have time')) for l in il) + '</ul>'
+
+def lab_item(lid, mark=''):
     g, p = S.lab_guide(lid), S.lab_in_planetarium(lid)
     t = esc(S.lab_title(lid))
     main = f'<a href="{esc(g)}">{t}</a>' if g else t
-    return (f'<li>{main}' + (f'<span class="lk-more"> · <a href="{esc(p)}" target="_blank" rel="noopener">open it in the planetarium ↗</a></span>' if p else '') + '</li>')
+    return (f'<li>{main}' + (f'<span class="act-mark{" main" if mark.startswith("do") else ""}">{mark}</span>' if mark else '') + (f'<span class="lk-more"> · <a href="{esc(p)}" target="_blank" rel="noopener">open it in the planetarium ↗</a></span>' if p else '') + '</li>')
 
 # ------------------------------------------------------------------ the class pages
 # what a class page's own source starts as (the editor offers it when there is none yet)
@@ -116,7 +125,7 @@ def class_pages():
             # (Project time when the planetarium block is there, else here). Students never see the word "lab".
             il = [l for l in labs if l not in PROJ_LABS]
             act_here = not any(k == 'lab' for k, _, _ in proj) or whole
-            if il and act_here: o += f'<h3>{ACT_H(il)}</h3><ul class="links">' + ''.join(lab_item(l) for l in il) + '</ul>'
+            if il and act_here: o += f'<h3>{ACT_H(il)}</h3>' + lab_list(n, il)
             if sims: o += '<h3>Sims</h3><ul class="links">' + ''.join(f'<li><a href="{esc(S.sim_url(s))}" target="_blank" rel="noopener">{esc(SIMS.get(s, s))} ↗</a></li>' for s in sims) + '</ul>'
             o += f'<h3>The planetarium</h3><ul class="links"><li><a href="{esc(S.planetarium())}" target="_blank" rel="noopener">Open the planetarium ↗</a></li></ul>'
             if chs: o += '<h3>Background reading</h3><ul class="links">' + ''.join(f'<li><a href="../book/{c["id"]}.html">{esc(c["title"])}</a> (the book)</li>' for c in chs) + '</ul>'
@@ -143,7 +152,7 @@ def class_pages():
                     if l not in pl and S.lab_guide(l): pl.append(l)
             if pl: o += '<h3>Project guides</h3><ul class="links">' + ''.join(lab_item(l) for l in pl) + '</ul>'
             il = [l for l in labs if l not in PROJ_LABS]
-            if il and any(k == 'lab' for k, _, _ in proj): o += f'<h3>{ACT_H(il)}</h3><ul class="links">' + ''.join(lab_item(l) for l in il) + '</ul>'
+            if il and any(k == 'lab' for k, _, _ in proj): o += f'<h3>{ACT_H(il)}</h3>' + lab_list(n, il)
             also = [p for p in running(n) if p['id'] not in shown]
             if also:
                 o += '<h3>Also running</h3><ul class="links running">' + ''.join(

@@ -6,6 +6,8 @@
 // - A page of this site loads it with <script defer src="calc.js" data-mount>, which puts the button on the page.
 // - The graded question packages (intro-astronomy questions/build.py) put this same file and calc.css in their bundle and
 //   call globalThis.phys115Calc.mount() themselves, in place of the Physics 1 calculator.
+// - The activity guides and the planetarium (astro-labs, planetarium/) carry a copy of this file and calc.css, made by
+//   planetarium/tools/guide/build.py: change them here, then build there. They ask for six figures (data-figs, mount({ figs })).
 // - Node: require('./calc.js') gives the arithmetic and the conversions (tests/calc.test.js).
 // The expressions are read by the small parser below. Nothing typed is ever run as code.
 (function () {
@@ -21,9 +23,26 @@
   };
   const oops = (m) => { const e = new Error(m); e.plain = true; return e; };
 
+  // Readings as the planetarium writes them (2026-12-22): an angle 40° 27′ 05″ (or 27′ 18″, 5.3″) is taken in degrees, a clock time
+  // 15:11:20 (or 42 h 28 m 40 s) in hours, a date 2035-09-15 (with 14:30 after it, or without) in days. k: see work() below.
+  const NUM = '(\\d+(?:\\.\\d*)?|\\.\\d+)', MIN = "\\s*(?:′|’|'(?!')|arcminutes?|arcmins?)", SEC = "\\s*(?:″|”|\"|''|arcseconds?|arcsecs?)";
+  const ANGLE = new RegExp(`${NUM}\\s*(?:°|degrees?|degs?)\\s*(?:${NUM}${MIN})(?:\\s*${NUM}${SEC})?|${NUM}${MIN}(?:\\s*${NUM}${SEC})?|${NUM}${SEC}|${NUM}\\s*°`, 'g');
+  const DATE = /(\d{4})-(\d\d?)-(\d\d?)(?:[\s,t]+(\d\d?):(\d\d)(?::(\d\d(?:\.\d+)?))?)?/g, CLOCK = /(\d+):(\d\d)(?::(\d\d(?:\.\d+)?))?/g, HMS = /(\d+)\s*h(?:ours?|rs?)?\s*(\d+(?:\.\d+)?)\s*m(?:in|inutes?)?\b(?:\s*(\d+(?:\.\d+)?)\s*s(?:ec|econds?)?\b)?/g;
+  const SAME = { a: 1, t: 1, d: 0 };
+  function readings(s, k) {
+    const seen = {}, put = (what, v) => { seen[what] = true; return ` (${v.toFixed(12)}) `; };
+    s = s.replace(DATE, (m, y, mo, d, h, mi, se) => {
+      const t = Date.UTC(+y, mo - 1, +d), D = new Date(t); if (D.getUTCMonth() !== mo - 1 || D.getUTCDate() !== +d) throw oops(`There is no date ${m.trim()}. Write a date as year-month-day: 2027-02-14.`);
+      return put('d', t / 86400000 + 40000 + ((+h || 0) + (+mi || 0) / 60 + (+se || 0) / 3600) / 24 + k.d);
+    });
+    s = s.replace(HMS, (m, h, mi, se) => put('t', (+h + mi / 60 + (+se || 0) / 3600) * k.t)).replace(CLOCK, (m, h, mi, se) => put('t', (+h + mi / 60 + (+se || 0) / 3600) * k.t));
+    s = s.replace(ANGLE, (m, d, m1, s1, m2, s2, s3, d4) => put(d4 ? 'deg' : 'a', ((+(d || d4) || 0) + (+(m1 || m2) || 0) / 60 + (+(s1 || s2 || s3) || 0) / 3600) * k.a));
+    return [s, seen];
+  }
+
   /** The text cut into pieces: { n: number } | { w: word } | { o: sign } */
-  function pieces(text) {
-    const s = String(text).toLowerCase().replace(/[\u2212\u2013\u2014]/g, '-').replace(/[\u00d7\u22c5\u00b7]/g, '*').replace(/\u00f7/g, '/').replace(/\u221a/g, ' sqrt ')
+  function pieces(text, k = SAME) {
+    const s = readings(String(text).toLowerCase(), k)[0].replace(/[\u2212\u2013\u2014]/g, '-').replace(/[\u00d7\u22c5\u00b7]/g, '*').replace(/\u00f7/g, '/').replace(/\u221a/g, ' sqrt ')
       .replace(/\u221b/g, ' cbrt ').replace(/\u03c0/g, ' pi ').replace(/\u00b2/g, '^2').replace(/\u00b3/g, '^3').replace(/\*\*/g, '^').replace(/[\u00a0\u2009\u202f]/g, ' ')
       .replace(/(\d|\))\s*\u00b0/g, '$1 ');      // cos 84° is cos 84: angles are in degrees anyway
     const out = [];
@@ -45,8 +64,8 @@
   }
 
   /** The value of an expression. ans: the last answer. Throws an Error with a plain message. */
-  function evaluate(text, ans) {
-    const T = pieces(text);
+  function evaluate(text, ans, k) {
+    const T = pieces(text, k);
     let i = 0, depth = 0;
     if (!T.length) throw oops('Type something to work out.');
     const is = (o) => i < T.length && T[i].o === o;
@@ -100,6 +119,7 @@
       if (t.w === 'pi') return Math.PI;
       if (t.w === 'ans') { if (typeof ans !== 'number') throw oops('There is no last answer yet.'); return ans; }
       if (t.w && Object.prototype.hasOwnProperty.call(FN, t.w)) return FN[t.w](is('(') ? bare() : power());
+      if (/^(log|ln|lg)/.test(t.w || '')) throw oops('No logs needed in this course: the activity’s guide has a slider or a table for that step.');
       if (t.w) throw oops(`I do not know “${t.w}”. For units, use Convert.`);
       throw oops(t.o === ')' ? 'There is a ) with no ( before it.' : `A number is missing next to “${{ '*': '×', '/': '÷', '-': '−' }[t.o] || t.o}”.`);
     }
@@ -110,21 +130,41 @@
     return v;
   }
 
+  /** The value, and what it is when readings were typed: 'angle' (degrees), 'time' (hours), 'days', or ''. An answer is an angle when it
+   *  doubles as every angle in the line is doubled (a difference, a half, a mean; not a ratio of two), and so on. */
+  function work(text, ans) {
+    const v = evaluate(text, ans), seen = readings(String(text).toLowerCase(), SAME)[1], close = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)), at = (k) => { try { return evaluate(text, ans, { ...SAME, ...k }); } catch (e) { return NaN; } };
+    const kinds = Object.keys(seen).filter((x) => x !== 'deg'); let kind = '';      // (a bare 84° is a plain number: cos 84° answers as it always did)
+    if (kinds.length === 1 && v !== 0) {
+      if (seen.a && close(at({ a: 2 }), 2 * v) && Math.abs(v) <= 360) kind = 'angle';
+      else if (seen.t && close(at({ t: 2 }), 2 * v)) kind = 'time';
+      else if (seen.d && close(at({ d: 1000 }), v)) kind = 'days';
+    }
+    return { v, kind, read: kinds.length > 0 };
+  }
+  /** 40.4514 -> 40° 27′ 05″ ; hours -> 5 h 29 min 29 s */
+  function sexa(x, u, digits) {
+    const p = 10 ** (digits || 0), a = Math.round(Math.abs(x) * 3600 * p), s = a % (60 * p), m = Math.floor(a / (60 * p)) % 60, d = Math.floor(a / (3600 * p));
+    return (x < 0 && a ? '\u2212' : '') + `${d}${u[0]}${String(m).padStart(2, '0')}${u[1]}${(s / p).toFixed(digits || 0).padStart(digits ? 3 + digits : 2, '0')}${u[2]}`;
+  }
+  const dms = (x) => sexa(x, ['° ', '′ ', '″'], Math.abs(x) < 1 ? 1 : 0);
+  const hms = (x) => (Math.abs(x) < 1 / 60 ? `${+(x * 3600).toFixed(1)} s` : sexa(x, [' h ', ' min ', ' s'], 0).replace(/^(\u2212?)0 h /, '$1'));
+
   // ------------------------------------------------------------------ showing a number
   const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   const minus = (s) => s.replace('-', '−');
   const near = (a, b) => Math.abs(a - b) <= 1e-12 * Math.abs(b);
   /** Up to 4 significant figures (all of them when the number has 5 or fewer, such as 365.25); "million", "billion", "trillion" from a million up. */
-  function rounded(x) {
+  function rounded(x, figs = 4) {
     if (x === 0) return 0;
     if (Math.abs(x) >= 1 && Math.abs(x) < 1e6 && near(Math.round(x), x)) return Math.round(x);
     const five = Number(x.toPrecision(5));
-    return near(five, x) ? five : Number(x.toPrecision(4));
+    return near(five, x) ? five : Number(x.toPrecision(figs || 4));
   }
-  function say(x) {
-    const r = rounded(x), a = Math.abs(r);
+  function say(x, figs) {
+    const r = rounded(x, figs), a = Math.abs(r);
     const plain = (y) => minus(y.toLocaleString('en-US', { maximumFractionDigits: 12, useGrouping: true }));
-    const scaled = (d, w) => plain(Number((r / d).toPrecision(6))) + ' ' + w;
+    const scaled = (d, w) => plain(Number((r / d).toPrecision(8))) + ' ' + w;
     if (a === 0) return '0';
     if (a >= 1e18 || a < 1e-9) {
       const [m, e] = r.toExponential().split('e');
@@ -136,7 +176,12 @@
     if (a >= 1e-6) return plain(r);
     return scaled(1e-9, 'billionths');
   }
-  const eq = (x) => (near(rounded(x), x) || x === 0 ? '= ' : '≈ ') + say(x);
+  const eq = (x, figs) => (near(rounded(x, figs), x) || x === 0 ? '= ' : '≈ ') + say(x, figs);
+  /** The answer line of Calculate: six figures where readings (degrees, clock times, dates) were typed. */
+  function answer(w, figs) {
+    const n = Math.max(figs || 4, w.read ? 6 : 4), t = eq(w.v, n);
+    return w.kind === 'angle' ? `${t}°, which is ${dms(w.v)}` : w.kind === 'time' ? `${t} hours, which is ${hms(w.v)}` : w.kind === 'days' ? `${t} days` : t;
+  }
 
   // ------------------------------------------------------------------ the units
   // Definitions and nominal values:
@@ -164,6 +209,7 @@
     ['angle', 'arcminute', 'arcminutes', 1 / 60, '′ \' arcmin arcmins'],
     ['angle', 'arcsecond', 'arcseconds', 1 / 3600, '″ " arcsec arcsecs'],
     ['angle', 'radian', 'radians', 180 / Math.PI, 'rad rads'],
+    ['angle', '° ′ ″', '° ′ ″', 1, 'dms deg-min-sec'],
     ['time', 'second', 'seconds', 1, 's sec secs'],
     ['time', 'minute', 'minutes', 60, 'min mins'],
     ['time', 'hour', 'hours', 3600, 'h hr hrs'],
@@ -172,10 +218,10 @@
     ['mass', 'kg', 'kg', 1, 'kilogram kilograms kgs'],
     ['mass', 'Earth mass', 'Earth masses', 3.986004e14 / G, 'm_earth m⊕'],
     ['mass', 'solar mass', 'solar masses', 1.3271244e20 / G, 'sun-mass sun-masses m_sun m☉ m⊙'],
-  ].map(([kind, one, many, size, more]) => ({ kind, one, many, size, more: more.split(' ') }));
+  ].map(([kind, one, many, size, more]) => ({ kind, one, many, size, more: more.split(' '), dms: one === '° ′ ″' }));
   const KINDS = { length: 'Distance', angle: 'Angle', time: 'Time', mass: 'Mass' };
   const DEFAULT = { km: 'au', m: 'km', mile: 'km', au: 'km', 'light-second': 'km', 'light-minute': 'au', 'light-year': 'au', parsec: 'light-year', 'Earth radius': 'km', 'solar radius': 'km',
-    degree: 'arcminute', arcminute: 'degree', arcsecond: 'degree', radian: 'degree', second: 'minute', minute: 'hour', hour: 'day', day: 'year', year: 'day', kg: 'Earth mass', 'Earth mass': 'kg', 'solar mass': 'Earth mass' };
+    degree: 'arcminute', arcminute: 'degree', arcsecond: 'degree', radian: 'degree', '° ′ ″': 'degree', second: 'minute', minute: 'hour', hour: 'day', day: 'year', year: 'day', kg: 'Earth mass', 'Earth mass': 'kg', 'solar mass': 'Earth mass' };
   const key = (s) => s.toLowerCase().trim().replace(/^of /, '').replace(/[\s-]+/g, '-');
   const NAMES = new Map();
   for (const u of UNITS) for (const n of [u.one, u.many, ...u.more]) NAMES.set(key(n), u);
@@ -186,7 +232,9 @@
     let s = String(text).trim(), to = null;
     if (!s) throw oops('Type a number and its unit, such as 0.7 au.');
     const m = /^(.*?)\s+(?:to|in|into|as|=)\s+(\S.*)$/i.exec(s);
+    const whole = (t) => { const r = readings(t.toLowerCase(), SAME); return r[1].a && /^\s*[-−]?\s*\([\d.]+\)\s*$/.test(r[0]) && /[°d].*\d\s*(′|’|'|arcmin)|(′|’|'|arcmin).*\d/i.test(t) ? evaluate(t, ans) : null; };
     if (m) { to = unit(m[2]); if (!to) throw oops(`I do not know the unit “${m[2].trim()}”.`); s = m[1].trim(); }
+    { const v = whole(s); if (v != null) return { x: v, from: unit('degree'), to, typed: s }; }      // 40° 27′ 05″, whole
     for (let i = 0; i < s.length; i++) {      // the longest ending that is a unit
       if (i && /[a-z]/i.test(s[i - 1]) && /[a-z]/i.test(s[i])) continue;      // never inside a word
       const from = unit(s.slice(i));
@@ -197,22 +245,24 @@
     let bare = true; try { evaluate(s, ans); } catch (e) { bare = false; }
     throw oops(bare ? 'Add a unit after the number, such as 0.7 au.' : 'I cannot read that. Type a number and its unit, such as 0.7 au.');
   }
-  const named = (x, u) => (say(x) === '1' ? u.one : u.many);
+  const named = (x, u, figs) => (say(x, figs) === '1' ? u.one : u.many);
   /** { value, text, factor }: the answer, and one line with the factor that gave it. */
-  function convert(x, from, to) {
+  function convert(x, from, to, figs, typed) {
     if (from.kind !== to.kind) throw oops(`${from.many} measure ${KINDS[from.kind].toLowerCase()}, and ${to.many} measure ${KINDS[to.kind].toLowerCase()}: they cannot be converted.`);
     const f = from.size / to.size, value = from === to ? x : x * f;
+    if (to.dms) return { value, text: `${say(x, 6)} ${named(x, from, 6)} = ${dms(value)}`, factor: '1° is 60′ (arcminutes), and 1′ is 60″ (arcseconds).' };
+    if (typed) return { value, text: `${typed} ${eq(value, 6)} ${named(value, to, 6)}`, factor: 'Degrees, plus arcminutes divided by 60, plus arcseconds divided by 3,600' + (to.one === 'degree' ? '.' : to.one === 'radian' ? ', all divided by 57.3.' : ', then to ' + to.many + '.') };
     const line = from === to ? 'The same unit: nothing to do.'
       : f >= 1 ? `1 ${from.one} ${eq(f)} ${named(f, to)}, so multiply by ${say(f)}.`
         : `1 ${to.one} ${eq(1 / f)} ${named(1 / f, from)}, so divide by ${say(1 / f)}.`;
-    return { value, text: `${say(x)} ${named(x, from)} ${eq(value)} ${named(value, to)}`, factor: line };
+    return { value, text: `${say(x, figs)} ${named(x, from, figs)} ${eq(value, figs)} ${named(value, to, figs)}`, factor: line };
   }
 
-  const api = { evaluate, say, eq, rounded, UNITS, unit, readConvert, convert, DEFAULT, mount };
+  const api = { evaluate, work, answer, dms, hms, say, eq, rounded, UNITS, unit, readConvert, convert, DEFAULT, mount };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   globalThis.phys115Calc = api;
   const me = document.currentScript;
-  if (me && me.hasAttribute('data-mount')) { try { mount(); } catch (e) { console.error('calculator: not shown', e); } }
+  if (me && me.hasAttribute('data-mount')) { try { mount({ figs: +me.dataset.figs || 0, body: me.dataset.body || '' }); } catch (e) { console.error('calculator: not shown', e); } }
 
   // ------------------------------------------------------------------ the button and the panel
   /** opts.button, opts.body: extra classes for the button and the page; opts.clear: see place() below (all for the question packages). */
@@ -237,7 +287,8 @@
     const inC = field('pc-e', '150 million / 384,000'), outC = el('p', { class: 'pc-out', role: 'status' });
     const goC = el('button', { type: 'button', class: 'pc-go', 'aria-label': 'Work it out' }, '=');
     const KEYS = [['+', '+', 'plus'], ['−', '−', 'minus'], ['×', '×', 'times'], ['÷', '÷', 'divided by'], ['(', '(', 'open parenthesis'], [')', ')', 'close parenthesis'],
-      ['x²', '²', 'squared'], ['xʸ', '^', 'to the power'], ['√', '√(', 'square root'], ['∛', '∛(', 'cube root'], ['cos', 'cos(', 'cosine, angle in degrees'], ['million', ' million ', 'million'], ['billion', ' billion ', 'billion'], ['Ans', 'Ans', 'last answer']];
+      ['x²', '²', 'squared'], ['xʸ', '^', 'to the power'], ['√', '√(', 'square root'], ['∛', '∛(', 'cube root'], ['cos', 'cos(', 'cosine, angle in degrees'], ['million', ' million ', 'million'], ['billion', ' billion ', 'billion'], ['Ans', 'Ans', 'last answer'],
+      ['°', '° ', 'degrees'], ['′', '′ ', 'arcminutes'], ['″', '″ ', 'arcseconds']];      // 40° 27′ 05″, as the planetarium writes an angle
     const keys = el('div', { class: 'pc-keys' }, ...KEYS.map(([k, t, say_]) => {
       const b = el('button', { type: 'button', class: 'pc-key', 'aria-label': say_ }, k);
       b.addEventListener('mousedown', (e) => e.preventDefault());      // the cursor stays in the box
@@ -258,7 +309,7 @@
     const paneV = el('div', { class: 'pc-pane', role: 'tabpanel', id: 'pc-v', 'aria-labelledby': 'pc-tv' },
       el('label', { for: 'pc-q', class: 'pc-lab' }, 'Type a number and its unit'), inV,
       el('div', { class: 'pc-row pc-torow' }, el('label', { for: 'pc-to', class: 'pc-lab' }, 'to'), sel, goV), outV, how,
-      el('p', { class: 'pc-hint' }, 'You can also type it all: 4 light-years to au.'));
+      el('p', { class: 'pc-hint' }, 'You can also type it all: 4 light-years to au. An angle such as 40° 27′ 05″ is read as it stands (also typed 40 deg 27\' 5"); “to ° ′ ″” writes one that way.'));
 
     const panel = el('div', { class: 'pc-panel', id: 'pc-panel', role: 'dialog', 'aria-label': 'Calculator and unit converter' },
       el('div', { class: 'pc-bar' }, el('div', { class: 'pc-tabs', role: 'tablist', 'aria-label': 'Calculate or convert' }, tC, tV), shut), paneC, paneV);
@@ -267,10 +318,11 @@
     doc.body.classList.add('pc-has', ...(o.body ? [o.body] : []));
 
     const bad = (out, e) => { out.textContent = e && e.plain ? e.message : 'I cannot read that.'; out.className = 'pc-out pc-bad'; };
+    const lineOf = (x) => { try { return answer({ ...work(x.e, x.v), v: x.v }, o.figs); } catch (e) { return eq(x.v, o.figs); } };
     function drawHist() {
       list.hidden = !hist.length;
       list.replaceChildren(...hist.map((x) => {
-        const b = el('button', { type: 'button', title: 'Use this line again' }, `${x.e} ${eq(x.v)}`);
+        const b = el('button', { type: 'button', title: 'Use this line again' }, `${x.e} ${lineOf(x)}`);
         b.addEventListener('click', () => { inC.value = x.e; inC.focus({ preventScroll: true }); });
         return el('li', null, b);
       }));
@@ -279,8 +331,8 @@
     function calc() {
       const e = inC.value.trim();
       try {
-        const v = evaluate(e, ans);
-        ans = v; outC.textContent = eq(v); outC.className = 'pc-out';
+        const w = work(e, ans), v = w.v;
+        ans = v; outC.textContent = answer(w, o.figs); outC.className = 'pc-out';
         hist = hist.filter((x) => x.e !== e).concat({ e: e.slice(0, 200), v }).slice(-5); drawHist(); save(); inC.select();
       } catch (err) { bad(outC, err); }
     }
@@ -292,7 +344,7 @@
         if (q.to) { sel.value = q.to.one; picked = true; }
         let to = unit(sel.value);
         if (to.kind !== q.from.kind && !q.to && !picked) { to = unit(DEFAULT[q.from.one]); sel.value = to.one; }
-        const r = convert(q.x, q.from, to);
+        const r = convert(q.x, q.from, to, o.figs, q.typed);
         outV.textContent = r.text; outV.className = 'pc-out'; how.textContent = r.factor;
       } catch (err) { bad(outV, err); }
     }
