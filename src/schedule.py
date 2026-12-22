@@ -45,7 +45,7 @@ TUTH = dict(id='s1', term='Spring 2027', time='2:30 p.m.', dates=_tuth(_D.date(2
   ([('lec', 'The wanderers: Ptolemy and Copernicus', ''), ('lab', 'The wandering planets', 'With the class’s Mars and Jupiter marks')], [19, 20]),
   ([('lec', 'Venus and Galileo', 'Predict Venus in the planetarium'), ('flex', 'Flex block', 'Practice questions on the first half if not needed')], [21]),
   ([('lec', 'Kepler’s laws', ''), ('sky', 'Your Venus images', 'Seven weeks of Venus')], [22, 23]),
-  ([('lab', 'Kepler’s triangulation of Mars', ''), ('act', 'Spring-break Eratosthenes: the results', '')], [24, 'day-eratosthenes']),
+  ([('lab', 'Kepler’s laws at work', ''), ('act', 'Spring-break Eratosthenes: the results', '')], [24, 'day-eratosthenes']),
   ([('lec', 'Newton’s gravity and the ratio method', ''), ('flex', 'Flex block', 'Practice in pairs if not needed')], [25]),
   ([('lec', 'Kepler’s third law weighs the Sun', ''), ('rev', 'Midterm review', '')], [26, 27]),
   ([('test', 'Midterm exam', 'The full 80 minutes')], [28]),
