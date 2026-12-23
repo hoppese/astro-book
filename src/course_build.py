@@ -59,6 +59,7 @@ def lanes():
 LANE = lanes()
 PCOL = {p['id']: i for i, p in enumerate(PROJECTS)}
 def proj_guides(p): return [l for l in p['guides'] if l not in NOT_THIS_TERM]
+def own_items(gs): return ''.join(f'<li><a href="../activity/{g}.html">{esc(t)}</a></li>' for g, t in gs)     # the draft semester's own guides (pages/activity)
 PROJ_LABS = {l for p in PROJECTS for l in p['guides']}
 
 def labs_of(n):
@@ -153,7 +154,9 @@ def class_pages():
             for p, st in steps:
                 for l in proj_guides(p):
                     if l not in pl and S.lab_guide(l): pl.append(l)
-            if pl: o += '<h3>Project guides</h3><ul class="links">' + ''.join(lab_item(l) for l in pl) + '</ul>'
+            pl = [l for l in pl if not any(l in p['guides'] and p.get('own') for p, _ in steps)]    # a project with guides of its own shows those
+            mine = [g for p, _ in steps for g in p.get('own', [])]
+            if pl or mine: o += '<h3>Project guides</h3><ul class="links">' + own_items(mine) + ''.join(lab_item(l) for l in pl) + '</ul>'
             il = [l for l in labs if l not in PROJ_LABS]
             if il and any(k == 'lab' for k, _, _ in proj): o += f'<h3>{ACT_H(il)}</h3>' + lab_list(n, il)
             also = [p for p in running(n) if p['id'] not in shown]
@@ -333,8 +336,8 @@ def project_pages():
             o += (f'<li><a href="../class/{S.SID}-{n:02d}.html"><span class="ptl-d">{S.short(D[n - 1])} · Class {n}</span></a>'
                   f'<span class="ptl-m">{esc(mark)}</span><span class="ptl-t">{esc(text)}</span></li>')
         o += '</ol><p class="small">Each step is done in Project time, the second part of that class.</p></div>'
-        gs = [l for l in proj_guides(p) if S.lab_guide(l)]
-        if gs: o += '<div class="sec"><h2>Guides</h2><ul class="links">' + ''.join(lab_item(l) for l in gs) + '</ul></div>'
+        gs = [l for l in proj_guides(p) if S.lab_guide(l)] if not p.get('own') else []
+        if gs or p.get('own'): o += '<div class="sec"><h2>Guides</h2><ul class="links">' + own_items(p.get('own', [])) + ''.join(lab_item(l) for l in gs) + '</ul></div>'
         o += '<p class="daynav"><span></span><a href="' + IDX["projects"] + '">All projects</a><a href="../' + S.INDEX["calendar"] + '">Calendar</a></p></main></div></body></html>\n'
         S.write(f'project/{S.PROJ_PREFIX}{p["id"]}.html', S.glossary(o, f'project {p["id"]}'))
     o = S.head(f'Projects · {S.COURSE}', f'The long projects of {S.COURSE}: what each is, and the classes it runs through.', 1, css=('site.css',), body_class='listpage') + S.topbar(1, 'projects')

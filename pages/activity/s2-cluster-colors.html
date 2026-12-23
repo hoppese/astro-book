@@ -1,0 +1,69 @@
+<!--
+title: From two pictures to the temperatures of the stars
+kind: Telescope project · Star colors · class 4
+about: Measure six stars of a cluster through a blue and a visual filter, by hand, and find out how hot each one is.
+sources: written for Astro Stack v0.0.4 and its sample cluster (made up); walked through in a browser, December 2026. The table is for the sample's own made-up camera: its zero points (varsample.js CLUSTER_ZERO) and E. Mamajek's main-sequence B-V and temperatures.
+-->
+<section id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li>A laptop with <b>Astro Stack</b> open in the browser. Your teacher gives the address.</li>
+    <li>A document with the table below. Work in pairs: one clicks, one writes. Swap after three stars.</li>
+    <li>About 30 minutes. Everyone starts with the <b>sample cluster</b>, whose table is on this page. Then your own.</li>
+  </ul>
+</section>
+<section id="guess">
+  <h2>First, a guess</h2>
+  <p>Will the brightest star in the picture also be the hottest? Write yes or no, and why.</p>
+</section>
+<section id="steps">
+  <h2>Measure the sample cluster</h2>
+  <ol>
+    <li><b>Load it.</b> On the first screen press <b>A star cluster</b>. Wait about 10 seconds. <i>You see:</i> the Measure page, with <b>Two filters</b> chosen.</li>
+    <li><b>Go to single stars.</b> Press <b>Stars</b>, at the top left. <i>You see:</i> the cluster, with three stars marked X, Y and Z. At the right, “Measure on” says <b>The stack of V</b>: four V pictures added together.</li>
+    <li><b>Mark star X.</b> Click it. <i>You see:</i> circles around it, two small plots under the picture, and one row in a table.</li>
+    <li><b>Check the circle.</b> In the plot “Counts inside a circle of this radius” the line at the circle’s edge should stand where the curve has just gone flat. Why there, and not farther out?</li>
+    <li><b>Mark Y and Z.</b> Click Y, then Z. <i>You see:</i> three rows. (The app calls them Target, Comparison and Check. Today that does not matter.)</li>
+    <li><b>Mark three more.</b> Tick <b>Use several comparison stars</b>. For each new star: if the button <b>Comparison</b> is not blue, press it; then click the star. Choose one bright, one middling and one faint, each standing alone. <i>You see:</i> six rows.</li>
+    <li><b>Write down the V counts.</b> Copy the column <b>Counts</b> into your table. The sky’s glow is already taken away.</li>
+    <li><b>Change to B.</b> In “Measure on” choose <b>The stack of B</b>. The same circles stay on the same stars. <i>You see:</i> new numbers. Copy them.</li>
+    <li><b>Divide.</b> For each star, B counts divided by V counts.</li>
+  </ol>
+  <table><tr><th>Star</th><th>V counts</th><th>B counts</th><th>B divided by V</th><th>Temperature (K)</th></tr>
+    <tr><td>X</td><td></td><td></td><td></td><td></td></tr><tr><td>Y</td><td></td><td></td><td></td><td></td></tr><tr><td>Z</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>yours, bright</td><td></td><td></td><td></td><td></td></tr><tr><td>yours, middling</td><td></td><td></td><td></td><td></td></tr><tr><td>yours, faint</td><td></td><td></td><td></td><td></td></tr></table>
+</section>
+<section id="table">
+  <h2>From the ratio to the temperature</h2>
+  <p>This table is for the sample’s camera, and for ordinary stars like the Sun.</p>
+  <table><tr><th>B divided by V</th><th>Temperature (K)</th></tr>
+    <tr><td>0.66</td><td>11,700</td></tr><tr><td>0.60</td><td>9,600</td></tr><tr><td>0.50</td><td>7,800</td></tr><tr><td>0.42</td><td>6,800</td></tr><tr><td>0.35</td><td>5,900</td></tr>
+    <tr><td>0.29</td><td>5,300</td></tr><tr><td>0.24</td><td>4,800</td></tr><tr><td>0.18</td><td>4,100</td></tr></table>
+  <p>Between two rows, go the same share of the way in both columns. <i>Example:</i> 0.32 is halfway between 0.29 and 0.35, so the temperature is halfway between 5,300 and 5,900: 5,600 K.</p>
+</section>
+<section id="think">
+  <h2>What do you find?</h2>
+  <ol>
+    <li>Was your guess right? Point to the two stars that settle it.</li>
+    <li>Compare X, Y and Z with another pair. How many kelvin apart are you? Did you use the same circle?</li>
+    <li>Change “Star, radius” from 6 to 3 and watch the counts. Where did the light go? Does B divided by V change much? Set it back to 6.</li>
+    <li>Which star is a cool one that still sends a lot of light? If all the cluster’s stars are about equally far away, what must be special about it?</li>
+  </ol>
+</section>
+<section id="own">
+  <h2>Your own cluster</h2>
+  <ol>
+    <li>On your Skynet observation page download the <b>FITS</b> files, not the JPGs.</li>
+    <li>In Astro Stack press Load, then <b>Start over</b>, and drop the files in together. Press <b>Stack</b>, then <b>Measure</b> at the top, then <b>Stars</b>.</li>
+    <li>If B and V had different exposure times, divide each count by its time in seconds first.</li>
+    <li><b>Do not use the table above:</b> your camera is a different one. Use the <a href="/astro-labs/planetarium/guide/skynet-star-colors.html#temperature">reference star and the table of real stars</a> in the longer guide.</li>
+  </ol>
+  <aside class="dig" data-title="Why does another camera need another table?"><p>Your camera may catch blue light a little better or worse than the sample’s. That multiplies every star’s B counts by the same number. One star of known color shows what the number is.</p></aside>
+</section>
+<section id="handin">
+  <h2>Hand in (40 points for the whole project)</h2>
+  <ul>
+    <li>Your log from the request, your table, and a screenshot with the six stars marked.</li>
+    <li>Two or three sentences: is the brightest star the hottest, and how do you know?</li>
+  </ul>
+</section>
