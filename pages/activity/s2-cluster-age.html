@@ -1,0 +1,70 @@
+<!--
+title: How old is your cluster?
+kind: Telescope project · Star cluster · class 18
+about: Four real star clusters, one for each team and one for all. The hottest star still on the band tells the age.
+sources: the figure's stars are real: Gaia DR3 members, colors turned into B - V with APASS (activity/s2-clusters.js says how). The clock is the sim hr-diagram-cluster of astro-labs, a simple model: its "turnoff temperature" goes with the age. Done with the figure and the sim in the browser, December 2026: dust taken away: NGC 2362 -0.28, 11 Myr or less (the sim shows no hotter turnoff than 27,800 K); M93 0.05, 660 Myr; NGC 2506 0.33, 2.2 Gyr; M67 0.53, 4.2 Gyr. Catalog ages: 5 Myr, 400 Myr, 2 Gyr, 4 Gyr.
+UNVERIFIED: the teams' own plots from Skynet pictures.
+-->
+<section id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li>Your team, in two pairs, with a laptop each. About 30 minutes.</li>
+    <li>Your own cluster’s plot from class 14, if you have it.</li>
+  </ul>
+</section>
+<section id="first">
+  <h2>Look first</h2>
+  <p>These are <b>real stars</b>, measured by the Gaia satellite. Press each name in turn. Three are the teams’ clusters, and M67 is the one that all of you asked for in class 1.</p>
+  <figure><div data-s2fig="clusters">This figure needs JavaScript. Your teacher has it on paper.</div><figcaption>V against B − V for the stars of four clusters. Drag the green line.</figcaption></figure>
+  <script type="module" src="s2-figs.js"></script>
+  <ol>
+    <li>Each band ends somewhere at the upper left. Put the four clusters in order, youngest first, before you measure anything. Write the order down.</li>
+    <li>Which clusters have giants, at the upper right? Which one has none?</li>
+  </ol>
+</section>
+<section id="read">
+  <h2>Read the end of the band</h2>
+  <p>One pair takes the team’s own cluster, the other takes M67.</p>
+  <ol start="3">
+    <li>Tick <b>Take the dust’s share away</b>. Dust between us and a cluster makes all its stars a little redder, like the milk in the glass.</li>
+    <li>Drag the green line to the <b>bluest end of the band</b>: where the crowd of stars ends, not at a single star far to the left of it. Read B − V.</li>
+    <li>Move the line to the bluest and to the reddest place that you could still defend. Write down those two as well.</li>
+    <li>Turn B − V into a temperature with the table. Between two columns, go the same share of the way.</li>
+  </ol>
+  <table><tr><th>B − V</th><td>−0.30</td><td>−0.20</td><td>−0.10</td><td>0.0</td><td>0.15</td><td>0.30</td><td>0.45</td><td>0.65</td></tr><tr><th>Temperature (K)</th><td>30,000</td><td>19,000</td><td>12,500</td><td>10,000</td><td>8,300</td><td>7,200</td><td>6,500</td><td>5,800</td></tr></table>
+</section>
+<section id="clock">
+  <h2>Set the clock</h2>
+  <p>In this sim all stars of a cluster are born together, and then the cluster grows old.</p>
+  <p><a class="btn" href="/astro-labs/hr-diagram-cluster/" target="_blank" rel="noopener">Open the Cluster Ages sim ↗</a></p>
+  <ol start="7">
+    <li>Drag <b>cluster age</b> slowly from left to right. Which stars leave the band first? Where do they go?</li>
+    <li>Now drag it until <b>turnoff temperature</b> shows your temperature, as nearly as you can. (The turnoff is the hot end of the band.) Read the age. Myr is a million years, Gyr is a billion years. (Is your star hotter than the sim can show? Then the cluster is younger than 11 million years.)</li>
+    <li>Do the same for your bluest and your reddest reading. So the age lies between … and …</li>
+  </ol>
+  <table><tr><th>Cluster</th><th>B − V at the end of the band</th><th>Temperature (K)</th><th>Age</th><th>Between</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td>M67</td><td></td><td></td><td></td><td></td></tr></table>
+  <p>Write both ages on the board, and copy the other teams’.</p>
+</section>
+<section id="yours">
+  <h2>Your own picture</h2>
+  <p>Hold your plot from class 14 beside the figure. The numbers on your axes are not real magnitudes, but the shape is real.</p>
+  <ol start="10">
+    <li>Do you see the same end of the band? The same giants?</li>
+    <li>If there are giants: they have B − V of about 1.0 in nearly every cluster. Count from them to the left. Where does your band end? Does it agree with the figure?</li>
+  </ol>
+  <p>No pictures yet? Write that in your log, with the date of your last request, and go on.</p>
+</section>
+<section id="think">
+  <h2>What do you find?</h2>
+  <ol>
+    <li>Was your order right? What did you look at?</li>
+    <li>The Earth is 4.6 billion years old. Which of the four clusters were there before the Earth?</li>
+    <li>Why does this clock work for a cluster, but not for a single star in the sky?</li>
+  </ol>
+</section>
+<section id="handin">
+  <h2>Hand in (40 points, with your work of classes 13 and 14)</h2>
+  <ul><li>Your table, with “between”.</li><li>Your own plot, if you have one, with one sentence comparing it to the figure.</li><li>A sentence or two for each question.</li></ul>
+  <aside class="dig" data-title="Stars that are too young for their cluster"><p>Look again at M67 and NGC 2506. A few stars sit on the band’s line <b>above</b> its end, where none should be left. They are called blue stragglers. Remember Algol’s riddle: there the lighter star is the old, swollen one. It was once the heavier star. When it swelled, its gas flowed over to its companion, which is now heavy, hot and bright. The stragglers got extra gas too, or two stars became one. More mass moves a star up the band.</p></aside>
+  <aside class="dig" data-title="How good is this clock?"><p>Astronomers who fit all the stars at once, with better models, give about 5 million, 400 million, 2 billion and 4 billion years for the four. Compare with the board. The sim is a simple model, and a small error in the color is a large error in the age when the band is as steep as in a young cluster.</p></aside>
+</section>

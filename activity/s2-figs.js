@@ -4,6 +4,8 @@
 //          have been in August had it only drifted; then the jump is drawn, and they read it off the squares.
 //   hrplot: an empty H-R diagram. The student picks a team, drags each of its stars to the place its two numbers say (they are read
 //          out while dragging) and keeps it there; after the fourth, the other teams' stars can be shown. Kept in this browser only.
+//   clusters: four real star clusters, V against B - V. The student drags a line to the hot end of the band and reads its color, with
+//          the reddening by dust taken away or not (activity/s2-clusters.js).
 //   magslide: a slider from 0 to 5 magnitudes, and how many times as bright that is (two discs whose areas are in that ratio).
 const NS = 'http://www.w3.org/2000/svg';
 const el = (t, a = {}, ...k) => { const e = document.createElementNS(NS, t); for (const [x, v] of Object.entries(a)) e.setAttribute(x, v); e.append(...k); return e; };
@@ -116,7 +118,30 @@ function hrplot(fig) {
   all.addEventListener('click', () => { S.all = true; keep(); draw(); }); wipe.addEventListener('click', () => { S = { team: S.team, put: {}, all: false }; cur = null; keep(); draw(); });
   fig.replaceChildren(h('label', {}, 'Your team: ', team), stars, svg, out, h('div', {}, ok, all, wipe)); draw();
 }
+// Four real clusters. The line's color is B - V as seen, or with the dust's share taken away.
+const CW = 560, CH = 470, CX = [56, 548], CY = [14, 418], CC = [-0.4, 1.6];
+export const cx = (c) => mix(CX[0], CX[1], (c - CC[0]) / (CC[1] - CC[0])), cc = (x) => mix(CC[0], CC[1], (x - CX[0]) / (CX[1] - CX[0]));
+async function clusters(fig) {
+  const { CLUSTERS } = await import('./s2-clusters.js'); let k = 0, line = 1.2, clean = false, drag = false;
+  const svg = el('svg', { viewBox: `0 0 ${CW} ${CH}`, tabindex: 0, role: 'slider', 'aria-label': 'Color of the line, B minus V', 'aria-valuemin': -0.4, 'aria-valuemax': 1.6, style: 'width:100%;max-width:640px;height:auto;background:#10131c;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;display:block' });
+  const txt = (x, y, t, a = 'middle', c = '#aeb9d0', z = 14) => el('text', { x, y, 'text-anchor': a, fill: c, 'font-size': z, 'font-family': 'system-ui, sans-serif' }, t), out = h('p', { 'aria-live': 'polite', style: 'min-height:2em;margin:10px 0 6px' });
+  const btn = CLUSTERS.map((c, i) => h('button', { type: 'button', class: 's2f-btn', onclick: () => { k = i; line = 1.2; draw(); } }, c.name)), box = h('input', { type: 'checkbox', onchange: () => { clean = box.checked; draw(); } });
+  function draw() {
+    const C = CLUSTERS[k], d = clean ? C.dust : 0, V = C.stars.map((s) => s[1]), a = Math.floor(Math.min(...V)) - 0.3, b = Math.ceil(Math.max(...V)), y = (v) => mix(CY[0], CY[1], (v - a) / (b - a)), g = [], shown = line.toFixed(2);
+    for (let c = -0.2; c < 1.5; c += 0.2) g.push(el('line', { x1: cx(c), x2: cx(c), y1: CY[0], y2: CY[1], stroke: '#2b3246' }), txt(cx(c), CY[1] + 20, (Math.abs(c) < 0.01 ? 0 : c).toFixed(1)));
+    for (let v = Math.ceil(a); v <= b; v++) g.push(el('line', { x1: CX[0], x2: CX[1], y1: y(v), y2: y(v), stroke: '#1f2536' }), txt(CX[0] - 8, y(v) + 5, String(v), 'end'));
+    g.push(txt((CX[0] + CX[1]) / 2, CH - 8, 'across: B − V, hot on the left · up: V, bright at the top'));
+    for (const [c, v] of C.stars) if (c - d > CC[0]) g.push(el('circle', { cx: cx(c - d).toFixed(1), cy: y(v).toFixed(1), r: 2.6, fill: c - d < 0.2 ? '#a9c6ff' : c - d < 0.6 ? '#fff4d6' : '#ffc48a' }));
+    g.push(el('line', { x1: cx(line), x2: cx(line), y1: CY[0], y2: CY[1], stroke: '#7be0a0', 'stroke-width': 2.5 }), el('circle', { cx: cx(line), cy: CY[1] - 12, r: 10, fill: '#7be0a0' }));
+    svg.replaceChildren(...g); svg.setAttribute('aria-valuenow', shown); btn.forEach((q, i) => { q.style.background = i === k ? '#1a5fb4' : ''; q.style.color = i === k ? '#fff' : ''; q.setAttribute('aria-pressed', i === k); });
+    out.replaceChildren(h('b', {}, C.name), `, real stars. The line is at B − V = `, h('b', {}, shown.replace('-', '−')), clean ? `. The dust’s share, ${C.dust.toFixed(2)}, is taken away.` : `. (As we see it, through the dust.)`);
+  }
+  const at = (ev) => { const r = svg.getBoundingClientRect(); line = Math.round(Math.max(-0.4, Math.min(1.6, cc((ev.clientX - r.left) / r.width * CW))) * 100) / 100; draw(); };
+  svg.addEventListener('pointerdown', (ev) => { drag = true; svg.setPointerCapture(ev.pointerId); at(ev); }); svg.addEventListener('pointermove', (ev) => { if (drag) at(ev); }); for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, () => { drag = false; });
+  svg.addEventListener('keydown', (ev) => { const m = { ArrowLeft: -0.01, ArrowRight: 0.01 }[ev.key]; if (!m) return; ev.preventDefault(); line = Math.round(100 * Math.max(-0.4, Math.min(1.6, line + m * (ev.shiftKey ? 10 : 1)))) / 100; draw(); });
+  fig.replaceChildren(h('div', {}, ...btn), svg, h('label', { style: 'display:block;margin:10px 0 0' }, box, ' Take the dust’s share away'), out); draw();
+}
 if (typeof document !== 'undefined') {
   document.head.append(h('style', {}, '.s2f-btn{font:inherit;font-weight:600;padding:8px 16px;margin:0 8px 6px 0;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}.s2f-btn[hidden]{display:none}'));
-  for (const f of document.querySelectorAll('[data-s2fig]')) ({ drift, magslide, hrplot })[f.dataset.s2fig]?.(f);
+  for (const f of document.querySelectorAll('[data-s2fig]')) ({ drift, magslide, hrplot, clusters })[f.dataset.s2fig]?.(f);
 }

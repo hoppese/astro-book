@@ -38,7 +38,7 @@ TUTH = dict(id='s2', term='Spring 2028', time='2:30 p.m.', plan=1, draft=True, c
   # ---- 4. How do stars live and die?
   ([('lec', 'Weighing the stars: binaries', ''), ('lab', 'Weighing a double star', 'Two eclipses of Algol, in the planetarium. At the end, groups form for the observing project')], [22, 23]),
   ([('lec', 'How stars are born and live', ''), ('sky', 'A cloud where stars are born', 'Your nebula, in color')], [24, 25]),
-  ([('lec', 'Star clusters and their ages', ''), ('sky', 'How old is your cluster?', '')], [26, 27]),
+  ([('lec', 'Star clusters and their ages', ''), ('sky', 'How old is your cluster?', 'Four real clusters and one clock. Before that, each group sends its observing request')], [26, 27]),
   ([('lec', 'How stars like the Sun die', 'Giants and white dwarfs'), ('sky', 'A star that has died', 'Your planetary nebula, in color')], [28]),
   ([('lec', 'How heavy stars die', 'Supernovae, neutron stars and pulsars'), ('act', 'Observing project: work time', 'Check the images that have come back; ask again if needed')], [29]),
   # ---- 5. How far can we measure?
@@ -68,14 +68,14 @@ PROJECTS = [
   dict(id='three-colors', title='A picture in three colors', short='Three colors', kind='scope', guides=['skynet-color-images'], own=[('s2-three-colors', 'A picture in three colors (request after class 3; picture in class 6)')],
        about='Telescope cameras see only black and white. You take one object through several filters and build the color picture yourself.',
        steps=[(3, 'Request', 'One nebula through three filters', None), (6, 'Make', 'The color picture', 1)]),
-  dict(id='cluster', title='The life story of a star cluster', short='Star cluster', kind='scope', guides=['skynet-cluster-hr', 'skynet-cluster-ages'], own=[('s2-request-team-cluster', 'Ask for your team’s own star cluster (class 8)'), ('s2-cluster-hr', 'Your cluster’s H-R diagram (class 13)')],
+  dict(id='cluster', title='The life story of a star cluster', short='Star cluster', kind='scope', guides=['skynet-cluster-hr', 'skynet-cluster-ages'], own=[('s2-request-team-cluster', 'Ask for your team’s own star cluster (class 8)'), ('s2-cluster-hr', 'Your cluster’s H-R diagram (class 13)'), ('s2-cluster-age', 'How old is your cluster? (class 18)', [18])],
        about='Your team takes its own star clusters, plots every star’s color against its brightness, and reads off how old each cluster is.',
        steps=[(8, 'Request', 'Each team asks for its own cluster', 1), (11, 'Check', 'Is every filter back? Ask again if not', None),
               (13, 'Practice', 'A sample cluster’s H-R diagram', 1), (14, 'Measure', 'Your own cluster’s H-R diagram', 1), (18, 'Measure', 'How old is your cluster?', 1)]),
   dict(id='parallax', title='How far is a star?', short='Parallax', kind='day', guides=['parallax', 'skynet-alpha-cen'], own=[('s2-parallax-outdoors', 'Parallax outdoors: how far is the cone? (class 9)', [9]), ('s2-parallax-indoors', 'Rain or snow: the same work on three made-up photos (class 9)', [9]), ('s2-alpha-cen', 'How far is Alpha Centauri? (class 10)', [10])],
        about='First you measure a distance across campus with your own two viewpoints. Then you do the same for the nearest star system, with the Earth’s orbit in place of your steps. Its three pictures are drawn by a program from the real stars’ places and motions; they are not photographs.',
        steps=[(9, 'Outdoors', 'Your own baseline and your own “pardegree”', 1), (10, 'Measure', 'Alpha Centauri, from three pictures made from real star positions', 1)]),
-  dict(id='nebulae', title='Where stars are born, and how they die', short='Two nebulae', kind='scope', guides=['skynet-nebula-color'], own=[('s2-request-nebulae', 'Ask for two nebulae (class 14)')],
+  dict(id='nebulae', title='Where stars are born, and how they die', short='Two nebulae', kind='scope', guides=['skynet-nebula-color'], own=[('s2-request-nebulae', 'Ask for two nebulae (class 14)', [14]), ('s2-nebula-birth', 'A cloud where stars are born (class 17)', [17])],
        about='Two glowing clouds, each through several filters: one where stars are being born, one thrown off by a dying star.',
        steps=[(14, 'Request', 'Your two nebulae, for the dark of the Moon', 1), (17, 'Make', 'A cloud where stars are born', 1), (19, 'Make', 'A star that has died', 1)]),
   dict(id='rr-lyrae', title='Stars that pulse', short='RR Lyrae', kind='scope', guides=['skynet-rr-lyrae'], own=[('s2-request-rr-lyrae', 'Ask for a week of pulsing stars (after class 16)', [16])],
@@ -106,9 +106,11 @@ BRING_FOR = {     # in place of BRING, for classes that need more
   7: ['A laptop, a ruler and a pencil. (Your teacher has the tracing paper and the graph paper.)'],
   9: ['A charged phone, a ruler, and a laptop to measure your photos on.', 'Clothes for the weather: we are outside for about half an hour.'],
   14: ['A laptop, your Skynet login, a calculator, and the two questions that you found hardest.'],
+  18: ['A laptop, your Skynet login, and your cluster’s plot from class 14.'],
+  17: ['A laptop, your Skynet login, a ruler and a calculator.'],
   16: ['A laptop (the planetarium runs in the browser) and a calculator.'],
   10: ['A laptop and a ruler. (Your teacher has the graph paper.)'],
 }
 assert UNITS[0][0] == 1 and UNITS[-1][1] == len(TUTH['classes']) and all(a[1] + 1 == b[0] for a, b in zip(UNITS, UNITS[1:]))
-NOT_THIS_TERM = {'binaries', 'skynet-rr-lyrae', 'skynet-observing-project', 'hr-diagram', 'skynet-cluster-hr', 'star-spectra', 'star-colors', 'proxima-parallax', 'barnard-parallax'}      # classes 12 and 13 have guides of their own (activity/s2-hr-stars, s2-cluster-hr): the planetarium's use logarithms; the two parallax ones are extras, linked where they are offered (plan 10); class 3 has a guide of its own (activity/s2-star-colors), because Part 2 of the planetarium's gives away class 5's order; class 5 sorts unlabeled spectra on its own page (activity/s2-sort-spectra) and meets the letters after that
+NOT_THIS_TERM = {'clusters', 'skynet-cluster-ages', 'binaries', 'skynet-nebula-color', 'skynet-rr-lyrae', 'skynet-observing-project', 'hr-diagram', 'skynet-cluster-hr', 'star-spectra', 'star-colors', 'proxima-parallax', 'barnard-parallax'}      # classes 12 and 13 have guides of their own (activity/s2-hr-stars, s2-cluster-hr): the planetarium's use logarithms; the two parallax ones are extras, linked where they are offered (plan 10); class 3 has a guide of its own (activity/s2-star-colors), because Part 2 of the planetarium's gives away class 5's order; class 5 sorts unlabeled spectra on its own page (activity/s2-sort-spectra) and meets the letters after that
 MAIN = {2: 'romer'}            # class -> the one planetarium activity to do, when several are linked (course_build.MAIN for semester 1)
