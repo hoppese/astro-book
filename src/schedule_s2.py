@@ -59,7 +59,7 @@ assert all(d.weekday() in (1, 3) for d in TUTH['dates'])
 
 IDEAS = {28: 0}
 MINUTES = ('about 35 minutes', 'about 40 minutes')
-MINUTES_FOR = {8: ('about 40 minutes', 'about 40 minutes'), 9: ('about 25 minutes', 'about 55 minutes, with the walk')}
+MINUTES_FOR = {14: ('about 45 minutes', 'about 35 minutes'), 8: ('about 40 minutes', 'about 40 minutes'), 9: ('about 25 minutes', 'about 55 minutes, with the walk')}
 
 PROJECTS = [
   dict(id='star-colors', title='The colors of a star cluster', short='Star colors', kind='scope', guides=['skynet-star-colors'], own=[('s2-request-cluster', 'Ask for a star cluster through two filters (class 1)'), ('s2-cluster-colors', 'From two pictures to the temperatures of the stars (class 4)'), ('s2-cluster-own', 'Your own cluster, M67 (when your pictures are back)')],
@@ -75,7 +75,7 @@ PROJECTS = [
   dict(id='parallax', title='How far is a star?', short='Parallax', kind='day', guides=['parallax', 'skynet-alpha-cen'], own=[('s2-parallax-outdoors', 'Parallax outdoors: how far is the cone? (class 9)', [9]), ('s2-parallax-indoors', 'Rain or snow: the same work on three made-up photos (class 9)', [9]), ('s2-alpha-cen', 'How far is Alpha Centauri? (class 10)', [10])],
        about='First you measure a distance across campus with your own two viewpoints. Then you do the same for the nearest star system, with the Earth’s orbit in place of your steps. Its three pictures are drawn by a program from the real stars’ places and motions; they are not photographs.',
        steps=[(9, 'Outdoors', 'Your own baseline and your own “pardegree”', 1), (10, 'Measure', 'Alpha Centauri, from three pictures made from real star positions', 1)]),
-  dict(id='nebulae', title='Where stars are born, and how they die', short='Two nebulae', kind='scope', guides=['skynet-nebula-color'],
+  dict(id='nebulae', title='Where stars are born, and how they die', short='Two nebulae', kind='scope', guides=['skynet-nebula-color'], own=[('s2-request-nebulae', 'Ask for two nebulae (class 14)')],
        about='Two glowing clouds, each through several filters: one where stars are being born, one thrown off by a dying star.',
        steps=[(14, 'Request', 'Your two nebulae, for the dark of the Moon', None), (17, 'Make', 'A cloud where stars are born', 1), (19, 'Make', 'A star that has died', 1)]),
   dict(id='rr-lyrae', title='Stars that pulse', short='RR Lyrae', kind='scope', guides=['skynet-rr-lyrae'],
@@ -102,6 +102,7 @@ BRING = {'lab': 'A laptop: the planetarium runs in the browser.', 'sky': 'A lapt
 BRING_FOR = {     # in place of BRING, for classes that need more
   7: ['A laptop, a ruler and a pencil. (Your teacher has the tracing paper and the graph paper.)'],
   9: ['A charged phone, a ruler, and a laptop to measure your photos on.', 'Clothes for the weather: we are outside for about half an hour.'],
+  14: ['A laptop, your Skynet login, a calculator, and the two questions that you found hardest.'],
   10: ['A laptop and a ruler. (Your teacher has the graph paper.)'],
 }
 assert UNITS[0][0] == 1 and UNITS[-1][1] == len(TUTH['classes']) and all(a[1] + 1 == b[0] for a, b in zip(UNITS, UNITS[1:]))
