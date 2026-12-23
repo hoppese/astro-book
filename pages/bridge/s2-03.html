@@ -1,6 +1,7 @@
 <!-- Bridge 3 of Astronomy 2 (Spring 2028, draft): after class 3 (Wien's law; the colors of the stars), before class 4 (the
      light a star gives off, size and temperature; the star cluster's own colors).
      No temperature of any of the eleven stars of the activity is given.
+     Class 5's discovery (the order of the lines is the order of temperature) is not given here or in Bridge 4.
      Videos to make. "Wien's law, both ways": a peak from a temperature, a temperature from a peak, saying each time whether
      it is a ratio or a dimensional problem. "Hot or big?": four tiles, then nine; a hot plate small and large; the
      two-factor ratio worked slowly. -->
@@ -12,7 +13,7 @@ flip: back | temperature (in K) = 2,900,000 divided by the <b>peak wavelength</b
 between: back | The ratio is halfway between the two rows, so the temperature is <b>halfway</b> too | <b>halfway</b>
   + halfway
   - double :: Halfway between the rows in one column goes with halfway in the other.
-try-green: back | try | Tick <b>scale each curve to its own peak</b>
+try-green: back | try | Look at the height of the curve at the violet end
   ? The Sun’s curve peaks in the green, but the band is filled…
   - with green only :: Look at the height of the curve at the red end and at the blue end.
   + with every color, nearly evenly
@@ -23,8 +24,8 @@ fourth: ahead | a star 2 times hotter gives <b>16 times</b> the light from each 
 area: ahead | A star 3 times as wide has <b>9 times</b> the surface | <b>9 times</b>
   + 9 times
   - 3 times :: Surface goes as the width squared: 3 × 3.
-try-power: ahead | try | Set the temperature near 3,000 K
-  ? Going from about 3,000 K to about 6,000 K, the power from each square meter went up…
+try-power: ahead | try | Press <b>4400 K</b>
+  ? Going from 4,400 K to about 8,800 K, the power from each square meter went up…
   + about 16 times
   - about 2 times :: Divide the second reading by the first.
   - about 4 times :: Divide the second reading by the first.
@@ -41,19 +42,21 @@ same-exposure: ahead | Both filters must catch the <b>same stars</b> | <b>same s
     <li><i>Example (dimensional: a real amount, with a unit).</i> A star’s light peaks at 725 nm, just past the red end. Its temperature is 2,900,000 divided by 725, or 4,000 K.</li>
     <li><b>Which type is it?</b> “How many times hotter?” is a ratio problem: no constant. “How hot?” is a dimensional problem: you need the 2,900,000.</li>
   </ul>
-  <!--VIDEO:todo|Wien’s law, both ways (Seth, 3 minutes or less)-->
+  <!--VIDEO:todo|Wien’s law, both ways: a peak from a temperature, then a temperature from a peak, saying each time “ratio” or “dimensional” before any number (Seth, 3 minutes or less)-->
   <!--STEP:from two filters to a temperature-->
   <p>You rarely see the peak itself. Two filters are enough, because the blue-to-red ratio rises with temperature:</p>
   <ul class="knowlist">
     <li><i>Example.</i> In a table, a ratio of 0.40 means 5,000 K and 0.60 means 6,000 K. A star has a ratio of 0.50. The ratio is halfway between the two rows, so the temperature is <b>halfway</b> too: 5,500 K.</li>
+    <li><i>Not halfway?</i> A ratio of 0.44 is 0.04 above the lower row, and the rows are 0.20 apart. That is one fifth of the step, so the temperature is one fifth of the way from 5,000 to 6,000: 5,200 K.</li>
+    <li>Every pair of filters needs its own table. The one in class 3 was for blue and red.</li>
     <li><b>It works better for cool stars.</b> For very hot stars the ratio hardly changes with temperature, so a tiny error in the counts is a big error in kelvin.</li>
     <li><b>The distance does not matter.</b> A star moved farther away loses the same share of its blue light and its red light, so the ratio stays put.</li>
   </ul>
   <!--STEP:why are there no green stars?-->
   <!--SIM:blackbody-spectrum-->
   <ol class="steps">
-    <li>The sim opens on the Sun, whose peak is in the green. Tick <b>scale each curve to its own peak</b>. How much red and blue is there compared with green?</li>
-    <li>Look at <b>the star’s color as the eye sees it</b>, at the top. What color is it?</li>
+    <li>The sim opens on the Sun, whose peak is in the green. Look at the height of the curve at the violet end of the colored band, and at the red end. How much red and blue is there compared with green?</li>
+    <li>Look at the strip under the graph, <b>the star’s color as the eye sees it</b>. What color is it?</li>
     <li>Try to make the swatch look green with the temperature slider.</li>
   </ol>
   <aside class="dig" data-title="So why does the Sun look yellow in drawings?">
@@ -68,17 +71,17 @@ same-exposure: ahead | Both filters must catch the <b>same stars</b> | <b>same s
   <p>A star’s <b>luminosity</b> is all the light it gives off each second: a power in watts, like a lamp’s. Two things decide it.</p>
   <ul class="knowlist">
     <li><b>Temperature, to the fourth power.</b> Compare one square meter of each surface: a star 2 times hotter gives <b>16 times</b> the light from each square meter, because 2 × 2 × 2 × 2 = 16.</li>
-    <li><b>Surface, as the width squared.</b> A star 3 times as wide has <b>9 times</b> the surface, because 3 × 3 = 9.</li>
+    <li><b>Surface, as the width squared.</b> (A star twice as wide has twice the radius, so “how many times as wide” and “radius ratio” are the same number.) A star 3 times as wide has <b>9 times</b> the surface, because 3 × 3 = 9.</li>
     <li>Multiply the two:
       \[ \text{luminosity ratio} = (\text{radius ratio})^2 \times (\text{temperature ratio})^4 \]</li>
     <li><i>Example (a ratio problem).</i> A star is 6 times as wide as the Sun and half as hot. Surface: 6 × 6 = 36 times. Each square meter: ½ × ½ × ½ × ½ = 1/16. Together 36 divided by 16, or 2.25 times the Sun’s light.</li>
   </ul>
-  <!--VIDEO:todo|Hot or big? (Seth, 3 minutes or less)-->
+  <!--VIDEO:todo|Hot or big? A square, then one twice as wide with its four tiles, then one three times as wide with nine; then a star 10 times as wide and one third as hot, slowly: 100 times the surface, 1/81 the light from each square meter (Seth, 3 minutes or less)-->
   <!--STEP:one square meter of a star-->
   <!--SIM:blackbody-spectrum-->
   <ol class="steps">
-    <li>Set the temperature near 3,000 K. In the results, read <b>power per m²</b>: the light from one square meter.</li>
-    <li>Now set it near 6,000 K, twice as hot. Read <b>power per m²</b> again. How many times more is it?</li>
+    <li>Press <b>4400 K</b>. In the results, read <b>power per m²</b>: the light from one square meter. (MW is megawatts, millions of watts.)</li>
+    <li>Click the temperature slider and use the arrow keys, or drag, to reach about 8,800 K: twice as hot. Read <b>power per m²</b> again. How many times more is it?</li>
   </ol>
   <!--STEP:your star cluster is coming back-->
   <p>In class you will measure your own cluster’s stars. Look at your Skynet observation page before Thursday.</p>

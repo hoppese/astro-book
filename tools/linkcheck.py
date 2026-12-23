@@ -13,7 +13,8 @@ from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABS = os.path.abspath(os.environ.get('ASTRO_LABS_DIR', os.path.join(ROOT, '..', 'astro-labs')))
-SITES = {'/astro-book/': ROOT, '/astro-labs/': LABS}
+STACK = os.path.abspath(os.environ.get('ASTRO_STACK_DIR', os.path.join(ROOT, '..', 'astro-stack')))      # not on the web yet: only the Spring 2028 draft links to it
+SITES = {'/astro-book/': ROOT, '/astro-labs/': LABS, '/astro-stack/': STACK}
 SKIP = {'pages', 'src', 'edit', 'tools', '.git', 'node_modules'}
 ATTR = re.compile(r'\b(href|src|data-src|data-sim)="([^"]*)"')
 _ids = {}

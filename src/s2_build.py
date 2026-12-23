@@ -9,17 +9,21 @@ nothing is written twice. Output, all beside semester 1's pages:
   class/s2-NN.html, plan/s2-NN.html, plan/s2-index.html
   project/s2-<id>.html, project/s2-index.html
   activity/s2-<id>.html                             student guides, from pages/activity/
+  book-s2/                                          the same book under this course's name, menu and calendar: made from the
+                                                    finished pages of book/ (book_copy below), so book_build.py knows nothing of it
 
 Until Seth approves the course every page says it is a draft, asks search engines to stay away, and is linked only from
 other draft pages. To publish it as the current course: DRAFT = '' and new INDEX names, or make schedule_s2 the schedule.
 """
-import importlib, os, re, sys
+import glob, importlib, os, re, shutil, sys
 import common as S
 import schedule_s2
 
 CALENDAR = 's2-draft.html'
 NAMES = dict(SID='s2', COURSE=schedule_s2.TUTH['course'], COURSE_NAME=schedule_s2.TUTH['course_name'], PROJ_PREFIX='s2-',
              INDEX={'calendar': CALENDAR, 'bridges': 'bridge/s2-index.html', 'projects': 'project/s2-index.html', 'plans': 'plan/s2-index.html'},
+             NAV=[('calendar', 'Calendar', ''), ('bridges', 'Bridges', 'bridge/index.html'), ('projects', 'Projects', 'project/index.html'),
+                  ('book', 'Book', 'book-s2/index.html')],      # no Sprints yet: semester 1's are not this course's
              DRAFT='<p class="draftbar" role="note" style="margin:0;max-width:none;padding:7px 16px;background:#fff3cd;color:#5c4400;border-bottom:1px solid #e0c46c;'
                    'font:600 15px/1.4 \'Source Sans 3\',system-ui,sans-serif;text-align:center">Draft for Spring 2028. Dates and contents may change.</p>')
 MODS = ('bridge_build', 'course_build', 'plan_build')
@@ -35,12 +39,54 @@ class term:
         self.names = {k: getattr(S, k) for k in NAMES}
         sys.modules['schedule'] = schedule_s2
         for k, v in NAMES.items(): setattr(S, k, v)
+        write, self.names['write'] = S.write, S.write
+        S.write = lambda rel, text: write(rel, tables(BOOK_LINK.sub(r'\1book-s2/', text)))      # a chapter opened from this course keeps its menu
         return self
     def __exit__(self, *a):
         for m, old in self.mods.items():
             sys.modules.pop(m, None)
             if old is not None: sys.modules[m] = old
         for k, v in self.names.items(): setattr(S, k, v)
+
+BOOK_LINK = re.compile(r'(?<=")((?:\.\./|/astro-book/)*)book/(?=[\w-]*(?:\.html|"))')
+
+def tables(text):
+    """<table class="fill">: a table with lines, to fill in or to read from, on any page of this course."""
+    return text.replace('</head>', FILL + '</head>', 1) if 'class="fill"' in text and '.fill{' not in text else text
+
+def classes_of(cid):
+    """The classes of this course that draw on a chapter of the book (course_build.chapters, the way the class pages do it)."""
+    from book_data import CHAPTERS
+    days = next(c['days'] for c in CHAPTERS if c['id'] == cid)
+    return [n for n, (b, src) in enumerate(schedule_s2.TUTH['classes'], 1) if set(src) & set(days)]
+
+def book_copy():
+    """book/ -> book-s2/: this course's name over every page, its own menu, and each chapter's place in this course. Scripts,
+    figures and styles are the ones in book/. Links between chapters, the contents, the index and the search stay inside."""
+    from book_data import CHAPTERS
+    sem = {c['id']: c['sem'] for c in CHAPTERS}
+    src, out, n = os.path.join(S.ROOT, 'book'), os.path.join(S.ROOT, 'book-s2'), 0
+    os.makedirs(out, exist_ok=True)
+    bar = S.topbar(1, 'book')
+    def once(pat, new, t, where, flags=re.S):
+        t, k = re.subn(pat, lambda m: new, t, count=1, flags=flags)
+        assert k == 1, (where, pat)
+        return t
+    for p in sorted(glob.glob(os.path.join(src, '*.html'))):
+        f = os.path.basename(p); cid = f[:-5]; t = open(p, encoding='utf8').read()
+        t = once(r'<nav class="band topnav".*?</nav>', bar, t, f)
+        t = once(r'<meta name="description"', S.ROBOTS + '<meta name="description"', t, f) if 'name="robots"' not in t else t
+        t = re.sub(r'((?:href|src)=")(?=(?:find\.(?:css|js)|book\.js|ix/))', r'\1../book/', t).replace('"./ix/kit.js": "./ix/kit.js', '"../book/ix/kit.js": "../book/ix/kit.js')
+        t = t.replace('PHYS 115 · Encounters with the Cosmos', f'{S.COURSE} · {S.COURSE_NAME}').replace('PHYS 115', S.COURSE)
+        if cid in sem:
+            if sem[cid] == 's1': t = once(r'<h3[^>]*>Classes</h3><ul class="bk-days">.*?</ul>', '<p class="sketch-note">This chapter belongs to the first semester, the solar system. It is here to look things up in.</p>', t, f)
+            else:
+                ns = classes_of(cid)
+                li = ''.join(f'<li><a href="../class/s2-{k:02d}.html">Class {k}, {S.short(schedule_s2.TUTH["dates"][k - 1])}: {"; ".join(b[1] for b in schedule_s2.TUTH["classes"][k - 1][0] if b[0] != "flex")}</a></li>' for k in ns)
+                t = once(r'<p class="sketch-note">This chapter belongs to the second semester.*?</p>', f'<h3>Classes</h3><ul class="bk-days">{li}</ul>', t, f)
+        open(os.path.join(out, f), 'w', encoding='utf8').write(t); n += 1
+    shutil.copyfile(os.path.join(src, 'search.json'), os.path.join(out, 'search.json'))
+    return n
 
 FILL = ('<style>.fill{border-collapse:collapse;margin:14px 0}.fill th,.fill td{border:1px solid #c9c4b6;padding:6px 14px;text-align:left}.fill td{background:#fff}.digd{margin:14px 0}.digd summary{cursor:pointer;font-weight:600}</style>')
 
@@ -68,4 +114,5 @@ def build(src):
         extra = course.build()
         p = plans.build()
         g = activities()
-        return f'    {w} of {n} Bridges, {p} of {course.N} lesson plans written; {course.N} class pages ({extra} with a hand-written part), {g} activity guides'
+        b = book_copy()
+        return f'    {w} of {n} Bridges, {p} of {course.N} lesson plans written; {course.N} class pages ({extra} with a hand-written part), {g} activity guides, {b} pages of the book under this course’s name'

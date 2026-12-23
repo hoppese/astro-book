@@ -1,0 +1,62 @@
+<!--
+title: Your own cluster, M67
+kind: Telescope project · Star colors · when your pictures are back
+about: The same measurement as with the sample cluster, on the pictures your telescope took. One extra step makes your camera’s numbers comparable with everyone else’s.
+sources: reference star: Fagerholm 81 (S977), V 10.0, B-V -0.07 (Montgomery, Marschall and Janes 1993; APASS DR10 gives 10.06 and 0.02 within its error of 0.19), at 8h 51m 11.8s +11d 45m 22s; the red star 1.4 arcminutes east of it is Fagerholm 108, V 9.7, B-V 1.36. By far the brightest star of the field through B: the next is 0.9 magnitude fainter (APASS). Table: E. Mamajek's main-sequence B-V and temperatures, as a ratio of light; the cluster's thin dust (E(B-V) 0.04) is left out. Loading and measuring one B and one V file was tried in Astro Stack v0.0.5 with made-up files (December 2026).
+UNVERIFIED (Seth: with the first real pictures): the whole page on real M67 frames; whether the 5-second pictures leave the two brightest stars below the camera's limit; what the download from Skynet looks like (one file, four, or a zip).
+-->
+<section id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li>Your observation says <b>completed</b> on skynet.unc.edu.</li>
+    <li>You have measured the <a href="s2-cluster-colors.html">sample cluster</a>: the steps are the same, so they are short here.</li>
+    <li>About 30 minutes.</li>
+  </ul>
+</section>
+<section id="get">
+  <h2>Get your pictures</h2>
+  <ol>
+    <li>On skynet.unc.edu open My Observatory, Optical Observing, and click the name of your observation. <i>You see:</i> four small pictures, each with its filter and its exposure time.</li>
+    <li><b>Look first.</b> Are the stars round dots? If they are streaks, or there are no stars, press <b>Resubmit</b> and stop here.</li>
+    <li>Beside the <b>B, 5-second</b> picture press the small icon <b>Download FITS</b>. Do the same for <b>V, 5 seconds</b>. (FITS files keep the camera’s counts; a JPG does not.)</li>
+  </ol>
+</section>
+<section id="measure">
+  <h2>Measure</h2>
+  <ol>
+    <li>Open <a href="/astro-stack/" target="_blank" rel="noopener">Astro Stack</a> and drop the two files on the page together. <i>You see:</i> two pictures in the list, one B, one V. If it asks “Are these frames already calibrated?”, press <b>Yes, corrected</b>: Skynet has done it.</li>
+    <li>Press <b>Stack</b>. With one picture for each filter this only lines the two up. Then press <b>Measure</b> at the top, and <b>Stars</b>.</li>
+    <li><b>Find the reference star.</b> In “Measure on” choose <b>The stack of B</b>. One star is clearly the <b>brightest of all through B</b>. Now choose <b>The stack of V</b>: another star close by, about a seventh of the picture away, has become just as bright. The first one is your <b>reference star</b>, a white star. The second is a red one.</li>
+    <li>Mark the reference star as <b>Target</b>, the red one as <b>Comparison</b>, and four more of your choice (tick “Use several comparison stars”): some bright, some faint, each standing alone.</li>
+    <li>Choose the circle as before: “Star, radius” where the curve goes flat. The same circle for every star.</li>
+    <li>Copy the counts through V, change to B, copy those, and divide B by V.</li>
+  </ol>
+  <table><tr><th>Star</th><th>V counts</th><th>B counts</th><th>B divided by V</th><th>True ratio</th><th>Temperature (K)</th></tr>
+    <tr><td>reference star</td><td></td><td></td><td></td><td>1.07</td><td></td></tr><tr><td>red neighbor</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>your star 1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>your star 2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>your star 3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>your star 4</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+</section>
+<section id="camera">
+  <h2>Your camera’s number</h2>
+  <p>Your camera catches blue light a little worse than green, so every star’s B divided by V comes out too small, all by the same factor. The reference star shows by how much, because astronomers have measured it carefully: its true ratio is <b>1.07</b>.</p>
+  <ul>
+    <li><b>Your camera’s number</b> = the reference star’s measured ratio, divided by 1.07.</li>
+    <li><b>Every other star’s true ratio</b> = its measured ratio, divided by your camera’s number.</li>
+    <li><i>Example.</i> The reference star measures 0.48. The camera’s number is 0.48 divided by 1.07, about 0.45. Another star measures 0.27. Its true ratio is 0.27 divided by 0.45, or 0.60: a little hotter than 5,900 K.</li>
+  </ul>
+  <table><tr><th>True ratio</th><th>Temperature (K)</th></tr><tr><td>1.07</td><td>10,700</td></tr><tr><td>1.00</td><td>9,700</td></tr><tr><td>0.86</td><td>8,100</td></tr><tr><td>0.76</td><td>7,200</td></tr><tr><td>0.67</td><td>6,500</td></tr><tr><td>0.58</td><td>5,900</td></tr><tr><td>0.51</td><td>5,500</td></tr><tr><td>0.44</td><td>5,000</td></tr><tr><td>0.38</td><td>4,600</td></tr><tr><td>0.33</td><td>4,300</td></tr><tr><td>0.28</td><td>4,000</td></tr></table>
+  <p>This table is for true ratios, whatever the camera. Between two rows, go the same share of the way in both columns. For the large red stars it can be 200 K off.</p>
+</section>
+<section id="think">
+  <h2>What do you find?</h2>
+  <ol>
+    <li>The reference star and its red neighbor are about equally bright through V. How different are their temperatures?</li>
+    <li>All of M67’s stars are about equally far away. So which of those two must be the wider one? Use class 4’s rule.</li>
+    <li>Try a faint star that you marked on the 60-second pictures instead. What do you gain, and which stars must you not measure there?</li>
+  </ol>
+  <aside class="dig" data-title="Different exposure times in one table">
+    <p>The two 5-second pictures can be compared as they are. If you ever divide a 60-second count by a 5-second count, divide each by its own number of seconds first.</p>
+  </aside>
+</section>
+<section id="handin">
+  <h2>Hand in</h2>
+  <p>With the sample’s table (40 points for the whole project): this table, your camera’s number, and a picture of the field with your six stars marked.</p>
+</section>

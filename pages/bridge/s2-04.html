@@ -1,6 +1,8 @@
 <!-- Bridge 4 of Astronomy 2 (Spring 2028, draft): after class 4 (luminosity from size and temperature; the star cluster's
      colors measured), before class 5 (atoms and lines; sorting the stars by their spectra).
      No color or temperature of a star in any cluster the class measures is given.
+     Nothing here gives away class 5's discovery: no letters, no order of the stars, and not that temperature decides which
+     lines show. All three come in class 5 and Bridge 5.
      Videos to make. "How wide must it be?": the luminosity ratio run backward, slowly, with a red star. "Three kinds of
      spectra": a lamp filament, a gas tube, and the lamp seen through cool gas, through a cheap grating. -->
 <!--QUESTION:A rainbow with thin dark gaps in it. What took those colors out, and what do the gaps say about the star?-->
@@ -22,12 +24,12 @@ cool: ahead | cooler gas <b>in front of</b> a hotter source | <b>in front of</b>
   + in front of
   - behind :: Gas behind the source cannot take light out of the beam on its way to us.
 try-three: ahead | try | Drag the gas temperature until the gas is hotter than the source
-  ? In the view of the source through the gas, the lines turn…
+  ? When the gas becomes hotter than the source, the lines in view 2 turn…
   - from bright to dark :: Look at the second view before and after you pass the source’s temperature.
   + from dark to bright
-letters: ahead | from hottest to coolest: <b>O B A F G K M</b> | <b>O B A F G K M</b>
-  + O B A F G K M
-  - A B F G K M O :: Alphabetical order was the old scheme. The order by temperature starts with O.
+onceonly: ahead | each line may grow and then fade, but it may <b>not come back</b> | <b>not come back</b>
+  + not come back
+  - not fade :: Look at line 1 in the table: it fades from Q to R, and the order is still a smooth one.
 -->
 <section id="back">
   <h2>Practice: luminosity, size, and your cluster</h2>
@@ -37,9 +39,10 @@ letters: ahead | from hottest to coolest: <b>O B A F G K M</b> | <b>O B A F G K 
     <li>The temperature says how much light each square meter gives. Divide by it, and what is left is the <b>surface</b>.</li>
     <li>Surface goes as the width squared, so the width is the <b>square root</b> of the surface.</li>
     <li><i>Example (a ratio problem).</i> A red star gives off 400 times the Sun’s light and is half as hot. Each square meter gives 1/16 of the Sun’s, so it needs 400 × 16 = 6,400 times the surface. The square root of 6,400 is 80: it is <b>80 times as wide</b> as the Sun.</li>
+    <li><i>Example with a small star.</i> A star is 3 times as hot as the Sun and gives off 9 times its light. Each square meter gives 3 × 3 × 3 × 3 = 81 times the Sun’s. Surface: 9 divided by 81 is 1/9. The square root of 1/9 is 1/3, because 1/3 × 1/3 = 1/9. It is <b>one third as wide</b> as the Sun.</li>
   </ul>
   <p>So a cool star that is very luminous has to be enormous. Such a star is called a <b>giant</b>.</p>
-  <!--VIDEO:todo|How wide must it be? (Seth, 3 minutes or less)-->
+  <!--VIDEO:todo|How wide must it be? Two stars, slowly: a large cool one (half as hot, 100 times the light: 40 times as wide), then a small hot one with fractions (2 times as hot, 1/4 of the light: 1/8 as wide) (Seth, 3 minutes or less)-->
   <!--STEP:your cluster’s colors-->
   <p>In class you measured each star’s light through B and through V, then divided.</p>
   <ul class="knowlist">
@@ -72,7 +75,8 @@ letters: ahead | from hottest to coolest: <b>O B A F G K M</b> | <b>O B A F G K 
     <li><b>Bright lines (emission):</b> hot, thin gas against a dark background.</li>
     <li><b>Dark lines (absorption):</b> cooler gas <b>in front of</b> a hotter source. The gas takes out its own colors. Stars look like this: cooler outer layers in front of a hot interior.</li>
   </ul>
-  <!--VIDEO:todo|Three kinds of spectra (Seth, 3 minutes or less)-->
+  <p><i>You need no video for the next step: its sim shows all three.</i></p>
+  <!--VIDEO:todo|Three kinds of spectra: a lamp filament, a helium tube, and the lamp seen through cool gas, each through a cheap grating, with the three strips one above the other (Seth, 3 minutes or less)-->
   <!--STEP:three views of one cloud-->
   <!--SIM:atomic-spectra?mode=kirch&gas=He-->
   <ol class="steps">
@@ -81,15 +85,19 @@ letters: ahead | from hottest to coolest: <b>O B A F G K M</b> | <b>O B A F G K 
     <li>Drag the gas temperature until the gas is hotter than the source. What happens to the lines in view 2?</li>
     <li>Change the gas to <b>Sodium</b>. Do the lines move?</li>
   </ol>
-  <!--STEP:the letters of the stars-->
-  <p>Around 1900 at Harvard, <b>Annie Jump Cannon</b> sorted hundreds of thousands of stars by their lines. In class you will do the same with ten.</p>
+  <!--STEP:putting spectra in order-->
+  <p>Around 1900 at Harvard, <b>Annie Jump Cannon</b> looked at hundreds of thousands of stars’ spectra and put them in one order, by their dark lines alone. In class you will do the same with seven.</p>
+  <p>How do you sort by lines? Take three made-up spectra, with two lines each:</p>
+  <table class="fill"><tr><th></th><th>line 1</th><th>line 2</th></tr><tr><th>P</th><td>strong</td><td>none</td></tr><tr><th>Q</th><td>medium</td><td>weak</td></tr><tr><th>R</th><td>weak</td><td>strong</td></tr></table>
   <ul class="knowlist">
-    <li>Her letters, from hottest to coolest: <b>O B A F G K M</b>. The Sun is a G star.</li>
-    <li>In 1925 <b>Cecilia Payne</b> showed that nearly all stars are made of the same things, mostly hydrogen and helium. Their lines differ because their <b>temperatures</b> differ.</li>
+    <li>In the order P, Q, R, line 1 fades and line 2 grows. Nothing jumps.</li>
+    <li>In the order P, R, Q, line 1 goes strong, weak, medium: it comes back. That is not a smooth order.</li>
+    <li><b>The rule:</b> in a good order each line may grow and then fade, but it may <b>not come back</b>.</li>
   </ul>
+  <p>Bring your seven temperatures from class 3.</p>
   <!--BOOK:spectra-->
   <!--OPENSTAX:5.5-->
-  <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on the three kinds of spectra, on what makes a line, and on Cannon’s letters.</p>
+  <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on the three kinds of spectra, on what makes a line, and on putting spectra in order.</p>
 </section>
 
 <section id="memorize">
@@ -97,8 +105,6 @@ letters: ahead | from hottest to coolest: <b>O B A F G K M</b> | <b>O B A F G K 
   <ul>
     <li>Continuous spectrum: hot and dense. Bright lines: hot, thin gas. Dark lines: cooler gas in front of a hotter source.</li>
     <li>Each kind of atom has its own set of lines.</li>
-    <li>Hottest to coolest: O B A F G K M. The Sun is a G star.</li>
-    <li>Stars are mostly hydrogen and helium.</li>
     <li>A cool star that is very luminous must be very large: a giant.</li>
   </ul>
 </section>

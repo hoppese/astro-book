@@ -2,6 +2,8 @@
      (blackbodies and Wien's law; the colors of the stars in the planetarium).
      After the Io activity, so the accepted speed of light is given here; Io's own delays and distances are not.
      Wien's constant is written 2,900,000 nm K: no powers of ten in this course.
+     The buttons of the blackbody sim carry the spectral letters (M, K, G ...). They are not explained until class 5: the
+     page says to go by the temperatures.
      Videos to make. "How long does the light take?": the Moon worked out loud, then the same steps with a planet.
      "Red-hot is the coolest kind of hot": a dimmer switch on a clear bulb (dull red, orange, white), the curves in the
      sim, then Wien's law with the Sun and one cooler star. -->
@@ -19,7 +21,7 @@ try-ladder: back | try | From which one does light need years?
   + Proxima Cen
   - the Sun :: Read its light travel time again: minutes.
 hotter: ahead | it is brighter at <b>every</b> wavelength | <b>every</b>
-  - only the blue :: Compare the two curves in the sim: the hotter one lies above the other all the way across.
+  - only the blue :: The hotter object gives more of every color. The blue only gains the most. The next step’s sim shows it.
   + every
 shorter: ahead | its peak moves to <b>shorter</b> wavelengths | <b>shorter</b>
   + shorter
@@ -42,9 +44,12 @@ kelvin: ahead | add <b>273</b> to the Celsius temperature | <b>273</b>
     <li><i>Example (a dimensional problem: a real amount, with a unit).</i> The Moon is 384,000 km away:
       \[ \text{time} = \dfrac{384{,}000\ \text{km}}{300{,}000\ \text{km/s}} = 1.28\ \text{s} \]
       The km divide out and seconds are left.</li>
+    <li>For a planet the answer is thousands of seconds. Divide by 60 to get minutes: 1,200 s is 20 minutes.</li>
+    <li><i>Example (a ratio problem: “how many times?”).</i> Sunlight takes 8.3 minutes to reach us. How many times longer than the Moon’s 1.28 seconds is that? First the <b>same unit</b>: 8.3 minutes is 8.3 × 60, or 498 s. Then 498 s divided by 1.28 s is about 390 times.</li>
   </ul>
-  <!--VIDEO:todo|How long does the light take? (Seth, 3 minutes or less)-->
+  <!--VIDEO:todo|How long does the light take? The Moon worked out loud, then Venus at 42 million km: divide, get seconds, turn seconds into minutes (Seth, 3 minutes or less)-->
   <!--STEP:light travel times-->
+  <p>This sim shows the whole universe, from the Moon to the farthest galaxies. For now use only the names and the line <b>light travel time</b>: the other words come later.</p>
   <!--SIM:cosmic-distance-ladder-->
   <ol class="steps">
     <li>Click <b>the Moon</b> and read <b>light travel time</b>. Does it match the example above?</li>
@@ -64,18 +69,19 @@ kelvin: ahead | add <b>273</b> to the Celsius temperature | <b>273</b>
     <li>So a red-hot coal is cooler than a yellow-white lamp filament, and a blue star is hotter than a red one.</li>
   </ul>
   <p>Astronomers measure temperature in <b>kelvin</b> (K), which starts at the coldest possible: add <b>273</b> to the Celsius temperature. Water freezes at 273 K, and a warm room is about 295 K.</p>
-  <!--VIDEO:todo|Red-hot is the coolest kind of hot (Seth, 3 minutes or less)-->
+  <!--VIDEO:todo|Red-hot is the coolest kind of hot: a clear bulb on a dimmer, from off through dull red and orange to white, with its curve drawn beside it at each stage (Seth, 3 minutes or less)-->
   <!--STEP:where does it peak?-->
   <p><b>Wien’s law</b> says where the curve is highest:</p>
+  \[ \text{peak wavelength (in nm)} = \dfrac{2{,}900{,}000}{\text{temperature (in K)}} \]
   <ul class="knowlist">
-    <li>\[ \text{peak wavelength (in nm)} = \dfrac{2{,}900{,}000}{\text{temperature (in K)}} \]</li>
     <li><i>As a ratio problem:</i> the temperature is on the bottom, so a star 3 times hotter peaks at one third of the wavelength. No constant needed.</li>
     <li><i>As a dimensional problem:</i> the Sun’s surface is about 5,800 K, so its peak is 2,900,000 divided by 5,800, or 500 nm: green light.</li>
   </ul>
   <!--SIM:blackbody-spectrum-->
   <ol class="steps">
     <li>The sim opens on the Sun. The colored band is the light we can see. Where is the peak?</li>
-    <li>Tick <b>compare with the Sun</b>. Drag the temperature slowly from the coolest to the hottest and watch the peak. Does the hotter curve ever cross below the cooler one?</li>
+    <li>Leave <b>compare with the Sun</b> ticked. Press <b>4400 K</b>, a cooler star, then <b>6600 K</b>, a hotter one. (The letters on the buttons come in class 5.) <i>You see:</i> two curves, the star’s and the Sun’s. Is there any color at which the cooler one is on top?</li>
+    <li>Drag the temperature slowly from the coolest to the hottest and watch the number <b>peak wavelength</b>.</li>
     <li>Tick <b>scale each curve to its own peak</b> and drag again. Which side of the visible band is higher for a cool star? For a hot one?</li>
   </ol>
   <p><b>In class</b> you will measure the light of eleven stars through a blue and a red filter, and find each one’s temperature.</p>

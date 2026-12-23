@@ -330,7 +330,7 @@ def build(here, moodle=None):
         o += (f'<main class="in"{f" data-steps=\"{S.SID}-{k:02d}\"" if stepped else ""}><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else ''))
         o += body + f'<p class="bnav">{prev_}<a href="{S.INDEX["bridges"].split("/")[-1]}">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}'
         o += (f'<script src="steps.js?v={S.ver("bridge/steps.js")}"></script>' if stepped else '') + '</body></html>\n'
-        open(os.path.join(out, f'{S.SID}-{k:02d}.html'), 'w', encoding='utf8').write(S.glossary(o, f'Bridge {k}'))
+        S.write(f'bridge/{S.SID}-{k:02d}.html', S.glossary(o, f'Bridge {k}'))
     # the list of Bridges
     o = page_head(f'Bridges · {S.COURSE}', f'{S.COURSE} Bridges, one between each pair of classes.') + band
     o += ('<header class="btop"><div class="in"><div class="eyebrow">' + S.COURSE + ' · ' + esc(TUTH['term']) + '</div><h1>Bridges</h1>'
@@ -340,7 +340,7 @@ def build(here, moodle=None):
         o += (f'<li><a href="{S.SID}-{k:02d}.html"><b>Bridge {k}</b> <span>after {esc(title_of(C[i][0]))}</span> '
               f'<small>due {short(D[i + 1])}{"" if ok else " · not written yet"}</small></a></li>')
     o += '</ol></main></body></html>\n'
-    open(os.path.join(S.ROOT, S.INDEX['bridges']), 'w', encoding='utf8').write(o)
+    S.write(S.INDEX['bridges'], o)
     if step_report: print('  stepped Bridges (pages/bridge/STEPS.md):\n    ' + '\n    '.join(step_report))
     if wanted: print('  bridge videos wanted:\n    ' + '\n    '.join(wanted))
     if warns: print('  BRIDGE STYLE:\n' + '\n'.join(warns))

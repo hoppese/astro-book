@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your own cluster, M67 · Astronomy 2</title><meta name="description" content="The same measurement as with the sample cluster, on the pictures your telescope took. One extra step makes your camera’s numbers comparable with everyone else’s."><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../guide.css?v=dbeb8c86"><link rel="stylesheet" href="../site.css?v=931a62a2"><style>
+.term { cursor: help; border-bottom: 1.5px dotted var(--link, #2a5db0); }
+.term:hover, .term[aria-expanded="true"] { color: var(--link, #2a5db0); } .term:focus-visible { outline: 2px solid var(--link, #2a5db0); outline-offset: 2px; }
+b > .term { font-weight: 700; }
+.term-pop { position: absolute; z-index: 50; width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 10px 13px; font-family: inherit; font-size: 15px; line-height: 1.45; font-weight: 400; color: var(--ink, #222); background: var(--paper, #fff); border: 1px solid var(--link, #2a5db0); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.18); }
+.term-pop b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--link, #2a5db0); margin-bottom: 3px; }
+@media print { .term { border-bottom: 0; } }
+</style></head><body class="listpage"><nav class="band topnav" aria-label="Course"><div class="in"><a class="brand" href="../s2-draft.html">Astronomy 2</a><span class="sp"></span><a href="../s2-draft.html">Calendar</a><a href="../bridge/s2-index.html">Bridges</a><a href="../project/s2-index.html" aria-current="page">Projects</a><a href="../book-s2/index.html">Book</a><a href="/astro-labs/planetarium/">Planetarium</a></div></nav><p class="draftbar" role="note" style="margin:0;max-width:none;padding:7px 16px;background:#fff3cd;color:#5c4400;border-bottom:1px solid #e0c46c;font:600 15px/1.4 'Source Sans 3',system-ui,sans-serif;text-align:center">Draft for Spring 2028. Dates and contents may change.</p><div class="wrap one"><header class="lab"><div class="eyebrow">Telescope project · Star colors · when your pictures are back</div><h1>Your own cluster, M67</h1><p class="lede">The same measurement as with the sample cluster, on the pictures your telescope took. One extra step makes your camera’s numbers comparable with everyone else’s.</p></header><style>.fill{border-collapse:collapse;margin:14px 0}.fill th,.fill td{border:1px solid #c9c4b6;padding:6px 14px;text-align:left}.fill td{background:#fff}.digd{margin:14px 0}.digd summary{cursor:pointer;font-weight:600}</style><main class="guide"><ul class="links"><li><a href="#need">What you need</a></li><li><a href="#get">Get your pictures</a></li><li><a href="#measure">Measure</a></li><li><a href="#camera">Your camera’s number</a></li><li><a href="#think">What do you find?</a></li><li><a href="#handin">Hand in</a></li></ul>
+<section class="sec" id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li>Your observation says <b>completed</b> on skynet.unc.edu.</li>
+    <li>You have measured the <a href="s2-cluster-colors.html">sample cluster</a>: the steps are the same, so they are short here.</li>
+    <li>About 30 minutes.</li>
+  </ul>
+</section>
+<section class="sec" id="get">
+  <h2>Get your pictures</h2>
+  <ol>
+    <li>On skynet.unc.edu open My Observatory, Optical Observing, and click the name of your observation. <i>You see:</i> four small pictures, each with its filter and its exposure time.</li>
+    <li><b>Look first.</b> Are the stars round dots? If they are streaks, or there are no stars, press <b>Resubmit</b> and stop here.</li>
+    <li>Beside the <b>B, 5-second</b> picture press the small icon <b>Download FITS</b>. Do the same for <b>V, 5 seconds</b>. (FITS files keep the camera’s counts; a JPG does not.)</li>
+  </ol>
+</section>
+<section class="sec" id="measure">
+  <h2>Measure</h2>
+  <ol>
+    <li>Open <a href="/astro-stack/" target="_blank" rel="noopener">Astro Stack</a> and drop the two files on the page together. <i>You see:</i> two pictures in the list, one B, one V. If it asks “Are these frames already calibrated?”, press <b>Yes, corrected</b>: Skynet has done it.</li>
+    <li>Press <b>Stack</b>. With one picture for each filter this only lines the two up. Then press <b>Measure</b> at the top, and <b>Stars</b>.</li>
+    <li><b>Find the reference star.</b> In “Measure on” choose <b>The stack of B</b>. One star is clearly the <b>brightest of all through B</b>. Now choose <b>The stack of V</b>: another star close by, about a seventh of the picture away, has become just as bright. The first one is your <b>reference star</b>, a white star. The second is a red one.</li>
+    <li>Mark the reference star as <b>Target</b>, the red one as <b>Comparison</b>, and four more of your choice (tick “Use several comparison stars”): some bright, some faint, each standing alone.</li>
+    <li>Choose the circle as before: “Star, radius” where the curve goes flat. The same circle for every star.</li>
+    <li>Copy the counts through V, change to B, copy those, and divide B by V.</li>
+  </ol>
+  <table class="fill"><tr><th>Star</th><th>V counts</th><th>B counts</th><th>B divided by V</th><th>True ratio</th><th>Temperature (K)</th></tr>
+    <tr><td>reference star</td><td></td><td></td><td></td><td>1.07</td><td></td></tr><tr><td>red neighbor</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>your star 1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>your star 2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>your star 3</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>your star 4</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+</section>
+<section class="sec" id="camera">
+  <h2>Your camera’s number</h2>
+  <p>Your camera catches blue light a little worse than green, so every star’s B divided by V comes out too small, all by the same factor. The reference star shows by how much, because astronomers have measured it carefully: its true <span class="term" role="button" tabindex="0" data-term="ratio" data-def="One value divided by another, to answer “how many times?” The units cancel, so a ratio has no units." aria-expanded="false">ratio</span> is <b>1.07</b>.</p>
+  <ul>
+    <li><b>Your camera’s number</b> = the reference star’s measured ratio, divided by 1.07.</li>
+    <li><b>Every other star’s true ratio</b> = its measured ratio, divided by your camera’s number.</li>
+    <li><i>Example.</i> The reference star measures 0.48. The camera’s number is 0.48 divided by 1.07, about 0.45. Another star measures 0.27. Its true ratio is 0.27 divided by 0.45, or 0.60: a little hotter than 5,900 K.</li>
+  </ul>
+  <table class="fill"><tr><th>True ratio</th><th>Temperature (K)</th></tr><tr><td>1.07</td><td>10,700</td></tr><tr><td>1.00</td><td>9,700</td></tr><tr><td>0.86</td><td>8,100</td></tr><tr><td>0.76</td><td>7,200</td></tr><tr><td>0.67</td><td>6,500</td></tr><tr><td>0.58</td><td>5,900</td></tr><tr><td>0.51</td><td>5,500</td></tr><tr><td>0.44</td><td>5,000</td></tr><tr><td>0.38</td><td>4,600</td></tr><tr><td>0.33</td><td>4,300</td></tr><tr><td>0.28</td><td>4,000</td></tr></table>
+  <p>This table is for true ratios, whatever the camera. Between two rows, go the same share of the way in both columns. For the large red stars it can be 200 K off.</p>
+</section>
+<section class="sec" id="think">
+  <h2>What do you find?</h2>
+  <ol>
+    <li>The reference star and its red neighbor are about equally bright through V. How different are their temperatures?</li>
+    <li>All of M67’s stars are about equally far away. So which of those two must be the wider one? Use class 4’s rule.</li>
+    <li>Try a faint star that you marked on the 60-second pictures instead. What do you gain, and which stars must you not measure there?</li>
+  </ol>
+  <details class="digd"><summary>Dig deeper: Different exposure times in one table</summary>
+    <p>The two 5-second pictures can be compared as they are. If you ever divide a 60-second count by a 5-second count, divide each by its own number of seconds first.</p>
+  </details>
+</section>
+<section class="sec" id="handin">
+  <h2>Hand in</h2>
+  <p>With the sample’s table (40 points for the whole project): this table, your camera’s number, and a picture of the field with your six stars marked.</p>
+</section>
+</main></div><script>
+// A glossary word: a click shows its definition in a small card under the word; a click anywhere else, or Esc, closes it.
+(function () {
+  var pop = null, from = null;
+  function close() { if (pop) { pop.remove(); pop = null; from.setAttribute('aria-expanded', 'false'); from = null; } }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.term');
+    if (!t) { if (!e.target.closest('.term-pop')) close(); return; }
+    e.preventDefault();
+    var same = t === from; close(); if (same) return;
+    from = t; t.setAttribute('aria-expanded', 'true');
+    pop = document.createElement('div'); pop.className = 'term-pop'; pop.setAttribute('role', 'note');
+    var b = document.createElement('b'); b.textContent = t.dataset.term; pop.appendChild(b);
+    pop.appendChild(document.createTextNode(t.dataset.def));
+    document.body.appendChild(pop);
+    var r = t.getBoundingClientRect(), w = pop.offsetWidth, vw = document.documentElement.clientWidth;
+    var x = Math.max(8, Math.min(r.left, vw - w - 8)), y = r.bottom + 6;
+    if (y + pop.offsetHeight > window.innerHeight - 8 && r.top > pop.offsetHeight + 14) y = r.top - pop.offsetHeight - 6;
+    pop.style.left = (x + window.scrollX) + 'px'; pop.style.top = (y + window.scrollY) + 'px';
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('term')) { e.preventDefault(); e.target.click(); }
+  });
+})();
+</script></body></html>

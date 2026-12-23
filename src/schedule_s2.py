@@ -61,7 +61,7 @@ IDEAS = {28: 0}
 MINUTES = ('about 35 minutes', 'about 40 minutes')
 
 PROJECTS = [
-  dict(id='star-colors', title='The colors of a star cluster', short='Star colors', kind='scope', guides=['skynet-star-colors'], own=[('s2-request-cluster', 'Ask for a star cluster through two filters (class 1)'), ('s2-cluster-colors', 'From two pictures to the temperatures of the stars (class 4)')],
+  dict(id='star-colors', title='The colors of a star cluster', short='Star colors', kind='scope', guides=['skynet-star-colors'], own=[('s2-request-cluster', 'Ask for a star cluster through two filters (class 1)'), ('s2-cluster-colors', 'From two pictures to the temperatures of the stars (class 4)'), ('s2-cluster-own', 'Your own cluster, M67 (when your pictures are back)')],
        about='You ask a robotic telescope for a star cluster through a blue and a visual filter. A star’s light through one, divided by its light through the other, gives its temperature.',
        steps=[(1, 'Request', 'Your cluster through two filters', 1), (2, 'Check', 'Look at your observation page: has anything come back?', None), (4, 'Measure', 'From colors to temperatures', 1)]),
   dict(id='three-colors', title='A picture in three colors', short='Three colors', kind='scope', guides=['skynet-color-images'], own=[('s2-three-colors', 'A picture in three colors (request after class 3; picture in class 6)')],
@@ -99,5 +99,5 @@ FINAL = 'Final exam in exam week (May 8, 10 or 11; the day and time are set by t
 BRING = {'lab': 'A laptop: the planetarium runs in the browser.', 'sky': 'A laptop, and your Skynet login.',
          'out': 'Clothes for outside.', 'test': 'A pencil.', 'act': 'A laptop.'}
 assert UNITS[0][0] == 1 and UNITS[-1][1] == len(TUTH['classes']) and all(a[1] + 1 == b[0] for a, b in zip(UNITS, UNITS[1:]))
-NOT_THIS_TERM = set()
-MAIN = {2: 'romer', 5: 'star-spectra'}            # class -> the one planetarium activity to do, when several are linked (course_build.MAIN for semester 1)
+NOT_THIS_TERM = {'star-spectra'}      # class 5 sorts unlabeled spectra on its own page (activity/s2-sort-spectra) and meets the letters after that
+MAIN = {2: 'romer'}            # class -> the one planetarium activity to do, when several are linked (course_build.MAIN for semester 1)

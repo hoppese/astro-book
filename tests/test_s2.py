@@ -4,7 +4,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 import schedule_s2 as S
 
-def pages(): return sorted(p for f in ('', 'bridge', 'class', 'plan', 'project', 'activity') for p in glob.glob(os.path.join(ROOT, f, 's2-*.html')))
+def pages(): return sorted(p for f in ('', 'bridge', 'class', 'plan', 'project', 'activity') for p in glob.glob(os.path.join(ROOT, f, 's2-*.html'))) + sorted(glob.glob(os.path.join(ROOT, 'book-s2', '*.html')))
 def read(p):
     with open(p, encoding='utf8') as f: return f.read()
 
@@ -22,7 +22,13 @@ class Draft(unittest.TestCase):
         mine = set(pages())
         for p in glob.glob(os.path.join(ROOT, '*.html')) + [q for f in ('bridge', 'class', 'plan', 'project', 'book', 'sprint') for q in glob.glob(os.path.join(ROOT, f, '*.html'))]:
             if p in mine: continue
-            self.assertNotRegex(read(p), r'href="[^"]*(?:(?:bridge|class|plan|project|activity)/s2-|s2-draft)', p)
+            self.assertNotRegex(read(p), r'href="[^"]*(?:(?:bridge|class|plan|project|activity)/s2-|s2-draft|book-s2)', p)
+    def test_the_book_wears_this_courses_name(self):
+        """a chapter opened from a draft page has this course's heading and menu, and no draft page opens semester 1's copy"""
+        self.assertEqual({os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'book', '*.html'))}, {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'book-s2', '*.html'))})
+        for p in pages():
+            t = read(p); self.assertNotIn('PHYS 115', t, p); self.assertNotRegex(t, r'href="[^"]*(?:/book/[\w-]*\.html|/book/"|(?<!project)(?<!s2)/s1-)', p)
+            if 'book-s2' in p: self.assertIn('href="../s2-draft.html"', t, p); self.assertNotIn('sprints/', t, p)
     def test_dates(self):
         d = S.TUTH['dates']
         self.assertEqual(len(d), 28); self.assertTrue(all(x.weekday() in (1, 3) for x in d)); self.assertEqual(d, sorted(set(d)))
