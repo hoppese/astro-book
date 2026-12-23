@@ -50,7 +50,7 @@ TUTH = dict(id='s2', term='Spring 2028', time='2:30 p.m.', plan=1, draft=True, c
   # ---- 7. How big is the universe, and where did it come from?
   ([('lec', 'The Milky Way, other galaxies and dark matter', ''), ('sky', 'Two galaxies: M83, and our own', 'How wide is one, how fast does the other turn, and what holds it?')], [36, 37]),
   ([('lec', 'The expanding universe', 'Redshift and distance'), ('lab', 'How fast is the universe growing?', 'Your own supernovae and their galaxies’ redshifts: the Hubble constant, and an age')], [38]),
-  ([('lec', 'The Big Bang, and the whole ladder', ''), ('rev', 'Review for the final', '')], [39]),
+  ([('lec', 'The Big Bang, and the whole ladder', ''), ('rev', 'Review for the final', 'Seven units, seven tasks, notes closed')], [39]),
   ([('act', 'Observing project presentations', 'Each group: its own image, how they edited it, what they measured in it, and its history')], [40]),
 ])
 MIDTERM = 15
