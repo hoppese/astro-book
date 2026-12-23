@@ -26,6 +26,10 @@ NAMES = dict(SID='s2', COURSE=schedule_s2.TUTH['course'], COURSE_NAME=schedule_s
                   ('book', 'Book', 'book-s2/index.html')],      # no Sprints yet: semester 1's are not this course's
              DRAFT='<p class="draftbar" role="note" style="margin:0;max-width:none;padding:7px 16px;background:#fff3cd;color:#5c4400;border-bottom:1px solid #e0c46c;'
                    'font:600 15px/1.4 \'Source Sans 3\',system-ui,sans-serif;text-align:center">Draft for Spring 2028. Dates and contents may change.</p>')
+# Units 6 and 7: site.css has colors for five units, all that semester 1 needs. Blue-green for 6, wine red for 7, light and dark.
+DARK = '--u5:#7fd0d8;--u5bg:#0c2428;--u6:#ee9fc4;--u6bg:#2c1222'
+UNIT_COLORS = ('<style>:root{--u5:#1d6a73;--u5bg:#e9f4f5;--u6:#8e2f5f;--u6bg:#faedf3}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){' + DARK + '}}'
+               ':root[data-theme="dark"]{' + DARK + '}.u5{--u:var(--u5);--ubg:var(--u5bg)}.u6{--u:var(--u6);--ubg:var(--u6bg)}</style>')
 MODS = ('bridge_build', 'course_build', 'plan_build')
 
 def modules():
@@ -40,7 +44,7 @@ class term:
         sys.modules['schedule'] = schedule_s2
         for k, v in NAMES.items(): setattr(S, k, v)
         write, self.names['write'] = S.write, S.write
-        S.write = lambda rel, text: write(rel, tables(BOOK_LINK.sub(r'\1book-s2/', text)))      # a chapter opened from this course keeps its menu
+        S.write = lambda rel, text: write(rel, tables(BOOK_LINK.sub(r'\1book-s2/', text)).replace('</head>', UNIT_COLORS + '</head>', 1))      # a chapter opened from this course keeps its menu
         return self
     def __exit__(self, *a):
         for m, old in self.mods.items():
