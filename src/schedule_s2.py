@@ -43,7 +43,7 @@ TUTH = dict(id='s2', term='Spring 2028', time='2:30 p.m.', plan=1, draft=True, c
   ([('lec', 'How heavy stars die', 'Supernovae, neutron stars and pulsars'), ('act', 'Observing project: work time', 'Check the images that have come back; ask again if needed')], [29]),
   # ---- 5. How far can we measure?
   ([('lec', 'Standard candles: the stars that pulse', ''), ('sky', 'Your RR Lyrae stars: a light curve and a distance', '')], [30]),
-  ([('lec', 'Standard candles: exploding stars', 'Type Ia supernovae'), ('lab', 'How far is that supernova?', '')], [35]),
+  ([('lec', 'Standard candles: exploding stars', 'Type Ia supernovae'), ('lab', 'How far is that supernova?', 'Real light curves, one laid on the other')], [35]),
   # ---- 6. Where does gravity win?
   ([('lec', 'Relativity', 'One speed of light for everyone; gravity bends space and time'), ('act', 'Observing project: work time', 'Edit your image and measure something in it')], [32, 33]),
   ([('lec', 'Black holes and gravitational waves', ''), ('act', 'Observing project: work time', 'The history: who observed it first, and who was involved')], [34]),
@@ -81,9 +81,9 @@ PROJECTS = [
   dict(id='rr-lyrae', title='Stars that pulse', short='RR Lyrae', kind='scope', guides=['skynet-rr-lyrae'], own=[('s2-request-rr-lyrae', 'Ask for a week of pulsing stars (after class 16)', [16]), ('s2-light-curve', 'A star that pulses: its period and its distance (class 21)', [21])],
        about='One star cluster photographed again and again for a week. Some of its stars brighten and fade in half a day, and that tells how far away they are.',
        steps=[(16, 'Request', 'After class: each team asks for one night, a picture every hour', None), (18, 'Check', 'How many pictures have come back?', None), (21, 'Measure', 'A light curve and a distance', 1)]),
-  dict(id='galaxies', title='Galaxies, and how the Milky Way turns', short='Galaxies', kind='scope', guides=['skynet-spiral-galaxies', 'skynet-milky-way-rotation', 'skynet-galaxy-mass'],
+  dict(id='galaxies', title='Galaxies, and how the Milky Way turns', short='Galaxies', kind='scope', guides=['skynet-spiral-galaxies', 'skynet-milky-way-rotation', 'skynet-galaxy-mass'], own=[('s2-request-galaxy', 'Ask for a galaxy, M83 (after class 22)', [22])],
        about='A spiral galaxy in your own picture, and our own galaxy heard with a radio telescope. How fast a galaxy turns says how much matter it holds, seen and unseen.',
-       steps=[(22, 'Request', 'A spiral galaxy, and radio spectra along the Milky Way', None), (25, 'Measure', 'Your galaxies, and how fast the Milky Way turns', 1)]),
+       steps=[(22, 'Request', 'After class: each team asks for a spiral galaxy', None), (25, 'Measure', 'Your galaxies, and how fast the Milky Way turns', 1)]),
   dict(id='observing', title='The observing project', short='Observing project', kind='scope', guides=['skynet-observing-project'], own=[('s2-observing-project', 'The observing project: dates, menu, proposal, points')],
        about='Each group observes something the class has not observed, and presents its image, how it was edited, what was measured in it, and its history and the people involved.',
        steps=[(16, 'Start', 'Groups form and choose something the class has not observed', None), (17, 'Due', 'The proposal, in Moodle at the start of class', None), (18, 'Request', 'Groups send their image requests', None),
@@ -106,6 +106,7 @@ BRING_FOR = {     # in place of BRING, for classes that need more
   7: ['A laptop, a ruler and a pencil. (Your teacher has the tracing paper and the graph paper.)'],
   9: ['A charged phone, a ruler, and a laptop to measure your photos on.', 'Clothes for the weather: we are outside for about half an hour.'],
   14: ['A laptop, your Skynet login, a calculator, and the two questions that you found hardest.'],
+  22: ['A laptop and a calculator.'],
   21: ['A laptop, your Skynet login and a calculator.'],
   20: ['A laptop, your Skynet login, and your group’s log.'],
   19: ['A laptop, your Skynet login, a ruler and a calculator.'],

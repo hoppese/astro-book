@@ -28,3 +28,9 @@ test('four real clusters: enough stars, sorted, and the hot end of the band wher
     const q = S.filter((s) => s[1] >= top[c.name] && s[1] < top[c.name] + 2 && s[0] < 0.8).map((s) => s[0]).sort((a, b) => a - b), edge = q[Math.floor(q.length / 10)]; assert.ok(edge >= want[c.name][0] && edge <= want[c.name][1], `${c.name}: ${edge}`); }
   assert.ok(Math.abs(cc(cx(0.37)) - 0.37) < 1e-9);
 });
+
+test('five real supernovae of one kind have one light curve, moved down; the sixth does not', async () => {
+  const { SUPERNOVAE: S } = await import('../activity/s2-supernovae.js'), T = S[0].days, at = (d) => { for (let i = 1; i < T.length; i++) if (d >= T[i - 1][0] && d <= T[i][0]) return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * (d - T[i - 1][0]) / (T[i][0] - T[i - 1][0]); return null; };
+  const fit = (s) => { let b = [9]; for (let dt = -10; dt <= 15; dt += 0.5) { const q = s.days.map(([d, m]) => [m, at(d - dt)]).filter((z) => z[1] !== null).map(([m, t]) => m - t).sort((a, c) => a - c); if (q.length < 0.6 * s.days.length) continue; const m = q[Math.floor(q.length / 2)], r = Math.sqrt(q.reduce((a, v) => a + (v - m) ** 2, 0) / q.length); if (r < b[0]) b = [r, m]; } return b; };
+  const want = { 'SN 2006ax': 1.56, 'SN 2007F': 2.32, 'SN 2006az': 3.06, 'SN 2005hc': 3.8 }; for (const s of S.slice(1)) { const [r, m] = fit(s); if (s.type === 'II') assert.ok(r > 0.4); else { assert.ok(r < 0.25, `${s.name} ${r}`); assert.ok(Math.abs(m - want[s.name]) < 0.08, `${s.name} ${m}`); } }
+});

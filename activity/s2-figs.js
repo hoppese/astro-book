@@ -6,6 +6,7 @@
 //          out while dragging) and keeps it there; after the fourth, the other teams' stars can be shown. Kept in this browser only.
 //   clusters: four real star clusters, V against B - V. The student drags a line to the hot end of the band and reads its color, with
 //          the reddening by dust taken away or not (activity/s2-clusters.js).
+//   supernovae: real light curves; the student drags a near supernova's curve onto a far one's dots (activity/s2-supernovae.js).
 //   magslide: a slider from 0 to 5 magnitudes, and how many times as bright that is (two discs whose areas are in that ratio).
 const NS = 'http://www.w3.org/2000/svg';
 const el = (t, a = {}, ...k) => { const e = document.createElementNS(NS, t); for (const [x, v] of Object.entries(a)) e.setAttribute(x, v); e.append(...k); return e; };
@@ -141,7 +142,30 @@ async function clusters(fig) {
   svg.addEventListener('keydown', (ev) => { const m = { ArrowLeft: -0.01, ArrowRight: 0.01 }[ev.key]; if (!m) return; ev.preventDefault(); line = Math.round(100 * Math.max(-0.4, Math.min(1.6, line + m * (ev.shiftKey ? 10 : 1)))) / 100; draw(); });
   fig.replaceChildren(h('div', {}, ...btn), svg, h('label', { style: 'display:block;margin:10px 0 0' }, box, ' Take the dust’s share away'), out); draw();
 }
+// Real supernovae. The student drags the near one's light curve (green) onto a far one's dots: the shift is the difference in magnitudes.
+const NW = 560, NH = 440, NX = [48, 548], ND = [-18, 88], NY = [16, 392], NM = [13, 21];
+export const nx = (d) => mix(NX[0], NX[1], (d - ND[0]) / (ND[1] - ND[0])), ny = (m) => mix(NY[0], NY[1], (m - NM[0]) / (NM[1] - NM[0]));
+async function supernovae(fig) {
+  const { SUPERNOVAE: SN } = await import('./s2-supernovae.js'); let k = 1, dm = 0, dd = 0, from = null;
+  const svg = el('svg', { viewBox: `0 0 ${NW} ${NH}`, tabindex: 0, role: 'application', 'aria-label': 'Light curves. Arrow keys move the green curve.', style: 'width:100%;max-width:640px;height:auto;background:#10131c;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;display:block;cursor:grab' });
+  const txt = (x, y, t, a = 'middle', c = '#aeb9d0') => el('text', { x, y, 'text-anchor': a, fill: c, 'font-size': 14, 'font-family': 'system-ui, sans-serif' }, t), out = h('p', { 'aria-live': 'polite', style: 'min-height:2em;margin:10px 0 6px' });
+  const btn = SN.slice(1).map((c, i) => h('button', { type: 'button', class: 's2f-btn', onclick: () => { k = i + 1; dm = 0; dd = 0; draw(); } }, c.name));
+  function draw() {
+    const g = []; for (let d = 0; d <= 80; d += 20) g.push(el('line', { x1: nx(d), x2: nx(d), y1: NY[0], y2: NY[1], stroke: '#1f2536' }), txt(nx(d), NY[1] + 19, String(d)));
+    for (let m = 13; m <= 21; m++) g.push(el('line', { x1: NX[0], x2: NX[1], y1: ny(m), y2: ny(m), stroke: '#2b3246' }), txt(NX[0] - 7, ny(m) + 5, String(m), 'end'));
+    g.push(txt((NX[0] + NX[1]) / 2, NH - 8, 'across: days · up: V, bright at the top'));
+    for (const [d, m] of SN[k].days) g.push(el('circle', { cx: nx(d).toFixed(1), cy: ny(m).toFixed(1), r: 4, fill: '#ffd27a' }));
+    const P = SN[0].days.map(([d, m]) => [nx(d + dd), ny(m + dm)]); g.push(el('polyline', { points: P.map((q) => q.map((v) => v.toFixed(1)).join()).join(' '), fill: 'none', stroke: '#7be0a0', 'stroke-width': 2 }), ...P.map((q) => el('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 3.5, fill: '#10131c', stroke: '#7be0a0', 'stroke-width': 2 })));
+    svg.replaceChildren(...g); btn.forEach((q, i) => { q.style.background = i === k - 1 ? '#1a5fb4' : ''; q.style.color = i === k - 1 ? '#fff' : ''; q.setAttribute('aria-pressed', i === k - 1); });
+    out.replaceChildren('Yellow: ', h('b', {}, SN[k].name), '. Green: SN 2003du, moved ', h('b', {}, `${Math.abs(dm).toFixed(2)} magnitudes ${dm < 0 ? 'up' : 'down'}`), `, and ${Math.abs(dd).toFixed(0)} days ${dd < 0 ? 'left' : 'right'}.`);
+  }
+  const move = (a, b) => { dd = Math.max(-15, Math.min(25, a)); dm = Math.max(-1, Math.min(6, b)); draw(); };
+  svg.addEventListener('pointerdown', (ev) => { from = [ev.clientX, ev.clientY, dd, dm]; svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener('pointermove', (ev) => { if (!from) return; const s = NW / svg.getBoundingClientRect().width; move(from[2] + (ev.clientX - from[0]) * s * (ND[1] - ND[0]) / (NX[1] - NX[0]), from[3] + (ev.clientY - from[1]) * s * (NM[1] - NM[0]) / (NY[1] - NY[0])); }); for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, () => { from = null; });
+  svg.addEventListener('keydown', (ev) => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -0.02], ArrowDown: [0, 0.02] }[ev.key]; if (!m) return; ev.preventDefault(); const q = ev.shiftKey && m[1] ? 10 : 1; move(dd + m[0], dm + q * m[1]); });
+  fig.replaceChildren(h('div', {}, ...btn), svg, out); draw();
+}
 if (typeof document !== 'undefined') {
   document.head.append(h('style', {}, '.s2f-btn{font:inherit;font-weight:600;padding:8px 16px;margin:0 8px 6px 0;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}.s2f-btn[hidden]{display:none}'));
-  for (const f of document.querySelectorAll('[data-s2fig]')) ({ drift, magslide, hrplot, clusters })[f.dataset.s2fig]?.(f);
+  for (const f of document.querySelectorAll('[data-s2fig]')) ({ drift, magslide, hrplot, clusters, supernovae })[f.dataset.s2fig]?.(f);
 }
