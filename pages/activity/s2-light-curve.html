@@ -1,0 +1,71 @@
+<!--
+title: A star that pulses
+kind: Telescope project · RR Lyrae · class 21
+about: Four nights of pictures of one star. You find its period, and then how far away it is.
+sources: written for Astro Stack v0.0.9 and its made-up sample "A star that changes" (4 nights, 44 frames). Walked through in the browser, December 2026: brightest about V 11.55, faintest 12.47, halfway 12.0; one frame (26 of 44) has a satellite trail across the star; period 0.5434 d (0.3522 d looks nearly right); 11.4 magnitudes fainter than 0.6 gives 1,900 pc. RR Lyrae stars: absolute magnitude about 0.6 in V (standard value). Omega Centauri: about 5,400 pc (17,500 light-years), RR Lyrae stars at V about 14.5.
+UNVERIFIED: the class's own pictures of Omega Centauri (no request has been sent).
+-->
+<section id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li>A partner, one laptop, and a calculator. About 35 minutes.</li>
+  </ul>
+  <p><a class="btn" href="/astro-stack/" target="_blank" rel="noopener">Open Astro Stack ↗</a></p>
+  <p>The star is <b>made up</b>, but it behaves like a real RR Lyrae star. A telescope took 44 pictures of it on four nights.</p>
+</section>
+<section id="measure">
+  <h2>Measure the star 44 times</h2>
+  <ol>
+    <li>Press <b>A star that changes</b>, under “Or measure how bright a star is”. Wait about 15 seconds. <i>You see:</i> stars, with the thin labels <b>V</b>, <b>11.2</b> and <b>11.9</b>.</li>
+    <li>Each label stands to the left of its star. Click the star beside <b>V</b>, then <b>11.2</b>, then <b>11.9</b>, as in class 11. <i>You see:</i> three rows at the right: Variable, Star 11.2, Star 11.9.</li>
+    <li>In the row Star 11.2, type <kbd>11.2</kbd> into the box <b>V mag</b> and press Enter. That is the comparison star’s known magnitude.</li>
+    <li>Press <b>Measure all 44 frames</b>, then <b>Next: Light curve</b>. <i>You see:</i> four nights side by side. Bright is up. The green row below is star 11.9. It should stay flat.</li>
+    <li>One orange dot is far from all others. Click it. The small pictures at the right show the reason. Choose it in the box <b>Switch this point off because of…</b></li>
+  </ol>
+</section>
+<section id="period">
+  <h2>Find the period</h2>
+  <ol start="6">
+    <li>Look at the four nights. Does the star fade as fast as it brightens? No night shows a whole pulse. Why not?</li>
+    <li>Press <b>Next: Period</b>. The app now lays the nights on top of each other, one period after the next. Only with the right period do all dots fall on <b>one</b> curve.</li>
+    <li>These stars pulse in less than a day. Drag the slider under the plot slowly from 0.2 to 0.9 days. Stop where the dots come together.</li>
+    <li>Press <b>Finer slider</b> and drag again until no dot strays. Write down the period in days and in hours. <i>(Is it near 0.35 days, with a few dots beside the curve? That is a false one. Go on to the right.)</i></li>
+    <li>Now press <b>Check my period</b>. How well do you and the program agree?</li>
+    <li>Press <b>Save the plot (PNG)</b>.</li>
+  </ol>
+</section>
+<section id="far">
+  <h2>Find the distance</h2>
+  <ol start="12">
+    <li>Read the plot: the star’s magnitude at its <b>brightest</b> and at its <b>faintest</b>. Halfway is the sum of both, divided by 2.</li>
+    <li>From 10 parsecs, an RR Lyrae star is at 0.6 halfway. How many magnitudes fainter does yours look?</li>
+    <li>Take that apart: 5 magnitudes are 10 times as far, and 10 magnitudes are 100 times as far. What is left over?</li>
+    <li>For what is left over use the slider: how many times as bright? Which number, multiplied by itself, gives that? So many times farther again.</li>
+    <li>Multiply: your two factors, and the 10 parsecs. That is the distance. In light-years, multiply by 3.26.</li>
+  </ol>
+  <figure><div data-s2fig="magslide">5 magnitudes are 100 times as bright. 4: 40 times. 3: 16 times. 2: 6.3 times. 1.5: 4 times. 1: 2.5 times.</div></figure>
+  <script type="module" src="s2-figs.js"></script>
+  <table><tr><th>Brightest</th><th>Faintest</th><th>Halfway</th><th>Fainter than 0.6 by</th><th>Times as far</th><th>Distance (pc)</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+  <p><i>Example, with other numbers.</i> Halfway at 16.6 is 16 magnitudes fainter than 0.6. 15 of them are 10 × 10 × 10 times as far. The last 1 is 2.5 times as bright, and 1.6 × 1.6 is 2.5. So 1,600 times 10 pc: 16,000 pc.</p>
+</section>
+<section id="omega">
+  <h2>Omega Centauri</h2>
+  <ol start="17">
+    <li>Your teacher shows the class’s own pictures, night after night. Look at a star away from the crowded middle that changes. How long is it from faintest to brightest?</li>
+    <li>The cluster’s RR Lyrae stars are halfway at about magnitude <b>14.5</b>, a value from a catalog. Is the cluster nearer or farther than your sample star? By about how many times?</li>
+  </ol>
+  <p>No pictures yet? Question 18 works without them.</p>
+</section>
+<section id="think">
+  <h2>What do you find?</h2>
+  <ol>
+    <li>How sure is your distance? Change “halfway” by 0.1 magnitudes. By how much does the distance change?</li>
+    <li>Suppose there is dust in front of the star, and you forget it. Is the star really nearer or farther than you found?</li>
+    <li>Why would one picture each night, always at the same hour, be a bad plan?</li>
+  </ol>
+</section>
+<section id="handin">
+  <h2>Hand in (40 points)</h2>
+  <ul><li>Your folded light curve, with the period.</li><li>The table, with your work for the distance.</li><li>A sentence or two for each question, and for question 18.</li></ul>
+  <aside class="dig" data-title="Why does it pulse?"><p>Below the star’s surface lies a layer of helium that works like a lid on a pot. When the star is small, the layer traps heat. The pressure grows and pushes the star outward. Then the layer lets the heat out, and the star falls back. It never finds its rest.</p></aside>
+</section>
