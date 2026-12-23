@@ -157,7 +157,7 @@ async function supernovae(fig) {
     for (const [d, m] of SN[k].days) g.push(el('circle', { cx: nx(d).toFixed(1), cy: ny(m).toFixed(1), r: 4, fill: '#ffd27a' }));
     const P = SN[0].days.map(([d, m]) => [nx(d + dd), ny(m + dm)]); g.push(el('polyline', { points: P.map((q) => q.map((v) => v.toFixed(1)).join()).join(' '), fill: 'none', stroke: '#7be0a0', 'stroke-width': 2 }), ...P.map((q) => el('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 3.5, fill: '#10131c', stroke: '#7be0a0', 'stroke-width': 2 })));
     svg.replaceChildren(...g); btn.forEach((q, i) => { q.style.background = i === k - 1 ? '#1a5fb4' : ''; q.style.color = i === k - 1 ? '#fff' : ''; q.setAttribute('aria-pressed', i === k - 1); });
-    out.replaceChildren('Yellow: ', h('b', {}, SN[k].name), '. Green: SN 2003du, moved ', h('b', {}, `${Math.abs(dm).toFixed(2)} magnitudes ${dm < 0 ? 'up' : 'down'}`), `, and ${Math.abs(dd).toFixed(0)} days ${dd < 0 ? 'left' : 'right'}.`);
+    out.replaceChildren('Yellow: ', h('b', {}, SN[k].name), '. Green: SN 2003du, moved ', h('b', {}, `${Math.abs(dm).toFixed(2)} magnitudes ${dm < 0 ? 'up' : 'down'}`), `, and ${Math.abs(dd).toFixed(0)} days to the ${dd < 0 ? 'left' : 'right'}.`);
   }
   const move = (a, b) => { dd = Math.max(-15, Math.min(25, a)); dm = Math.max(-1, Math.min(6, b)); draw(); };
   svg.addEventListener('pointerdown', (ev) => { from = [ev.clientX, ev.clientY, dd, dm]; svg.setPointerCapture(ev.pointerId); });

@@ -88,6 +88,7 @@ def sims_of(n): return list(dict.fromkeys(s for c in chapters_of(n) for s in c['
 # The one activity to do in class when several are linked (the time each takes was measured by working through them: see
 # astro-labs planetarium/AUDIT-2026-12-22-labs.md). The others are marked optional. Seth's to change: class -> lab id.
 MAIN = {2: 'polaris-latitude', 4: 'months', 8: 'eclipse-timing', 9: 'half-moon', 10: 'obliquity', 11: 'retrograde', 13: 'elongation', 14: 'kepler-mars', 20: 'mars-parallax'}
+EXTRA_LABS = getattr(_SCH, 'EXTRA_LABS', set())      # class days whose planetarium activities are extras, listed at the end of the page
 if S.SID != 's1': from schedule import MAIN       # (the draft semester keeps its own in schedule_s2.py)
 LONG = {'kepler-earth', 'kepler-orbit', 'venus-transit-1769'}      # 90 minutes and more: longer than any class
 def main_first(n, il): m = MAIN.get(n); return ([m] + [l for l in il if l != m]) if m in il else il
@@ -135,7 +136,7 @@ def class_pages():
             # (Project time when the planetarium block is there, else here). Students never see the word "lab".
             il = [l for l in labs if l not in PROJ_LABS]
             act_here = not any(k == 'lab' for k, _, _ in proj) or whole
-            if il and act_here: o += f'<h3>{ACT_H(il)}</h3>' + lab_list(n, il)
+            if il and act_here and n not in EXTRA_LABS: o += f'<h3>{ACT_H(il)}</h3>' + lab_list(n, il)
             if sims: o += '<h3>Sims</h3><ul class="links">' + ''.join(f'<li><a href="{esc(S.sim_url(s))}" target="_blank" rel="noopener">{esc(SIMS.get(s, s))} ↗</a></li>' for s in sims) + '</ul>'
             o += f'<h3>The planetarium</h3><ul class="links"><li><a href="{esc(S.planetarium())}" target="_blank" rel="noopener">Open the planetarium ↗</a></li></ul>'
             if chs: o += '<h3>Background reading</h3><ul class="links">' + ''.join(f'<li><a href="../book/{c["id"]}.html">{esc(c["title"])}</a> (the book)</li>' for c in chs) + '</ul>'
@@ -165,7 +166,7 @@ def class_pages():
             mine = [g for g in mine if len(g) < 3 or n in g[2]]
             if pl or mine: o += '<h3>Project guides</h3><ul class="links">' + own_items(mine, n) + ''.join(lab_item(l) for l in pl) + '</ul>'
             il = [l for l in labs if l not in PROJ_LABS]
-            if il and any(k == 'lab' for k, _, _ in proj): o += f'<h3>{ACT_H(il)}</h3>' + lab_list(n, il)
+            if il and any(k == 'lab' for k, _, _ in proj) and n not in EXTRA_LABS: o += f'<h3>{ACT_H(il)}</h3>' + lab_list(n, il)
             also = [p for p in running(n) if p['id'] not in shown]
             if also:
                 o += '<h3>Also running</h3><ul class="links running">' + ''.join(
@@ -179,6 +180,8 @@ def class_pages():
             o += S.fix_links(re.sub(r'^\s*<!--.*?-->', '', open(src, encoding='utf8').read(), flags=re.S)).replace('<section', '<section class="morelinks"')
         else:
             o += EMPTY.replace('<section', '<section class="morelinks empty"')
+        il = [l for l in labs if l not in PROJ_LABS] if n in EXTRA_LABS else []
+        if il: o += '<section class="morelinks" id="extra"><h2>Extra, not needed for class</h2><p>More to try in the planetarium, whenever you like. Nothing in the course asks for it.</p><ul class="links">' + ''.join(lab_item(l) for l in sorted(il)) + '</ul></section>'
         # after
         o += '<div class="sec" id="after"><h2>After class</h2><ul class="plain">'
         if n < N: o += (f'<li><a href="../bridge/{S.SID}-{n:02d}.html">Bridge {n}</a>, due at the start of class {n + 1} ({S.day(D[n])})'

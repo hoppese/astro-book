@@ -36,13 +36,13 @@ TUTH = dict(id='s2', term='Spring 2028', time='2:30 p.m.', plan=1, draft=True, c
   ([('rev', 'Midterm review', ''), ('sky', 'Two jobs in each team', 'Ask for two nebulae; your own cluster’s H-R diagram')], [20]),
   ([('test', 'Midterm exam', 'The full 80 minutes')], [21]),
   # ---- 4. How do stars live and die?
-  ([('lec', 'Weighing the stars: binaries', ''), ('lab', 'Weighing a double star', 'Two eclipses of Algol, in the planetarium. At the end, groups form for the observing project')], [22, 23]),
+  ([('lec', 'Weighing the stars: binaries', ''), ('lab', 'Weighing a double star', 'Two eclipses of Algol, in the planetarium. At the end you meet your group for the observing project')], [22, 23]),
   ([('lec', 'How stars are born and live', ''), ('sky', 'A cloud where stars are born', 'Your nebula, in color')], [24, 25]),
-  ([('lec', 'Star clusters and their ages', ''), ('sky', 'How old is your cluster?', 'Four real clusters and one clock. Before that, each group sends its observing request')], [26, 27]),
+  ([('lec', 'Star clusters and their ages', ''), ('sky', 'How old is your cluster?', 'Four real clusters and one clock')], [26, 27]),
   ([('lec', 'How stars like the Sun die', 'Giants and white dwarfs'), ('sky', 'A star that has died', 'Your planetary nebula, in color')], [28]),
   ([('lec', 'How heavy stars die', 'Supernovae, neutron stars and pulsars'), ('act', 'Observing project: work time', 'Check the images that have come back; ask again if needed')], [29]),
   # ---- 5. How far can we measure?
-  ([('lec', 'Standard candles: the stars that pulse', ''), ('sky', 'Your RR Lyrae stars: a light curve and a distance', '')], [30]),
+  ([('lec', 'Standard candles: the stars that pulse', ''), ('sky', 'A star that pulses: a light curve and a distance', 'A made-up star; then a look at the class’s own week of Omega Centauri')], [30]),
   ([('lec', 'Standard candles: exploding stars', 'Type Ia supernovae'), ('lab', 'How far is that supernova?', 'Real light curves, one laid on the other')], [35]),
   # ---- 6. Where does gravity win?
   ([('lec', 'Relativity', 'One speed of light for everyone; gravity bends space and time'), ('act', 'Observing project: work time', 'Edit your image and measure something in it')], [32, 33]),
@@ -86,9 +86,9 @@ PROJECTS = [
        steps=[(22, 'Request', 'After class: each team asks for a spiral galaxy', None), (25, 'Measure', 'Your galaxies, and how fast the Milky Way turns', 1)]),
   dict(id='observing', title='The observing project', short='Observing project', kind='scope', guides=['skynet-observing-project'], own=[('s2-observing-project', 'The observing project: dates, menu, proposal, points')],
        about='Each group observes something the class has not observed, and presents its image, how it was edited, what was measured in it, and its history and the people involved.',
-       steps=[(16, 'Start', 'Groups form and choose something the class has not observed', None), (17, 'Due', 'The proposal, in Moodle at the start of class', None), (18, 'Request', 'Groups send their image requests', None),
-              (20, 'Work time', 'Check the images that have come back; ask again if needed', 1), (23, 'Work time', 'Edit your image and measure something in it', 1),
-              (24, 'Work time', 'The history: who observed it first, and who was involved', 1), (28, 'Present', 'Each group presents', 0)]),
+       steps=[(16, 'Start', 'You meet your group and choose something the class has not observed', None), (17, 'Due', 'The proposal, in Moodle at the start of class', None), (18, 'Request', 'After class, before 8 in the evening: each group sends its request', None),
+              (20, 'Work time', 'Check the images that have come back; ask again if needed', 1), (23, 'Work time', 'Edit your image and measure something in it. No image yet: the history first', 1),
+              (24, 'Work time', 'The history: who observed it first, and who was involved. No image yet: a stand-in', 1), (28, 'Present', 'Each group presents', 0)]),
 ]
 for _p in PROJECTS:
     for _n, _m, _t, _b in _p['steps']: assert _b is None or _b < len(TUTH['classes'][_n - 1][0]), (_p['id'], _n)
@@ -110,11 +110,12 @@ BRING_FOR = {     # in place of BRING, for classes that need more
   21: ['A laptop, your Skynet login and a calculator.'],
   20: ['A laptop, your Skynet login, and your group’s log.'],
   19: ['A laptop, your Skynet login, a ruler and a calculator.'],
-  18: ['A laptop, your Skynet login, and your cluster’s plot from class 14.'],
+  18: ['A laptop, and your cluster’s plot from class 14.'],
   17: ['A laptop, your Skynet login, a ruler and a calculator.'],
   16: ['A laptop (the planetarium runs in the browser) and a calculator.'],
   10: ['A laptop and a ruler. (Your teacher has the graph paper.)'],
 }
 assert UNITS[0][0] == 1 and UNITS[-1][1] == len(TUTH['classes']) and all(a[1] + 1 == b[0] for a, b in zip(UNITS, UNITS[1:]))
 NOT_THIS_TERM = {'clusters', 'skynet-cluster-ages', 'binaries', 'skynet-nebula-color', 'skynet-rr-lyrae', 'skynet-observing-project', 'hr-diagram', 'skynet-cluster-hr', 'star-spectra', 'star-colors', 'proxima-parallax', 'barnard-parallax'}      # classes 12 and 13 have guides of their own (activity/s2-hr-stars, s2-cluster-hr): the planetarium's use logarithms; the two parallax ones are extras, linked where they are offered (plan 10); class 3 has a guide of its own (activity/s2-star-colors), because Part 2 of the planetarium's gives away class 5's order; class 5 sorts unlabeled spectra on its own page (activity/s2-sort-spectra) and meets the letters after that
+EXTRA_LABS = {21, 22, 23, 24, 25, 26, 27}      # the planetarium's activities on these days are extras: the class's activity is a guide of its own (pages/activity)
 MAIN = {2: 'romer'}            # class -> the one planetarium activity to do, when several are linked (course_build.MAIN for semester 1)
