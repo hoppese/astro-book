@@ -87,7 +87,7 @@ function hrplot(fig) {
   const txt = (x, y, t, a = 'middle', c = '#aeb9d0', z = 14) => el('text', { x, y, 'text-anchor': a, fill: c, 'font-size': z, 'font-family': 'system-ui, sans-serif', style: 'paint-order:stroke;stroke:#10131c;stroke-width:3px' }, t);
   const out = h('p', { 'aria-live': 'polite', style: 'min-height:3em;margin:10px 0 6px' }), team = h('select', { 'aria-label': 'Your team', style: 'font:inherit;padding:6px;margin:0 10px 8px 0' }, ...TEAMS.map((_, k) => h('option', { value: k }, `Team ${k + 1}`)));
   const stars = h('div', {}), ok = h('button', { type: 'button', class: 's2f-btn' }, 'Put it here'), all = h('button', { type: 'button', class: 's2f-btn' }, 'Show the other teams’ stars'), wipe = h('button', { type: 'button', class: 's2f-btn' }, 'Start again');
-  const SIDE = { Regulus: [-9, 5, 'end'], 'Groombridge 1618': [-9, 14, 'end'], 'Lalande 21185': [-9, 8, 'end'], 'σ Ori': [-4, -11, 'middle'], Mirzam: [6, 18, 'start'], Vega: [8, -8, 'start'], Sirius: [-9, 14, 'end'], Castor: [10, 8, 'start'], Tabit: [-9, 12, 'end'], Procyon: [-9, 0, 'end'] };
+  const SIDE = { Regulus: [-9, 5, 'end'], 'Groombridge 1618': [-9, 14, 'end'], 'Lalande 21185': [-9, 8, 'end'], 'σ Ori': [-4, -11, 'middle'], Mirzam: [6, -9, 'start'], Capella: [-9, 5, 'end'], Vega: [8, -8, 'start'], Sirius: [-9, 14, 'end'], Castor: [10, 8, 'start'], Tabit: [-9, 12, 'end'], Procyon: [-9, 0, 'end'] };
   const lab = (n, T, L, c, z) => { const [dx, dy, a] = SIDE[n] || [9, 5, 'start']; return txt(hx(T) + dx, hy(L) + dy, n, a, c, z); };
   const near4 = () => TEAMS[S.team].every((n) => S.put[n]);
   function draw() {

@@ -32,8 +32,8 @@ TUTH = dict(id='s2', term='Spring 2028', time='2:30 p.m.', plan=1, draft=True, c
   ([('lec', 'The parsec, and the nearest stars', ''), ('act', 'The parallax of Alpha Centauri', 'Three pictures made for this activity, from the real stars at their real places')], [15]),
   ([('lec', 'Bright or just near? The inverse square law', 'Magnitudes without logarithms'), ('act', 'Measuring a star’s brightness', 'Astro Stack: the circle, the ring and a comparison star')], [16]),
   ([('lec', 'The H-R diagram', ''), ('lab', 'Build the H-R diagram', 'From stars you measure')], [17, 19]),
-  ([('lec', 'How big are the stars?', 'The Sun, Sirius and Betelgeuse'), ('sky', 'Your cluster’s H-R diagram', '')], [18]),
-  ([('rev', 'Midterm review', ''), ('flex', 'Flex block', 'Finish the cluster diagram; practice questions')], [20]),
+  ([('lec', 'How big are the stars?', 'The Sun, Sirius and Betelgeuse'), ('sky', 'A cluster’s H-R diagram', 'The sample first; your own cluster in class 14')], [18]),
+  ([('rev', 'Midterm review', ''), ('sky', 'Two jobs in each team', 'Ask for two nebulae; your own cluster’s H-R diagram')], [20]),
   ([('test', 'Midterm exam', 'The full 80 minutes')], [21]),
   # ---- 4. How do stars live and die?
   ([('lec', 'Weighing the stars: binaries', ''), ('lab', 'Weighing a double star', 'Algol’s eclipses')], [22, 23]),
@@ -71,13 +71,13 @@ PROJECTS = [
   dict(id='cluster', title='The life story of a star cluster', short='Star cluster', kind='scope', guides=['skynet-cluster-hr', 'skynet-cluster-ages'], own=[('s2-request-team-cluster', 'Ask for your team’s own star cluster (class 8)'), ('s2-cluster-hr', 'Your cluster’s H-R diagram (class 13)')],
        about='Your team takes its own star clusters, plots every star’s color against its brightness, and reads off how old each cluster is.',
        steps=[(8, 'Request', 'Each team asks for its own cluster', 1), (11, 'Check', 'Is every filter back? Ask again if not', None),
-              (13, 'Measure', 'Your cluster’s H-R diagram', 1), (18, 'Measure', 'How old is your cluster?', 1)]),
+              (13, 'Practice', 'A sample cluster’s H-R diagram', 1), (14, 'Measure', 'Your own cluster’s H-R diagram', 1), (18, 'Measure', 'How old is your cluster?', 1)]),
   dict(id='parallax', title='How far is a star?', short='Parallax', kind='day', guides=['parallax', 'skynet-alpha-cen'], own=[('s2-parallax-outdoors', 'Parallax outdoors: how far is the cone? (class 9)', [9]), ('s2-parallax-indoors', 'Rain or snow: the same work on three made-up photos (class 9)', [9]), ('s2-alpha-cen', 'How far is Alpha Centauri? (class 10)', [10])],
        about='First you measure a distance across campus with your own two viewpoints. Then you do the same for the nearest star system, with the Earth’s orbit in place of your steps. Its three pictures are drawn by a program from the real stars’ places and motions; they are not photographs.',
        steps=[(9, 'Outdoors', 'Your own baseline and your own “pardegree”', 1), (10, 'Measure', 'Alpha Centauri, from three pictures made from real star positions', 1)]),
   dict(id='nebulae', title='Where stars are born, and how they die', short='Two nebulae', kind='scope', guides=['skynet-nebula-color'], own=[('s2-request-nebulae', 'Ask for two nebulae (class 14)')],
        about='Two glowing clouds, each through several filters: one where stars are being born, one thrown off by a dying star.',
-       steps=[(14, 'Request', 'Your two nebulae, for the dark of the Moon', None), (17, 'Make', 'A cloud where stars are born', 1), (19, 'Make', 'A star that has died', 1)]),
+       steps=[(14, 'Request', 'Your two nebulae, for the dark of the Moon', 1), (17, 'Make', 'A cloud where stars are born', 1), (19, 'Make', 'A star that has died', 1)]),
   dict(id='rr-lyrae', title='Stars that pulse', short='RR Lyrae', kind='scope', guides=['skynet-rr-lyrae'],
        about='One star cluster photographed again and again for a week. Some of its stars brighten and fade in half a day, and that tells how far away they are.',
        steps=[(16, 'Request', 'The class asks for one cluster, many times', None), (18, 'Check', 'How many pictures have come back?', None), (21, 'Measure', 'A light curve and a distance', 1)]),
@@ -98,8 +98,11 @@ UNITS = [(1, 6, 'What can light tell us about a star?'), (7, 8, 'What is the Sun
          (25, 28, 'How big is the universe, and where did it come from?')]
 FINAL = 'Final exam in exam week (May 8, 10 or 11; the day and time are set by the registrar)'
 BRING = {'lab': 'A laptop: the planetarium runs in the browser.', 'sky': 'A laptop, and your Skynet login.',
-         'out': 'Clothes for outside.', 'test': 'A pencil.', 'act': 'A laptop.'}
+         'out': 'Clothes for outside.', 'test': 'A pencil and a calculator.', 'act': 'A laptop.'}
 BRING_FOR = {     # in place of BRING, for classes that need more
+  11: ['A laptop and a calculator.'],
+  12: ['A laptop (the planetarium runs in the browser) and a calculator. Each pair needs two laptops.'],
+  13: ['A laptop and a calculator.'],
   7: ['A laptop, a ruler and a pencil. (Your teacher has the tracing paper and the graph paper.)'],
   9: ['A charged phone, a ruler, and a laptop to measure your photos on.', 'Clothes for the weather: we are outside for about half an hour.'],
   14: ['A laptop, your Skynet login, a calculator, and the two questions that you found hardest.'],
