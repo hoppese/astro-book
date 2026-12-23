@@ -59,8 +59,7 @@ b > .term { font-weight: 700; }
     <li>The height of the pole above the <span class="term" role="button" tabindex="0" data-term="horizon" data-def="The line all around you where the sky meets the ground. Altitude is measured up from it." aria-expanded="false">horizon</span> equals your <span class="term" role="button" tabindex="0" data-term="latitude" data-def="How far north or south of the equator you are, as an angle: 0° at the equator, 90° N at the North Pole, 90° S at the South Pole. Richmond is at about 40° N." aria-expanded="false">latitude</span>.</li>
     <li>Gravity: twice the distance, a quarter of the force.</li>
   </ul>
-</div></section>
-<p class="bnav"><a href="s1-15.html">‹ Bridge 15</a><a href="index.html">All Bridges</a><a href="s1-17.html">Bridge 17 ›</a></p></main><script>
+</div></section><section id="feedback"><h2>Your feedback on this module: first half of the course</h2><div class="st-step" id="st-6" data-title="Your feedback on this module"><div class="fbk" data-fb="{&quot;course&quot;: &quot;phys115-s27&quot;, &quot;module&quot;: &quot;first-half&quot;, &quot;name&quot;: &quot;First half&quot;, &quot;url&quot;: &quot;https://grades.sethhopper.com/api/feedback&quot;, &quot;parts&quot;: [[&quot;videos&quot;, &quot;Videos&quot;], [&quot;practice&quot;, &quot;Bridge questions&quot;], [&quot;planetarium&quot;, &quot;Planetarium activities&quot;], [&quot;sims&quot;, &quot;Sims&quot;], [&quot;telescope&quot;, &quot;Telescope images&quot;], [&quot;outside&quot;, &quot;Outdoor projects&quot;], [&quot;explaining&quot;, &quot;Explanations in class&quot;], [&quot;together&quot;, &quot;Working in pairs or groups&quot;], [&quot;kickoffs&quot;, &quot;Kickoffs&quot;], [&quot;sprint&quot;, &quot;Weekly Sprint&quot;], [&quot;book&quot;, &quot;The book&quot;]]}"></div></div></section><p class="bnav"><a href="s1-15.html">‹ Bridge 15</a><a href="index.html">All Bridges</a><a href="s1-17.html">Bridge 17 ›</a></p></main><script>
 // Written homework: the problems are cards; a click opens that problem under the cards, another click closes it.
 document.querySelectorAll('.written').forEach((w) => {
   w.classList.add('js');
@@ -127,7 +126,9 @@ if ('IntersectionObserver' in window) {
     banner.hidden = false;
   }).catch(function () {});
 })();
-</script><script src="steps.js?v=a050deab"></script><script>
+</script><script src="steps.js?v=a050deab"></script><script type="module">import { mountFeedback } from "./feedback.js?v=b94fa8eb";
+const q = new URLSearchParams(location.search), here = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), to = here && /^http:\/\/localhost:\d+$/.test(q.get('feedback') || '') ? q.get('feedback') + '/api/feedback' : null;
+mountFeedback({ preview: q.get('preview') === 'teacher' || (here && !to), url: to });</script><script>
 // A glossary word: a click shows its definition in a small card under the word; a click anywhere else, or Esc, closes it.
 (function () {
   var pop = null, from = null;

@@ -66,6 +66,10 @@ One block in the Bridge source, right after the `<!--QUESTION:...-->` line:
   reading or sim next to it; give it a check only when it states something to remember (the targets' hours, Plan B,
   one measurement, all the talks on one laptop), never a date or a number to copy.
 
+- **The end of a module** (Bridge 16 before the midterm, Bridge 27 before the final): the build adds a last step after
+  Memorize me, "Your feedback on this module" (`src/feedback.py`, `pages/bridge/feedback.js`): more of what, less of
+  what, anything else. Optional, ungraded, anonymous. Nothing to write in the Bridge's source.
+
 ## What counts as "used"
 
 - **Text:** its fill-in check is right.

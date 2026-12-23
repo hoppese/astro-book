@@ -37,7 +37,7 @@ source is pages/bridge/bridge.css).
 """
 import html, json, os, re, shutil
 import tags, common as S
-import bridge_steps
+import bridge_steps, feedback
 from schedule import TUTH
 from mwf_plan import SEMESTERS
 from book_data import CHAPTERS, SIMS
@@ -260,7 +260,7 @@ def build(here, moodle=None):
     os.makedirs(out, exist_ok=True)
     moodle = moodle or {}
     shutil.copy(os.path.join(src_dir, 'bridge.css'), os.path.join(out, 'bridge.css'))
-    shutil.copy(os.path.join(src_dir, 'steps.js'), os.path.join(out, 'steps.js'))
+    for f in ('steps.js', 'feedback.js'): shutil.copy(os.path.join(src_dir, f), os.path.join(out, f))
     dig_layout = S.dig_layout
     def page_head(t, d): return S.head(t, d, 1, css=('bridge/bridge.css',), body_class='bridge', math=True).replace('</head>', S.calculator(), 1)
     band = S.topbar(1, 'bridges')
@@ -271,7 +271,7 @@ def build(here, moodle=None):
         k = i + 1
         (blk, srcs), (nblk, nsrcs), d, nd = C[i], C[i + 1], D[i], D[i + 1]
         src = os.path.join(src_dir, f'{S.SID}-{k:02d}.html')
-        question, stepped = '', None
+        question, stepped, fb = '', None, ''
         if os.path.exists(src):
             body = open(src, encoding='utf8').read(); written += 1
             qm = re.search(r'<!--QUESTION:(.*?)-->', body, re.S); question = qm.group(1).strip() if qm else ''
@@ -299,6 +299,9 @@ def build(here, moodle=None):
             if 'class="dig"' in body: body = dig_layout(body, f'bridge {k}')
             toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
             body = zones(body, {'back': f'what we did in class {k}, {day(d)}', 'ahead': f'for class {k + 1}, {day(nd)}', 'memorize': 'know these by heart'})
+            if stepped:   # the last Bridge before the midterm and before the final: the module's feedback, a last step of its own (src/feedback.py)
+                fb = feedback.section(TUTH, k, stepped[0] + 1)
+                if fb: body = body.rstrip() + fb
         else:
             # an outline from the schedule until the Bridge is written: what class k+1 is, and where to read ahead
             chs = []
@@ -329,7 +332,7 @@ def build(here, moodle=None):
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'<span class="qslot"></span>{go}</div></header>')
         o += (f'<main class="in"{f" data-steps=\"{S.SID}-{k:02d}\"" if stepped else ""}><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else ''))
         o += body + f'<p class="bnav">{prev_}<a href="{S.INDEX["bridges"].split("/")[-1]}">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}'
-        o += (f'<script src="steps.js?v={S.ver("bridge/steps.js")}"></script>' if stepped else '') + '</body></html>\n'
+        o += (f'<script src="steps.js?v={S.ver("bridge/steps.js")}"></script>' if stepped else '') + (feedback.script(S.ver('bridge/feedback.js')) if fb else '') + '</body></html>\n'
         S.write(f'bridge/{S.SID}-{k:02d}.html', S.glossary(o, f'Bridge {k}'))
     # the list of Bridges
     o = page_head(f'Bridges · {S.COURSE}', f'{S.COURSE} Bridges, one between each pair of classes.') + band
