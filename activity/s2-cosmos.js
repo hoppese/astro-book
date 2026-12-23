@@ -10,7 +10,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const el = (t, a = {}, ...k) => { const e = document.createElementNS(NS, t); for (const [x, v] of Object.entries(a)) e.setAttribute(x, v); e.append(...k); return e; };
 const h = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) x.startsWith('on') ? e.addEventListener(x.slice(2), v) : e.setAttribute(x, v); e.append(...k); return e; };
 const txt = (x, y, t, a = {}) => el('text', { x, y, fill: '#c9dafb', 'font-size': 14, 'font-family': 'system-ui, sans-serif', ...a }, t);
-const board = (w, ht, label) => el('svg', { viewBox: `0 0 ${w} ${ht}`, role: 'img', 'aria-label': label, tabindex: 0, style: 'width:100%;height:auto;background:#10131c;border-radius:8px;display:block;touch-action:none;cursor:ew-resize' });
+const board = (w, ht, label) => el('svg', { viewBox: `0 0 ${w} ${ht}`, role: 'img', 'aria-label': label, tabindex: 0, style: 'width:100%;height:auto;background:#10131c;border-radius:8px;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ew-resize' });
 const btn = (t, f) => h('button', { type: 'button', class: 's2c-btn', onclick: f }, t);
 /** Dragging and arrow keys on a board: set(x) with x in the board's own units, step(+1 or -1, large). */
 function drag(svg, set, step) {
@@ -86,8 +86,8 @@ function radio(fig) {
 export const REST = 656.3, GAL = SUPERNOVAE.filter((s) => s.type === 'Ia').map((s) => ({ name: s.name, z: s.z, at: REST * (1 + s.z) }));
 const RX = [40, 620], N0 = 650, N1 = 692, rx = (l) => RX[0] + (l - N0) / (N1 - N0) * (RX[1] - RX[0]);
 function redshift(fig) {
-  let k = 0, line = 653; const svg = board(640, 230, 'The spectrum of a galaxy between 650 and 692 nanometers'), out = h('p', { 'aria-live': 'polite', style: 'margin:10px 0 6px' });
-  const tabs = GAL.map((s, i) => btn(s.name, () => { k = i; line = 653; draw(); }));
+  let k = 0, line = 651; const svg = board(640, 230, 'The spectrum of a galaxy between 650 and 692 nanometers'), out = h('p', { 'aria-live': 'polite', style: 'margin:10px 0 6px' });
+  const tabs = GAL.map((s, i) => btn(s.name, () => { k = i; line = 651; draw(); }));
   function draw() { const g = [], n = noise(k + 11), G = GAL[k]; let p = ''; const G1 = (l, c, w) => Math.exp(-(((l - c) / w) ** 2));
     for (let l = N0; l <= N1; l += 0.15) p += `${p ? 'L' : 'M'}${rx(l).toFixed(1)} ${(165 - 14 * n() - 110 * G1(l, G.at, 0.55) - 30 * G1(l, G.at * 658.3 / 656.3, 0.55)).toFixed(1)}`;
     for (let l = 650; l <= 690; l += 5) g.push(el('line', { x1: rx(l), x2: rx(l), y1: 20, y2: 185, stroke: '#2b3246' }), txt(rx(l), 203, l, { 'text-anchor': 'middle', 'font-size': 13 }));

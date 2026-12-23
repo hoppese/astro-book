@@ -48,8 +48,8 @@ TUTH = dict(id='s2', term='Spring 2028', time='2:30 p.m.', plan=1, draft=True, c
   ([('lec', 'Relativity', 'One speed of light for everyone; gravity bends space and time'), ('act', 'Observing project: work time', 'Edit your image and measure something in it')], [32, 33]),
   ([('lec', 'Black holes and gravitational waves', ''), ('act', 'Observing project: work time', 'The history: who observed it first, and who was involved')], [34]),
   # ---- 7. How big is the universe, and where did it come from?
-  ([('lec', 'The Milky Way, other galaxies and dark matter', ''), ('sky', 'Your galaxies, and how fast the Milky Way turns', '')], [36, 37]),
-  ([('lec', 'The expanding universe', 'Redshift and distance'), ('lab', 'The Hubble law', '')], [38]),
+  ([('lec', 'The Milky Way, other galaxies and dark matter', ''), ('sky', 'Two galaxies: M83, and our own', 'How wide is one, how fast does the other turn, and what holds it?')], [36, 37]),
+  ([('lec', 'The expanding universe', 'Redshift and distance'), ('lab', 'How fast is the universe growing?', 'Your own supernovae and their galaxies’ redshifts: the Hubble constant, and an age')], [38]),
   ([('lec', 'The Big Bang, and the whole ladder', ''), ('rev', 'Review for the final', '')], [39]),
   ([('act', 'Observing project presentations', 'Each group: its own image, how they edited it, what they measured in it, and its history')], [40]),
 ])
@@ -81,9 +81,9 @@ PROJECTS = [
   dict(id='rr-lyrae', title='Stars that pulse', short='RR Lyrae', kind='scope', guides=['skynet-rr-lyrae'], own=[('s2-request-rr-lyrae', 'Ask for a week of pulsing stars (after class 16)', [16]), ('s2-light-curve', 'A star that pulses: its period and its distance (class 21)', [21])],
        about='One star cluster photographed again and again for a week. Some of its stars brighten and fade in half a day, and that tells how far away they are.',
        steps=[(16, 'Request', 'After class: each team asks for one night, a picture every hour', None), (18, 'Check', 'How many pictures have come back?', None), (21, 'Measure', 'A light curve and a distance', 1)]),
-  dict(id='galaxies', title='Galaxies, and how the Milky Way turns', short='Galaxies', kind='scope', guides=['skynet-spiral-galaxies', 'skynet-milky-way-rotation', 'skynet-galaxy-mass'], own=[('s2-request-galaxy', 'Ask for a galaxy, M83 (after class 22)', [22])],
-       about='A spiral galaxy in your own picture, and our own galaxy heard with a radio telescope. How fast a galaxy turns says how much matter it holds, seen and unseen.',
-       steps=[(22, 'Request', 'After class: each team asks for a spiral galaxy', None), (25, 'Measure', 'Your galaxies, and how fast the Milky Way turns', 1)]),
+  dict(id='galaxies', title='Galaxies, and how the Milky Way turns', short='Galaxies', kind='scope', guides=['skynet-spiral-galaxies', 'skynet-milky-way-rotation', 'skynet-galaxy-mass'], own=[('s2-request-galaxy', 'Ask for a galaxy, M83 (after class 22)', [22]), ('s2-galaxy', 'Two galaxies: M83, and our own (class 25)', [25])],
+       about='A spiral galaxy in your own picture, and our own galaxy as a radio telescope hears it. (Its signals are made up by a program, from measured speeds.) How fast a galaxy turns says how much matter it holds, seen and unseen.',
+       steps=[(22, 'Request', 'After class: each team asks for a spiral galaxy', None), (25, 'Measure', 'How wide is M83, and how fast does the Milky Way turn?', 1)]),
   dict(id='observing', title='The observing project', short='Observing project', kind='scope', guides=['skynet-observing-project'], own=[('s2-observing-project', 'The observing project: dates, menu, proposal, points')],
        about='Each group observes something the class has not observed, and presents its image, how it was edited, what was measured in it, and its history and the people involved.',
        steps=[(16, 'Start', 'You meet your group and choose something the class has not observed', None), (17, 'Due', 'The proposal, in Moodle at the start of class', None), (18, 'Request', 'After class, before 8 in the evening: each group sends its request', None),

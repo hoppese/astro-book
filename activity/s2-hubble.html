@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How fast is the universe growing? · Astronomy 2</title><meta name="description" content="You have the distances of five galaxies from their supernovae. Now you measure how fast they move away. One line through five dots gives the age of the universe."><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../guide.css?v=dbeb8c86"><link rel="stylesheet" href="../site.css?v=931a62a2"><style>
+.term { cursor: help; border-bottom: 1.5px dotted var(--link, #2a5db0); }
+.term:hover, .term[aria-expanded="true"] { color: var(--link, #2a5db0); } .term:focus-visible { outline: 2px solid var(--link, #2a5db0); outline-offset: 2px; }
+b > .term { font-weight: 700; }
+.term-pop { position: absolute; z-index: 50; width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 10px 13px; font-family: inherit; font-size: 15px; line-height: 1.45; font-weight: 400; color: var(--ink, #222); background: var(--paper, #fff); border: 1px solid var(--link, #2a5db0); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.18); }
+.term-pop b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--link, #2a5db0); margin-bottom: 3px; }
+@media print { .term { border-bottom: 0; } }
+</style></head><body class="listpage"><nav class="band topnav" aria-label="Course"><div class="in"><a class="brand" href="../s2-draft.html">Astronomy 2</a><span class="sp"></span><a href="../s2-draft.html">Calendar</a><a href="../bridge/s2-index.html">Bridges</a><a href="../project/s2-index.html" aria-current="page">Projects</a><a href="../book-s2/index.html">Book</a><a href="/astro-labs/planetarium/">Planetarium</a></div></nav><p class="draftbar" role="note" style="margin:0;max-width:none;padding:7px 16px;background:#fff3cd;color:#5c4400;border-bottom:1px solid #e0c46c;font:600 15px/1.4 'Source Sans 3',system-ui,sans-serif;text-align:center">Draft for Spring 2028. Dates and contents may change.</p><div class="wrap one"><header class="lab"><div class="eyebrow">Activity · class 26</div><h1>How fast is the universe growing?</h1><p class="lede">You have the distances of five galaxies from their supernovae. Now you measure how fast they move away. One line through five dots gives the age of the universe.</p></header><style>.fill{border-collapse:collapse;margin:14px 0}.fill th,.fill td{border:1px solid #c9c4b6;padding:6px 14px;text-align:left}.fill td{background:#fff}@media(max-width:640px){.fill{display:block;overflow-x:auto;max-width:100%}.fill th,.fill td{padding:6px 9px}}.digd{margin:14px 0}.digd summary{cursor:pointer;font-weight:600}</style><main class="guide"><ul class="links"><li><a href="#need">What you need</a></li><li><a href="#speed">How fast do they move away?</a></li><li><a href="#plot">One line</a></li><li><a href="#age">How old is the universe?</a></li><li><a href="#think">What do you find?</a></li><li><a href="#handin">Hand in</a></li></ul>
+<section class="sec" id="need">
+  <h2>What you need</h2>
+  <ul><li>A partner, one laptop, a calculator. About 40 minutes.</li><li><b>Your table from class 22.</b> Lost it? Your teacher has the class’s.</li></ul>
+</section>
+<section class="sec" id="speed">
+  <h2>How fast do they move away?</h2>
+  <p>The five <span class="term" role="button" tabindex="0" data-term="supernova" data-def="The explosion of a star, for a few weeks as bright as billions of stars." aria-expanded="false">supernovae</span> went off in five <span class="term" role="button" tabindex="0" data-term="galaxy" data-def="A huge, gravity-bound collection of stars, gas and dust. Ours, the Milky Way, has a few hundred billion stars." aria-expanded="false">galaxies</span>. Each galaxy’s hydrogen gives a bright line, which would be at <b>656.3 nm</b> if the galaxy stood still. The lines below were drawn by a program, each at the galaxy’s <b>real</b> <span class="term" role="button" tabindex="0" data-term="redshift" data-def="Light stretched to longer wavelengths because the source is moving away from us, or because space expanded while the light traveled." aria-expanded="false">redshift</span>.</p>
+  <figure><div data-s2cos="redshift">This figure needs JavaScript. Your teacher has it on paper.</div><figcaption>Drag the yellow line onto the tall peak. Arrow keys move it by 0.1 nm. The small bump beside it is nitrogen: leave it alone.</figcaption></figure>
+  <script type="module" src="s2-cosmos.js"></script>
+  <ol>
+    <li><b>Share.</b> Each of you takes two of the four far galaxies. Do SN 2003du together. Read the <span class="term" role="button" tabindex="0" data-term="wavelength" data-def="The distance from one crest of a wave to the next. For light it sets the color: blue is shorter, red is longer." aria-expanded="false">wavelength</span> of the peak.</li>
+    <li><b>Speed</b>, as in class 6: the shift divided by 656.3, times 300,000 km/s.
+      <br><i>Example, with another number.</i> A line at 665.0 nm: shifted by 8.7. 8.7 divided by 656.3 is 0.01326. Times 300,000: 3,980 km/s.</li>
+  </ol>
+  <table class="fill"><tr><th>Galaxy of</th><th>Peak at (nm)</th><th>Shift (nm)</th><th>Speed (km/s)</th><th>Distance (million pc), from class 22</th></tr>
+    <tr><td>SN 2003du</td><td></td><td></td><td></td><td>38, from its <span class="term" role="button" tabindex="0" data-term="Cepheid" data-def="A giant star that brightens and fades regularly. Its period tells its luminosity, which makes it a standard candle." aria-expanded="false">Cepheids</span></td></tr><tr><td>SN 2006ax</td><td></td><td></td><td></td><td></td></tr><tr><td>SN 2007F</td><td></td><td></td><td></td><td></td></tr><tr><td>SN 2006az</td><td></td><td></td><td></td><td></td></tr><tr><td>SN 2005hc</td><td></td><td></td><td></td><td></td></tr></table>
+</section>
+<section class="sec" id="plot">
+  <h2>One line</h2>
+  <ol start="3">
+    <li>Type your distances and speeds here. <i>You see:</i> a dot for each <span class="term" role="button" tabindex="0" data-term="galaxy" data-def="A huge, gravity-bound collection of stars, gas and dust. Ours, the Milky Way, has a few hundred billion stars." aria-expanded="false">galaxy</span>. Before you go on, say in one sentence what you notice.
+    </li>
+  </ol>
+  <figure><div data-s2cos="hubble">This figure needs JavaScript. Draw the graph on squared paper: distance to the right, speed up.</div><figcaption>Drag in the graph to turn the yellow line. It always goes through the corner. What you type stays in this browser.</figcaption></figure>
+  <ol start="4">
+    <li>Turn the line until it goes as well as possible through the dots of the <b>far</b> galaxies. Write down its number, the <b><span class="term" role="button" tabindex="0" data-term="Hubble constant" data-def="The number H₀ in Hubble’s law: how fast the universe is expanding today, about 70 km/s for each megaparsec of distance." aria-expanded="false">Hubble constant</span></b>.</li>
+    <li>Which is the flattest line that you could defend, and which is the steepest?</li>
+    <li>Write your number on the board.</li>
+  </ol>
+</section>
+<section class="sec" id="age">
+  <h2>How old is the universe?</h2>
+  <p>If all <span class="term" role="button" tabindex="0" data-term="galaxy" data-def="A huge, gravity-bound collection of stars, gas and dust. Ours, the Milky Way, has a few hundred billion stars." aria-expanded="false">galaxies</span> fly apart, they were once together. How long ago? A galaxy’s distance divided by its speed tells. Because of your straight line it is the same time for every galaxy.</p>
+  <p>The hard part is done for you: at <b>1 km/s</b> for each million <span class="term" role="button" tabindex="0" data-term="parsec" data-def="A distance of about 3.26 light-years: the distance at which a star’s parallax is 1 arcsecond." aria-expanded="false">parsecs</span> it would have taken <b>978 billion years</b>. Twice as fast takes half as long.</p>
+  <ol start="7">
+    <li>Divide 978 by your <span class="term" role="button" tabindex="0" data-term="Hubble constant" data-def="The number H₀ in Hubble’s law: how fast the universe is expanding today, about 70 km/s for each megaparsec of distance." aria-expanded="false">Hubble constant</span>. That is the age of the universe, in billions of years.</li>
+    <li>Do the same with your flattest and your steepest line. From … to … billion years.</li>
+    <li>The Earth is 4.6 billion years old, and the oldest <span class="term" role="button" tabindex="0" data-term="star cluster" data-def="A group of stars born together from one cloud, so they have the same age and distance." aria-expanded="false">star clusters</span> about 12 to 13 billion. Does your answer fit?</li>
+  </ol>
+</section>
+<section class="sec" id="think">
+  <h2>What do you find?</h2>
+  <ol>
+    <li>Nearly everything moves away from us. Are we in the middle? Give your reason with the rubber band from the beginning of class.</li>
+    <li>Does the dot of SN 2003du, the nearest, lie on your line? <span class="term" role="button" tabindex="0" data-term="galaxy" data-def="A huge, gravity-bound collection of stars, gas and dust. Ours, the Milky Way, has a few hundred billion stars." aria-expanded="false">Galaxies</span> also move about on their own, at a few hundred km/s. Why does that matter more for a near one?</li>
+    <li>Suppose all your distances were 10 percent too small. What would that do to your <span class="term" role="button" tabindex="0" data-term="Hubble constant" data-def="The number H₀ in Hubble’s law: how fast the universe is expanding today, about 70 km/s for each megaparsec of distance." aria-expanded="false">Hubble constant</span>, and to the age?</li>
+  </ol>
+</section>
+<section class="sec" id="handin">
+  <h2>Hand in</h2>
+  <ul><li>The table, with the steps for one <span class="term" role="button" tabindex="0" data-term="galaxy" data-def="A huge, gravity-bound collection of stars, gas and dust. Ours, the Milky Way, has a few hundred billion stars." aria-expanded="false">galaxy</span>.</li><li>Your <span class="term" role="button" tabindex="0" data-term="Hubble constant" data-def="The number H₀ in Hubble’s law: how fast the universe is expanding today, about 70 km/s for each megaparsec of distance." aria-expanded="false">Hubble constant</span> and the age, each with “from … to …”.</li><li>A sentence or two for each question.</li></ul>
+  <details class="digd"><summary>Dig deeper: What do professionals get?</summary><p>With thousands of <span class="term" role="button" tabindex="0" data-term="galaxy" data-def="A huge, gravity-bound collection of stars, gas and dust. Ours, the Milky Way, has a few hundred billion stars." aria-expanded="false">galaxies</span>, and years of work on every rung of the ladder, one large team finds about 73. Another way, from the oldest light in the universe, gives about 67. Both are sure of their result to about one part in a hundred, and nobody knows yet why they disagree. The age, with all changes of speed counted in, is 13.8 billion years.</p></details>
+</section>
+</main></div><script>
+// A glossary word: a click shows its definition in a small card under the word; a click anywhere else, or Esc, closes it.
+(function () {
+  var pop = null, from = null;
+  function close() { if (pop) { pop.remove(); pop = null; from.setAttribute('aria-expanded', 'false'); from = null; } }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.term');
+    if (!t) { if (!e.target.closest('.term-pop')) close(); return; }
+    e.preventDefault();
+    var same = t === from; close(); if (same) return;
+    from = t; t.setAttribute('aria-expanded', 'true');
+    pop = document.createElement('div'); pop.className = 'term-pop'; pop.setAttribute('role', 'note');
+    var b = document.createElement('b'); b.textContent = t.dataset.term; pop.appendChild(b);
+    pop.appendChild(document.createTextNode(t.dataset.def));
+    document.body.appendChild(pop);
+    var r = t.getBoundingClientRect(), w = pop.offsetWidth, vw = document.documentElement.clientWidth;
+    var x = Math.max(8, Math.min(r.left, vw - w - 8)), y = r.bottom + 6;
+    if (y + pop.offsetHeight > window.innerHeight - 8 && r.top > pop.offsetHeight + 14) y = r.top - pop.offsetHeight - 6;
+    pop.style.left = (x + window.scrollX) + 'px'; pop.style.top = (y + window.scrollY) + 'px';
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('term')) { e.preventDefault(); e.target.click(); }
+  });
+})();
+</script></body></html>
