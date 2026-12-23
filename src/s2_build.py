@@ -60,6 +60,15 @@ def classes_of(cid):
     days = next(c['days'] for c in CHAPTERS if c['id'] == cid)
     return [n for n, (b, src) in enumerate(schedule_s2.TUTH['classes'], 1) if set(src) & set(days)]
 
+# What this course does in its own way, in the book's words -> in book-s2/'s words (the book itself is today's course's too).
+OWN = {
+  'href="/astro-labs/planetarium/guide/star-colors.html"': 'href="../activity/s2-star-colors.html"',       # its Part 2 gives away class 5's order
+  'href="/astro-labs/planetarium/guide/skynet-alpha-cen.html"': 'href="../activity/s2-alpha-cen.html"',
+  'href="/astro-labs/planetarium/guide/parallax.html"': 'href="../activity/s2-parallax-outdoors.html"',
+  'In the planetarium and in archive telescope images, a nearby star': 'In three pictures made for the activity from real star positions, a nearby star',
+  'The distance to Alpha Centauri, from three archive images': 'How far is Alpha Centauri? Three pictures made from real star positions',
+}
+
 def book_copy():
     """book/ -> book-s2/: this course's name over every page, its own menu, and each chapter's place in this course. Scripts,
     figures and styles are the ones in book/. Links between chapters, the contents, the index and the search stay inside."""
@@ -72,6 +81,7 @@ def book_copy():
         t, k = re.subn(pat, lambda m: new, t, count=1, flags=flags)
         assert k == 1, (where, pat)
         return t
+    seen = {k: 0 for k in OWN}
     for p in sorted(glob.glob(os.path.join(src, '*.html'))):
         f = os.path.basename(p); cid = f[:-5]; t = open(p, encoding='utf8').read()
         t = once(r'<nav class="band topnav".*?</nav>', bar, t, f)
@@ -84,11 +94,14 @@ def book_copy():
                 ns = classes_of(cid)
                 li = ''.join(f'<li><a href="../class/s2-{k:02d}.html">Class {k}, {S.short(schedule_s2.TUTH["dates"][k - 1])}: {"; ".join(b[1] for b in schedule_s2.TUTH["classes"][k - 1][0] if b[0] != "flex")}</a></li>' for k in ns)
                 t = once(r'<p class="sketch-note">This chapter belongs to the second semester.*?</p>', f'<h3>Classes</h3><ul class="bk-days">{li}</ul>', t, f)
+        for k, new in OWN.items():
+            if k in t: seen[k] += 1; t = t.replace(k, new)
         open(os.path.join(out, f), 'w', encoding='utf8').write(t); n += 1
+    assert all(seen.values()), ('book_copy: words of the book that are no longer there', seen)
     shutil.copyfile(os.path.join(src, 'search.json'), os.path.join(out, 'search.json'))
     return n
 
-FILL = ('<style>.fill{border-collapse:collapse;margin:14px 0}.fill th,.fill td{border:1px solid #c9c4b6;padding:6px 14px;text-align:left}.fill td{background:#fff}.digd{margin:14px 0}.digd summary{cursor:pointer;font-weight:600}</style>')
+FILL = ('<style>.fill{border-collapse:collapse;margin:14px 0}.fill th,.fill td{border:1px solid #c9c4b6;padding:6px 14px;text-align:left}.fill td{background:#fff}@media(max-width:640px){.fill{display:block;overflow-x:auto;max-width:100%}.fill th,.fill td{padding:6px 9px}}.digd{margin:14px 0}.digd summary{cursor:pointer;font-weight:600}</style>')
 
 def activities():
     """pages/activity/s2-<id>.html -> activity/s2-<id>.html: this semester's own student guides (the planetarium activities'

@@ -20,16 +20,16 @@ TUTH = dict(id='s2', term='Spring 2028', time='2:30 p.m.', plan=1, draft=True, c
   # ---- 1. What can light tell us about a star?
   ([('lec', 'Welcome back: all we know of a star comes in as light', 'The five clues in starlight'), ('sky', 'A star cluster through two filters', 'Skynet accounts, and the first request')], [1]),
   ([('lec', 'What light is', 'Waves, the spectrum and photons'), ('lab', 'The speed of light from Io', 'Rømer’s measurement of 1676')], [2, 3]),
-  ([('lec', 'Hotter is bluer', 'Blackbodies and Wien’s law'), ('lab', 'The colors of the stars', 'Temperatures from two filters')], [4, 6]),
+  ([('lec', 'Hotter is bluer', 'Blackbodies and Wien’s law'), ('lab', 'The colors of the stars', 'Temperatures of seven stars, from two filters')], [4, 6]),
   ([('lec', 'How much light a star gives off', 'Temperature to the fourth power, and size'), ('sky', 'Your star cluster: from colors to temperatures', '')], [5]),
   ([('lec', 'Reading a spectrum', 'Atoms and their lines'), ('lab', 'Sorting the stars by their spectra', 'What Annie Jump Cannon did')], [7, 9]),
   ([('lec', 'The Doppler effect, and telescopes', ''), ('sky', 'A picture in three colors', 'Red, green and blue from black and white')], [8]),
   # ---- 2. What is the Sun?
-  ([('lec', 'The Sun’s surface, and what holds the Sun up', ''), ('act', 'How fast does the Sun turn?', 'Follow the sunspots, in the planetarium')], [10, 11]),
+  ([('lec', 'The Sun’s surface, and what holds the Sun up', ''), ('act', 'How fast does the Sun turn?', 'Real sunspots on the planetarium’s screen, traced on paper')], [10, 11]),
   ([('lec', 'What powers the Sun', 'Fusion and neutrinos'), ('sky', 'Your team’s own star cluster', 'Send the request; then practice in pairs')], [12]),
   # ---- 3. How far, how bright, how big?
-  ([('lec', 'How far are the stars? Parallax', ''), ('out', 'Parallax outdoors', 'Your own baseline, your own “pardegree”; rain date class 11')], [13, 14]),
-  ([('lec', 'The parsec, and the nearest stars', ''), ('sky', 'The parallax of Alpha Centauri', 'Real telescope pictures from the archive')], [15]),
+  ([('lec', 'How far are the stars? Parallax', ''), ('out', 'Parallax outdoors', 'Your own baseline, your own “pardegree”. Rain or snow: the same work indoors, on three made-up photos')], [13, 14]),
+  ([('lec', 'The parsec, and the nearest stars', ''), ('act', 'The parallax of Alpha Centauri', 'Three pictures made for this activity, from the real stars at their real places')], [15]),
   ([('lec', 'Bright or just near? The inverse square law', 'Magnitudes without logarithms'), ('act', 'Measuring a star’s brightness', 'Astro Stack: the circle, the ring and a comparison star')], [16]),
   ([('lec', 'The H-R diagram', ''), ('lab', 'Build the H-R diagram', 'From stars you measure')], [17, 19]),
   ([('lec', 'How big are the stars?', 'The Sun, Sirius and Betelgeuse'), ('sky', 'Your cluster’s H-R diagram', '')], [18]),
@@ -59,6 +59,7 @@ assert all(d.weekday() in (1, 3) for d in TUTH['dates'])
 
 IDEAS = {28: 0}
 MINUTES = ('about 35 minutes', 'about 40 minutes')
+MINUTES_FOR = {8: ('about 40 minutes', 'about 40 minutes'), 9: ('about 25 minutes', 'about 55 minutes, with the walk')}
 
 PROJECTS = [
   dict(id='star-colors', title='The colors of a star cluster', short='Star colors', kind='scope', guides=['skynet-star-colors'], own=[('s2-request-cluster', 'Ask for a star cluster through two filters (class 1)'), ('s2-cluster-colors', 'From two pictures to the temperatures of the stars (class 4)'), ('s2-cluster-own', 'Your own cluster, M67 (when your pictures are back)')],
@@ -71,9 +72,9 @@ PROJECTS = [
        about='Your team takes its own star clusters, plots every star’s color against its brightness, and reads off how old each cluster is.',
        steps=[(8, 'Request', 'Each team asks for its own cluster', 1), (11, 'Check', 'Is every filter back? Ask again if not', None),
               (13, 'Measure', 'Your cluster’s H-R diagram', 1), (18, 'Measure', 'How old is your cluster?', 1)]),
-  dict(id='parallax', title='How far is a star?', short='Parallax', kind='day', guides=['parallax', 'skynet-alpha-cen'], own=[('s2-parallax-outdoors', 'Parallax outdoors: how far is the cone? (class 9)'), ('s2-alpha-cen', 'How far is Alpha Centauri? (class 10)')],
-       about='First you measure a distance across campus with your own two viewpoints. Then you do the same for the nearest star system, with the Earth’s orbit in place of your steps.',
-       steps=[(9, 'Outdoors', 'Your own baseline and your own “pardegree”', 1), (10, 'Measure', 'Alpha Centauri, from archive pictures', 1)]),
+  dict(id='parallax', title='How far is a star?', short='Parallax', kind='day', guides=['parallax', 'skynet-alpha-cen'], own=[('s2-parallax-outdoors', 'Parallax outdoors: how far is the cone? (class 9)', [9]), ('s2-parallax-indoors', 'Rain or snow: the same work on three made-up photos (class 9)', [9]), ('s2-alpha-cen', 'How far is Alpha Centauri? (class 10)', [10])],
+       about='First you measure a distance across campus with your own two viewpoints. Then you do the same for the nearest star system, with the Earth’s orbit in place of your steps. Its three pictures are drawn by a program from the real stars’ places and motions; they are not photographs.',
+       steps=[(9, 'Outdoors', 'Your own baseline and your own “pardegree”', 1), (10, 'Measure', 'Alpha Centauri, from three pictures made from real star positions', 1)]),
   dict(id='nebulae', title='Where stars are born, and how they die', short='Two nebulae', kind='scope', guides=['skynet-nebula-color'],
        about='Two glowing clouds, each through several filters: one where stars are being born, one thrown off by a dying star.',
        steps=[(14, 'Request', 'Your two nebulae, for the dark of the Moon', None), (17, 'Make', 'A cloud where stars are born', 1), (19, 'Make', 'A star that has died', 1)]),
@@ -98,6 +99,11 @@ UNITS = [(1, 6, 'What can light tell us about a star?'), (7, 8, 'What is the Sun
 FINAL = 'Final exam in exam week (May 8, 10 or 11; the day and time are set by the registrar)'
 BRING = {'lab': 'A laptop: the planetarium runs in the browser.', 'sky': 'A laptop, and your Skynet login.',
          'out': 'Clothes for outside.', 'test': 'A pencil.', 'act': 'A laptop.'}
+BRING_FOR = {     # in place of BRING, for classes that need more
+  7: ['A laptop, a ruler and a pencil. (Your teacher has the tracing paper and the graph paper.)'],
+  9: ['A charged phone, a ruler, and a laptop to measure your photos on.', 'Clothes for the weather: we are outside for about half an hour.'],
+  10: ['A laptop and a ruler. (Your teacher has the graph paper.)'],
+}
 assert UNITS[0][0] == 1 and UNITS[-1][1] == len(TUTH['classes']) and all(a[1] + 1 == b[0] for a, b in zip(UNITS, UNITS[1:]))
-NOT_THIS_TERM = {'star-spectra'}      # class 5 sorts unlabeled spectra on its own page (activity/s2-sort-spectra) and meets the letters after that
+NOT_THIS_TERM = {'star-spectra', 'star-colors', 'proxima-parallax', 'barnard-parallax'}      # the two parallax ones are extras, linked where they are offered (plan 10); class 3 has a guide of its own (activity/s2-star-colors), because Part 2 of the planetarium's gives away class 5's order; class 5 sorts unlabeled spectra on its own page (activity/s2-sort-spectra) and meets the letters after that
 MAIN = {2: 'romer'}            # class -> the one planetarium activity to do, when several are linked (course_build.MAIN for semester 1)

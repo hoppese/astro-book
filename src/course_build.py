@@ -17,6 +17,9 @@ from schedule import TUTH, UNITS, FINAL, BRING, NOT_THIS_TERM, IDEAS, MINUTES, P
 from mwf_plan import SEMESTERS
 from book_data import CHAPTERS, SIMS
 import bridge_build
+import schedule as _SCH
+BRING_FOR = getattr(_SCH, 'BRING_FOR', {})          # class -> its own 'Bring' lines, in place of the ones by kind of block (draft semester)
+MINUTES_FOR = getattr(_SCH, 'MINUTES_FOR', {})      # class -> its own (ideas, project) minutes
 
 esc = html.escape
 C, D = TUTH['classes'], TUTH['dates']
@@ -59,7 +62,9 @@ def lanes():
 LANE = lanes()
 PCOL = {p['id']: i for i, p in enumerate(PROJECTS)}
 def proj_guides(p): return [l for l in p['guides'] if l not in NOT_THIS_TERM]
-def own_items(gs): return ''.join(f'<li><a href="../activity/{g}.html">{esc(t)}</a></li>' for g, t in gs)     # the draft semester's own guides (pages/activity)
+def own_items(gs, n=None):
+    """The draft semester's own guides (pages/activity): (id, title[, classes that link it]); on a class page only that class's."""
+    return ''.join(f'<li><a href="../activity/{g[0]}.html">{esc(g[1])}</a></li>' for g in gs if n is None or len(g) < 3 or n in g[2])
 PROJ_LABS = {l for p in PROJECTS for l in p['guides']}
 
 def labs_of(n):
@@ -115,7 +120,8 @@ def class_pages():
         blk = lambda k, t, note, extra='': (f'<li class="blk k-{k}"><span class="blk-k">{KIND[k]}</span><b>{esc(t)}</b>'
                                              + (f'<span class="blk-n">{esc(note)}</span>' if note else '') + extra + '</li>')
         # before and what to bring
-        bring = list(dict.fromkeys(BRING[k] for k, _, _ in blocks if k in BRING))
+        bring = BRING_FOR.get(n) or list(dict.fromkeys(BRING[k] for k, _, _ in blocks if k in BRING))
+        mins = MINUTES_FOR.get(n, MINUTES)
         o += '<div class="sec" id="before"><h2>Before class</h2><ul class="plain">'
         o += (f'<li><a href="../bridge/{S.SID}-{n - 1:02d}.html">Bridge {n - 1}</a> is due at the start of class.</li>' if n > 1 else '<li>Nothing: this is the first class.</li>')
         o += ''.join(f'<li><b>Bring:</b> {esc(b)}</li>' for b in bring) + '</ul></div>'
@@ -123,7 +129,7 @@ def class_pages():
         # part 1: Today's ideas
         if ideas:
             o += ('<div class="part ideas" id="ideas"><p class="part-k">'
-                  + ('<b>In class</b>' if whole else f'<span class="part-n">Part 1</span><b>Today’s ideas</b><span>{MINUTES[0] if proj or steps else "the whole class"}</span>') + '</p><ol class="blocks">')
+                  + ('<b>In class</b>' if whole else f'<span class="part-n">Part 1</span><b>Today’s ideas</b><span>{mins[0] if proj or steps else "the whole class"}</span>') + '</p><ol class="blocks">')
             o += ''.join(blk(*x) for x in ideas) + '</ol>'
             # the day's activities (one sitting in the planetarium or a sim): listed in the part whose block is the activity
             # (Project time when the planetarium block is there, else here). Students never see the word "lab".
@@ -139,7 +145,7 @@ def class_pages():
             k0 = len(ideas)
             by_blk = {st[3]: (p, st) for p, st in steps if st[3] is not None}
             o += ('<div class="part proj" id="project"><p class="part-k"><span class="part-n">' + ('Part 2' if ideas else 'All class') + '</span><b>Project time</b>'
-                  f'<span>{MINUTES[1] if ideas else "the whole class"}</span></p><ol class="blocks">')
+                  f'<span>{mins[1] if ideas else "the whole class"}</span></p><ol class="blocks">')
             chip = lambda p, st: f'<a class="pchip p{PCOL[p["id"]]} {p["kind"]}" href="../project/{S.PROJ_PREFIX}{p["id"]}.html">{esc(p["short"])} · {esc(st[1])} →</a>'
             for i, (k, t, note) in enumerate(proj):
                 ps = by_blk.get(k0 + i)
@@ -156,7 +162,8 @@ def class_pages():
                     if l not in pl and S.lab_guide(l): pl.append(l)
             pl = [l for l in pl if not any(l in p['guides'] and p.get('own') for p, _ in steps)]    # a project with guides of its own shows those
             mine = [g for p, _ in steps for g in p.get('own', [])]
-            if pl or mine: o += '<h3>Project guides</h3><ul class="links">' + own_items(mine) + ''.join(lab_item(l) for l in pl) + '</ul>'
+            mine = [g for g in mine if len(g) < 3 or n in g[2]]
+            if pl or mine: o += '<h3>Project guides</h3><ul class="links">' + own_items(mine, n) + ''.join(lab_item(l) for l in pl) + '</ul>'
             il = [l for l in labs if l not in PROJ_LABS]
             if il and any(k == 'lab' for k, _, _ in proj): o += f'<h3>{ACT_H(il)}</h3>' + lab_list(n, il)
             also = [p for p in running(n) if p['id'] not in shown]
