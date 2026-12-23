@@ -1,0 +1,75 @@
+<!--
+title: Measuring a star’s brightness
+kind: Activity · class 11
+about: Find a star’s magnitude the way astronomers do, through a passing cloud. Then use two stars of one kind to tell which is farther, and by how much.
+sources: written for Astro Stack v0.0.5 and two of its sample sets, both made up ("Does it change?" and "A star cluster"). Walked through in a browser, December 2026: with the circle at 6.5, frame 16 gives stars 1, 11.2 and 11.9 30,919, 41,983 and 22,288 counts, frame 9 gives 14,777, 20,419 and 10,840. In the cluster (circle 6) P gives 9,667 in V and 3,413 in B; Q 3,667 and 1,233. The picture activity/s2-twins.jpg is the app's own V stack.
+-->
+<section id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li><a href="/astro-stack/" target="_blank" rel="noopener">Astro Stack</a> on a laptop, and a calculator.</li>
+    <li>A partner: one clicks, one writes. Swap for Part 2. About 45 minutes.</li>
+    <li>The stars today are <b>made up</b>: practice pictures that come with the app. Real ones are measured in just the same way.</li>
+  </ul>
+</section>
+<section id="cloud">
+  <h2>Part 1. A star behind a cloud</h2>
+  <p>A camera took 24 pictures of one field in one night. For a while thin cloud drifted by. How bright is star 1, really?</p>
+  <ol>
+    <li><b>Load it.</b> On the first screen press <b>Does it change?</b> (1 night, 24 frames). Wait about 10 seconds. <i>You see:</i> stars with thin labels: <b>1</b>, <b>11.2</b> and <b>11.9</b>. At the top right it says “Frame 16 of 24”.</li>
+    <li><b>Mark three stars.</b> A label stands to the left of its star. Click star <b>1</b>, then star <b>11.2</b>, then star <b>11.9</b>. <i>You see:</i> two circles and a dashed ring on each, and a table with three rows.</li>
+    <li><b>What the circles are for.</b> The inner circle collects the star’s light. The ring measures the bare sky beside it, and the app takes that away. The numbers under <b>Counts</b> are starlight only.</li>
+    <li><b>Copy</b> the three counts for frame 16.</li>
+    <li><b>Go back in time.</b> Press the arrow <b>◀</b> until it says “Frame 9 of 24”. Copy the counts again.</li>
+    <li><b>Divide.</b> For each frame: counts of star 11.2, divided by counts of star 1.</li>
+  </ol>
+  <table><tr><th></th><th>Star 1</th><th>Star 11.2</th><th>Star 11.9</th><th>11.2 divided by 1</th></tr>
+    <tr><td>Frame 16</td><td></td><td></td><td></td><td></td></tr><tr><td>Frame 9</td><td></td><td></td><td></td><td></td></tr></table>
+  <p><b>Talk about it.</b> What did the cloud do to the counts? What did it do to the last column? Why?</p>
+</section>
+<section id="magnitude">
+  <h2>From “times as bright” to a magnitude</h2>
+  <p>Star 11.2 is the <b>comparison star</b>: somebody has measured its magnitude before, and it is 11.2. Your ratio says how many times fainter star 1 is. The slider turns that into magnitudes.</p>
+  <figure><div data-s2fig="magslide">5 magnitudes are 100 times as bright. 4: 40 times. 3: 16 times. 2: 6.3 times. 1: 2.5 times. 0.5: 1.6 times. 0.3: 1.3 times.</div><figcaption>The areas of the two discs show the light. Drag until the text says your ratio.</figcaption></figure>
+  <script type="module" src="s2-figs.js"></script>
+  <ol start="7">
+    <li>Drag the slider until it says <b>your ratio</b> from frame 16. How many magnitudes apart are the two stars?</li>
+    <li>Star 1 is the <b>fainter</b> one, so its number is <b>larger</b>: add. What is its magnitude?</li>
+    <li><b>Check yourself on a star you know.</b> Do the same for the third star: counts of 11.2 divided by counts of 11.9, slider, add. You should get close to 11.9. How close?</li>
+  </ol>
+  <p><i>Example, with other numbers.</i> A comparison star of magnitude 9.4 has 60,000 counts. Your star has 24,000. 60,000 divided by 24,000 is 2.5: one magnitude. Your star is fainter, so its magnitude is 10.4.</p>
+</section>
+<section id="twins">
+  <h2>Part 2. Twins at different distances</h2>
+  <p>P and Q are stars in the picture of a star cluster. Are they the same kind of star? And are they the same distance away?</p>
+  <figure><img src="s2-twins.jpg" width="544" height="457" alt="The sample cluster through the V filter. Star P is ringed near the left edge, star Q near the upper right corner." style="max-width:100%;height:auto"><figcaption>The app’s made-up cluster, through the V filter. The yellow rings are ours. They are not in the app.</figcaption></figure>
+  <ol start="10">
+    <li><b>Load the cluster.</b> Reload the page in the browser: you have your numbers. Press <b>A star cluster</b>, wait about 10 seconds, then press <b>Stars</b> at the top left. “Measure on” says <b>The stack of V</b>.</li>
+    <li><b>Mark P, then X, then Q.</b> X has its label in the app. Find P and Q with the picture above. <i>You see:</i> three rows. The app names P “Target” and Q “Check”.</li>
+    <li><b>Copy the V counts.</b> Then choose <b>The stack of B</b> in “Measure on” and copy the B counts.</li>
+    <li><b>Same kind?</b> Divide B counts by V counts for P and for Q. In class 4 that ratio stood for the temperature. How alike are P and Q? How unlike them is X?</li>
+    <li><b>How many times fainter is Q?</b> Divide P’s V counts by Q’s.</li>
+    <li><b>How many times farther?</b> Suppose P and Q are both ordinary stars, true twins, with the same luminosity. Then Q is fainter only because it is farther. Which number, multiplied by itself, gives the ratio from step 14? Try 1.4, then 1.8, and close in.</li>
+  </ol>
+  <table><tr><th>Star</th><th>V counts</th><th>B counts</th><th>B divided by V</th></tr>
+    <tr><td>P</td><td></td><td></td><td></td></tr><tr><td>X</td><td></td><td></td><td></td></tr><tr><td>Q</td><td></td><td></td><td></td></tr></table>
+</section>
+<section id="think">
+  <h2>What do you find?</h2>
+  <ol>
+    <li>The cloud took away about half the light. Why could you still find the magnitude of star 1 from frame 9?</li>
+    <li>Most stars in the second picture belong to one cluster, so they are all about equally far away. P does. Does Q belong to the cluster? What is your evidence?</li>
+    <li>What if Q were not an ordinary star, but a giant of the same color? Would it be nearer or farther than you found?</li>
+    <li>Set “Star, radius” to 3 with the <b>−</b> button. By how much do the counts of P and Q change? And your ratio from step 14? Say why the size of the circle matters less than using <b>the same</b> circle.</li>
+  </ol>
+</section>
+<section id="handin">
+  <h2>Hand in (40 points)</h2>
+  <ul>
+    <li>Both tables.</li>
+    <li>The magnitude of star 1, and how far off you were on the check star.</li>
+    <li>How many times farther Q is than P, with your work.</li>
+    <li>A sentence or two for each of the four questions.</li>
+  </ul>
+  <aside class="dig" data-title="Let the app do it"><p>Astro Stack can work out a magnitude by itself. Type the comparison star’s magnitude into the box “V mag” beside its name, and read the answer below. Do this only after you have your own: does it agree?</p></aside>
+</section>

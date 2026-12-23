@@ -2,6 +2,7 @@
 // this file fills it in. Nothing is graded, saved or sent.
 //   drift: three pictures of a near star (February, August, the next February). The student drags a cross to where the star would
 //          have been in August had it only drifted; then the jump is drawn, and they read it off the squares.
+//   magslide: a slider from 0 to 5 magnitudes, and how many times as bright that is (two discs whose areas are in that ratio).
 const NS = 'http://www.w3.org/2000/svg';
 const el = (t, a = {}, ...k) => { const e = document.createElementNS(NS, t); for (const [x, v] of Object.entries(a)) e.setAttribute(x, v); e.append(...k); return e; };
 const h = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) x.startsWith('on') ? e.addEventListener(x.slice(2), v) : e.setAttribute(x, v); e.append(...k); return e; };
@@ -51,7 +52,19 @@ function drift(fig) {
   next.addEventListener('click', () => { k = (k + 1) % STARS.length; start(); });
   fig.replaceChildren(svg, say, h('div', {}, check, next)); start();
 }
+
+// Magnitudes apart -> times as bright (5 magnitudes = 100 times), as it is written: 2.5, 6.3, 16, 40, 100.
+export const times = (d) => 100 ** (d / 5);
+export const say = (t) => (t < 10 ? t.toFixed(t < 2 ? 2 : 1) : String(Math.round(t)));
+function magslide(fig) {
+  const big = 62, dim = el('circle', { cy: 75, fill: '#ffe7ad' }), svg = el('svg', { viewBox: '0 0 420 170', role: 'img', 'aria-label': 'Two stars drawn as discs. The areas show how much light each one sends.', style: 'width:100%;max-width:520px;height:auto;background:#10131c;border-radius:8px;display:block' },
+    el('circle', { cx: 110, cy: 75, r: big, fill: '#ffe7ad' }), dim), lab = (x, t) => el('text', { x, y: 160, fill: '#c9dafb', 'text-anchor': 'middle', 'font-size': 14, 'font-family': 'system-ui, sans-serif' }, t);
+  svg.append(lab(110, 'brighter star'), lab(310, 'fainter star')); dim.setAttribute('cx', 310);
+  const r = h('input', { type: 'range', min: 0, max: 5, step: 0.05, value: 1.3, 'aria-label': 'Magnitudes apart', style: 'width:100%;max-width:520px;display:block;margin:12px 0 4px' }), out = h('p', { 'aria-live': 'polite', style: 'margin:4px 0;font-size:1.05em' });
+  const draw = () => { const d = +r.value, t = times(d); dim.setAttribute('r', big / Math.sqrt(t)); out.replaceChildren(h('b', {}, `${d.toFixed(2)} magnitudes apart`), ': one is ', h('b', {}, `${say(t)} times`), ' as bright as the other.'); };
+  r.addEventListener('input', draw); fig.replaceChildren(svg, r, out); draw();
+}
 if (typeof document !== 'undefined') {
   document.head.append(h('style', {}, '.s2f-btn{font:inherit;font-weight:600;padding:8px 16px;margin:0 8px 6px 0;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}.s2f-btn[hidden]{display:none}'));
-  for (const f of document.querySelectorAll('[data-s2fig]')) ({ drift })[f.dataset.s2fig]?.(f);
+  for (const f of document.querySelectorAll('[data-s2fig]')) ({ drift, magslide })[f.dataset.s2fig]?.(f);
 }

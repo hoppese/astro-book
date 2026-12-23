@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Measuring a star’s brightness · Astronomy 2</title><meta name="description" content="Find a star’s magnitude the way astronomers do, through a passing cloud. Then use two stars of one kind to tell which is farther, and by how much."><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../guide.css?v=dbeb8c86"><link rel="stylesheet" href="../site.css?v=931a62a2"><style>
+.term { cursor: help; border-bottom: 1.5px dotted var(--link, #2a5db0); }
+.term:hover, .term[aria-expanded="true"] { color: var(--link, #2a5db0); } .term:focus-visible { outline: 2px solid var(--link, #2a5db0); outline-offset: 2px; }
+b > .term { font-weight: 700; }
+.term-pop { position: absolute; z-index: 50; width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 10px 13px; font-family: inherit; font-size: 15px; line-height: 1.45; font-weight: 400; color: var(--ink, #222); background: var(--paper, #fff); border: 1px solid var(--link, #2a5db0); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.18); }
+.term-pop b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--link, #2a5db0); margin-bottom: 3px; }
+@media print { .term { border-bottom: 0; } }
+</style></head><body class="listpage"><nav class="band topnav" aria-label="Course"><div class="in"><a class="brand" href="../s2-draft.html">Astronomy 2</a><span class="sp"></span><a href="../s2-draft.html">Calendar</a><a href="../bridge/s2-index.html">Bridges</a><a href="../project/s2-index.html" aria-current="page">Projects</a><a href="../book-s2/index.html">Book</a><a href="/astro-labs/planetarium/">Planetarium</a></div></nav><p class="draftbar" role="note" style="margin:0;max-width:none;padding:7px 16px;background:#fff3cd;color:#5c4400;border-bottom:1px solid #e0c46c;font:600 15px/1.4 'Source Sans 3',system-ui,sans-serif;text-align:center">Draft for Spring 2028. Dates and contents may change.</p><div class="wrap one"><header class="lab"><div class="eyebrow">Activity · class 11</div><h1>Measuring a star’s brightness</h1><p class="lede">Find a star’s magnitude the way astronomers do, through a passing cloud. Then use two stars of one kind to tell which is farther, and by how much.</p></header><style>.fill{border-collapse:collapse;margin:14px 0}.fill th,.fill td{border:1px solid #c9c4b6;padding:6px 14px;text-align:left}.fill td{background:#fff}@media(max-width:640px){.fill{display:block;overflow-x:auto;max-width:100%}.fill th,.fill td{padding:6px 9px}}.digd{margin:14px 0}.digd summary{cursor:pointer;font-weight:600}</style><main class="guide"><ul class="links"><li><a href="#need">What you need</a></li><li><a href="#cloud">Part 1. A star behind a cloud</a></li><li><a href="#magnitude">From “times as bright” to a magnitude</a></li><li><a href="#twins">Part 2. Twins at different distances</a></li><li><a href="#think">What do you find?</a></li><li><a href="#handin">Hand in (40 points)</a></li></ul>
+<section class="sec" id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li><a href="/astro-stack/" target="_blank" rel="noopener">Astro Stack</a> on a laptop, and a calculator.</li>
+    <li>A partner: one clicks, one writes. Swap for Part 2. About 45 minutes.</li>
+    <li>The stars today are <b>made up</b>: practice pictures that come with the app. Real ones are measured in just the same way.</li>
+  </ul>
+</section>
+<section class="sec" id="cloud">
+  <h2>Part 1. A star behind a cloud</h2>
+  <p>A camera took 24 pictures of one field in one night. For a while thin cloud drifted by. How bright is star 1, really?</p>
+  <ol>
+    <li><b>Load it.</b> On the first screen press <b>Does it change?</b> (1 night, 24 frames). Wait about 10 seconds. <i>You see:</i> stars with thin labels: <b>1</b>, <b>11.2</b> and <b>11.9</b>. At the top right it says “Frame 16 of 24”.</li>
+    <li><b>Mark three stars.</b> A label stands to the left of its star. Click star <b>1</b>, then star <b>11.2</b>, then star <b>11.9</b>. <i>You see:</i> two circles and a dashed ring on each, and a table with three rows.</li>
+    <li><b>What the circles are for.</b> The inner circle collects the star’s light. The ring measures the bare sky beside it, and the app takes that away. The numbers under <b>Counts</b> are starlight only.</li>
+    <li><b>Copy</b> the three counts for frame 16.</li>
+    <li><b>Go back in time.</b> Press the arrow <b>◀</b> until it says “Frame 9 of 24”. Copy the counts again.</li>
+    <li><b>Divide.</b> For each frame: counts of star 11.2, divided by counts of star 1.</li>
+  </ol>
+  <table class="fill"><tr><th></th><th>Star 1</th><th>Star 11.2</th><th>Star 11.9</th><th>11.2 divided by 1</th></tr>
+    <tr><td>Frame 16</td><td></td><td></td><td></td><td></td></tr><tr><td>Frame 9</td><td></td><td></td><td></td><td></td></tr></table>
+  <p><b>Talk about it.</b> What did the cloud do to the counts? What did it do to the last column? Why?</p>
+</section>
+<section class="sec" id="magnitude">
+  <h2>From “times as bright” to a magnitude</h2>
+  <p>Star 11.2 is the <b>comparison star</b>: somebody has measured its magnitude before, and it is 11.2. Your <span class="term" role="button" tabindex="0" data-term="ratio" data-def="One value divided by another, to answer “how many times?” The units cancel, so a ratio has no units." aria-expanded="false">ratio</span> says how many times fainter star 1 is. The slider turns that into magnitudes.</p>
+  <figure><div data-s2fig="magslide">5 magnitudes are 100 times as bright. 4: 40 times. 3: 16 times. 2: 6.3 times. 1: 2.5 times. 0.5: 1.6 times. 0.3: 1.3 times.</div><figcaption>The areas of the two discs show the light. Drag until the text says your ratio.</figcaption></figure>
+  <script type="module" src="s2-figs.js"></script>
+  <ol start="7">
+    <li>Drag the slider until it says <b>your ratio</b> from frame 16. How many magnitudes apart are the two stars?</li>
+    <li>Star 1 is the <b>fainter</b> one, so its number is <b>larger</b>: add. What is its magnitude?</li>
+    <li><b>Check yourself on a star you know.</b> Do the same for the third star: counts of 11.2 divided by counts of 11.9, slider, add. You should get close to 11.9. How close?</li>
+  </ol>
+  <p><i>Example, with other numbers.</i> A comparison star of magnitude 9.4 has 60,000 counts. Your star has 24,000. 60,000 divided by 24,000 is 2.5: one magnitude. Your star is fainter, so its magnitude is 10.4.</p>
+</section>
+<section class="sec" id="twins">
+  <h2>Part 2. Twins at different distances</h2>
+  <p>P and Q are stars in the picture of a <span class="term" role="button" tabindex="0" data-term="star cluster" data-def="A group of stars born together from one cloud, so they have the same age and distance." aria-expanded="false">star cluster</span>. Are they the same kind of star? And are they the same distance away?</p>
+  <figure><img src="s2-twins.jpg" width="544" height="457" alt="The sample cluster through the V filter. Star P is ringed near the left edge, star Q near the upper right corner." style="max-width:100%;height:auto"><figcaption>The app’s made-up cluster, through the V filter. The yellow rings are ours. They are not in the app.</figcaption></figure>
+  <ol start="10">
+    <li><b>Load the cluster.</b> Reload the page in the browser: you have your numbers. Press <b>A star cluster</b>, wait about 10 seconds, then press <b>Stars</b> at the top left. “Measure on” says <b>The stack of V</b>.</li>
+    <li><b>Mark P, then X, then Q.</b> X has its label in the app. Find P and Q with the picture above. <i>You see:</i> three rows. The app names P “Target” and Q “Check”.</li>
+    <li><b>Copy the V counts.</b> Then choose <b>The stack of B</b> in “Measure on” and copy the B counts.</li>
+    <li><b>Same kind?</b> Divide B counts by V counts for P and for Q. In class 4 that <span class="term" role="button" tabindex="0" data-term="ratio" data-def="One value divided by another, to answer “how many times?” The units cancel, so a ratio has no units." aria-expanded="false">ratio</span> stood for the temperature. How alike are P and Q? How unlike them is X?</li>
+    <li><b>How many times fainter is Q?</b> Divide P’s V counts by Q’s.</li>
+    <li><b>How many times farther?</b> Suppose P and Q are both ordinary stars, true twins, with the same <span class="term" role="button" tabindex="0" data-term="luminosity" data-def="The total light a star gives off each second: its true power, the same whatever your distance." aria-expanded="false">luminosity</span>. Then Q is fainter only because it is farther. Which number, multiplied by itself, gives the ratio from step 14? Try 1.4, then 1.8, and close in.</li>
+  </ol>
+  <table class="fill"><tr><th>Star</th><th>V counts</th><th>B counts</th><th>B divided by V</th></tr>
+    <tr><td>P</td><td></td><td></td><td></td></tr><tr><td>X</td><td></td><td></td><td></td></tr><tr><td>Q</td><td></td><td></td><td></td></tr></table>
+</section>
+<section class="sec" id="think">
+  <h2>What do you find?</h2>
+  <ol>
+    <li>The cloud took away about half the light. Why could you still find the magnitude of star 1 from frame 9?</li>
+    <li>Most stars in the second picture belong to one cluster, so they are all about equally far away. P does. Does Q belong to the cluster? What is your evidence?</li>
+    <li>What if Q were not an ordinary star, but a giant of the same color? Would it be nearer or farther than you found?</li>
+    <li>Set “Star, radius” to 3 with the <b>−</b> button. By how much do the counts of P and Q change? And your <span class="term" role="button" tabindex="0" data-term="ratio" data-def="One value divided by another, to answer “how many times?” The units cancel, so a ratio has no units." aria-expanded="false">ratio</span> from step 14? Say why the size of the circle matters less than using <b>the same</b> circle.</li>
+  </ol>
+</section>
+<section class="sec" id="handin">
+  <h2>Hand in (40 points)</h2>
+  <ul>
+    <li>Both tables.</li>
+    <li>The magnitude of star 1, and how far off you were on the check star.</li>
+    <li>How many times farther Q is than P, with your work.</li>
+    <li>A sentence or two for each of the four questions.</li>
+  </ul>
+  <details class="digd"><summary>Dig deeper: Let the app do it</summary><p>Astro Stack can work out a magnitude by itself. Type the comparison star’s magnitude into the box “V mag” beside its name, and read the answer below. Do this only after you have your own: does it agree?</p></details>
+</section>
+</main></div><script>
+// A glossary word: a click shows its definition in a small card under the word; a click anywhere else, or Esc, closes it.
+(function () {
+  var pop = null, from = null;
+  function close() { if (pop) { pop.remove(); pop = null; from.setAttribute('aria-expanded', 'false'); from = null; } }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.term');
+    if (!t) { if (!e.target.closest('.term-pop')) close(); return; }
+    e.preventDefault();
+    var same = t === from; close(); if (same) return;
+    from = t; t.setAttribute('aria-expanded', 'true');
+    pop = document.createElement('div'); pop.className = 'term-pop'; pop.setAttribute('role', 'note');
+    var b = document.createElement('b'); b.textContent = t.dataset.term; pop.appendChild(b);
+    pop.appendChild(document.createTextNode(t.dataset.def));
+    document.body.appendChild(pop);
+    var r = t.getBoundingClientRect(), w = pop.offsetWidth, vw = document.documentElement.clientWidth;
+    var x = Math.max(8, Math.min(r.left, vw - w - 8)), y = r.bottom + 6;
+    if (y + pop.offsetHeight > window.innerHeight - 8 && r.top > pop.offsetHeight + 14) y = r.top - pop.offsetHeight - 6;
+    pop.style.left = (x + window.scrollX) + 'px'; pop.style.top = (y + window.scrollY) + 'px';
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('term')) { e.preventDefault(); e.target.click(); }
+  });
+})();
+</script></body></html>
