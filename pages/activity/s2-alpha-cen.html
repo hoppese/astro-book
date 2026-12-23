@@ -1,0 +1,63 @@
+<!--
+title: How far is Alpha Centauri?
+kind: Activity · Parallax · class 10
+about: Three pictures of the same bright star, half a year apart. Separate its drift from its jump, and find its distance from the jump.
+sources: the idea of three frames is from the planetarium guide "The distance to Alpha Centauri, from three archive images"; the method is Thomas Henderson's and Friedrich Bessel's of the 1830s. The pictures are MADE UP, from real places: background stars of Gaia DR3, Alpha Centauri's published parallax and drift (tools/s2_alphacen.py). The glare of so bright a star is left out. Nothing on the page gives the answer.
+UNVERIFIED (Seth): whether Skynet's archive has three frames of Alpha Centauri from one telescope near February 19, August 21 and the next February 19. If it has, the same steps work on them in Astro Stack (Register lines them up).
+-->
+<section id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li>A partner, a ruler and a sheet of graph paper. About 40 minutes.</li>
+    <li>The idea of <a href="../bridge/s2-09.html">Bridge 9</a>: a wobble on top of a drift.</li>
+  </ul>
+  <p>The pictures below are made from real stars at their real places, as a telescope in Chile would show them. They are already lined up on the faint stars. The bright star’s partner, just above it, is Alpha Centauri B.</p>
+</section>
+<section id="measure">
+  <h2>Measure</h2>
+  <ol>
+    <li>Press <b>Blink all three</b>. <i>You see:</i> the faint stars stand still, and the bright one moves a little. Press it again to stop.</li>
+    <li>Choose <b>February 19, 2025</b>. In the magnifier, click the middle of the <b>brighter</b> star. Do that five times, each time as if for the first time. <i>You see:</i> 5 marks, and the average place in the table, in pixels.</li>
+    <li>The same for the other two dates.</li>
+    <li><b>Check the background.</b> Press “a faint star, as a check”. Click a small star in the whole picture, then mark it once in each of the three. Its three places should agree to about half a pixel. (Afterward click the bright pair in the whole picture to bring it back.)</li>
+  </ol>
+  <div id="alphacen"><p>This activity needs JavaScript.</p></div>
+  <script type="module" src="s2-alpha-cen.js"></script>
+</section>
+<section id="paper">
+  <h2>On graph paper</h2>
+  <ol>
+    <li>Let <b>one centimeter be one pixel</b>. You need only the part around the star: x from about 313 to 326, y from about 230 to 240.</li>
+    <li>Plot the three average places. Write the dates beside them.</li>
+    <li>Draw the line from February 2025 to February 2026. That is one year of <b>drift</b>.</li>
+    <li>Mark its <b>middle</b>. There the star would have been in August, had it only drifted.</li>
+    <li>Measure from the middle to where it <b>was</b> in August. That is the <b>jump</b>, in centimeters, so in pixels.</li>
+  </ol>
+</section>
+<section id="work">
+  <h2>From pixels to light-years</h2>
+  <ol>
+    <li><b>Arcseconds.</b> One pixel of this camera is 0.4″. How large is the jump in arcseconds?</li>
+    <li><b>Parallax.</b> February to August is the whole width of the Earth’s orbit, two au. So the parallax is half the jump.</li>
+    <li><b>Distance.</b> 1 divided by the parallax: in parsecs. Times 3.26: in light-years.</li>
+    <li><b>How sure are you?</b> Your marks spread by perhaps half a pixel. Work out the distance again with a jump half a pixel longer, and half a pixel shorter.</li>
+  </ol>
+  <p><i>Example, for another star (dimensional).</i> A jump of 2.5 pixels is 1.0″. The parallax is 0.5″. The distance is 1 divided by 0.5 = 2 pc, or 6.5 light-years.</p>
+</section>
+<section id="think">
+  <h2>What do you find?</h2>
+  <ol>
+    <li>Put your distance on the board. How far apart are the class’s answers? Does your range from “How sure are you?” cover them?</li>
+    <li>How many arcseconds does Alpha Centauri drift in a year? Compare that with its jump.</li>
+    <li>Suppose you had only the pictures of February 2025 and August. Take the whole distance between them as the jump. What would you have found?</li>
+    <li>With this telescope, how far away could a star be before its jump is less than half a pixel?</li>
+  </ol>
+</section>
+<section id="handin">
+  <h2>Hand in</h2>
+  <ul>
+    <li>Your graph, with the three places, the middle and the jump.</li>
+    <li>The parallax, and the distance in parsecs and light-years, with your range.</li>
+    <li>One or two sentences for each question.</li>
+  </ul>
+</section>

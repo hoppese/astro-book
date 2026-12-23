@@ -1,0 +1,105 @@
+<!-- Bridge 10 of Astronomy 2 (Spring 2028, draft): after class 10 (the parsec; Alpha Centauri), before class 11 (the inverse square
+     law; magnitudes by table; measuring a star's brightness in Astro Stack). No logarithms: the magnitude table is given.
+     Videos to make: "The same light, spread thinner" and "Magnitudes run backward". -->
+<!--QUESTION:Two stars look equally bright. Are they the same kind of star, or is one a candle nearby and the other a lighthouse far away?-->
+<!--CHECKS (reading checks, never graded: pages/bridge/STEPS.md)
+halfjump: back | The parallax is <b>half</b> the jump | <b>half</b>
+  + half
+  - all of :: February to August is two au across. The parallax is for one.
+range: back | A jump that is uncertain by a tenth gives a distance uncertain by <b>about a tenth</b> | <b>about a tenth</b>
+  - about a hundredth :: There is no squaring here. The distance goes simply with 1 divided by the jump.
+  + about a tenth
+years: back | You see Alpha Centauri as it was <b>more than four</b> years ago | <b>more than four</b>
+  + more than four
+  - zero :: Light needs time. How far did you find it to be?
+lum: ahead | <b>Luminosity</b> is all the light a star gives off | <b>Luminosity</b>
+  + Luminosity
+  - Brightness :: That is what arrives here, and it changes with distance.
+nine: ahead | Three times as far: <b>9</b> times the area | <b>9</b>
+  - 3 :: The light spreads in width and in height.
+  - 6 :: Multiply 3 by itself, do not double it.
+  + 9
+smaller: ahead | the <b>smaller</b> the number, the brighter the star | <b>smaller</b>
+  - larger :: First class was the best class.
+  + smaller
+try-ten: ahead | try | Drag <b>distance</b> to about 100 pc
+  ? From 10 pc to 100 pc, the apparent magnitude went…
+  + up by about 5
+  - down by about 5 :: Read it again at both places. A fainter star has a larger number.
+  - up by about 100 :: That is how many times fainter it is. Read the magnitude.
+-->
+<section id="back">
+  <h2>Practice: the nearest star</h2>
+  <!--STEP:pixels to parsecs-->
+  <ul class="knowlist">
+    <li>Pixels times arcseconds per pixel gives the jump in arcseconds.</li>
+    <li>The parallax is <b>half</b> the jump from February to August, once the drift is taken out.</li>
+    <li>Distance in parsecs = 1 divided by the parallax.</li>
+    <li><i>Example (dimensional).</i> A camera with 0.2″ per pixel. After the drift is taken out, a star jumps by 4 pixels: 0.8″. Its parallax is 0.4″. Its distance is 1 divided by 0.4 = <b>2.5 pc</b>.</li>
+  </ul>
+  <!--STEP:how sure can you be?-->
+  <ul class="knowlist">
+    <li>A jump that is uncertain by a tenth gives a distance uncertain by <b>about a tenth</b>.</li>
+    <li>The farther the star, the smaller its jump, so the larger the share that a slip of half a pixel makes.</li>
+    <li>From the ground, through our unsteady air, the method works out to about 100 pc. The satellite Gaia, above the air, reaches thousands of parsecs.</li>
+  </ul>
+  <!--STEP:neighbors-->
+  <ul class="knowlist">
+    <li>Alpha Centauri is a pair of stars a little over 4 light-years away. You see Alpha Centauri as it was <b>more than four</b> years ago.</li>
+    <li>A third, dim star belongs to the pair: <b>Proxima Centauri</b>. Its parallax is slightly larger than theirs.</li>
+    <li>If the Sun were a marble, the next marble would be about 400 km away. Space is nearly empty.</li>
+  </ul>
+  <p class="moodle-note">In Moodle, the <b>Practice questions</b> are on pixels and parsecs, on uncertainty, and on our neighbors.</p>
+</section>
+
+<section id="ahead">
+  <h2>Prep: bright, or just near?</h2>
+  <!--STEP:two words for bright-->
+  <ul class="knowlist">
+    <li><b>Luminosity</b> is all the light a star gives off, every second, in every direction. It belongs to the star.</li>
+    <li><b>Brightness</b> is how much of it lands on each square meter of your telescope. It depends on the distance as well.</li>
+  </ul>
+  <p>Headlights a mile away look dimmer than a flashlight in your face. They are not weaker, only farther.</p>
+  <!--STEP:spread thinner-->
+  <p>Think of the light that leaves a star in one instant. It is a bubble that grows, and the same light covers more and more area.</p>
+  <ul class="knowlist">
+    <li>Twice as far: the bubble has 4 times the area, so each square meter gets a quarter of the light.</li>
+    <li>Three times as far: <b>9</b> times the area, so a ninth of the light.</li>
+    <li>This is the <b>inverse square law</b>: multiply the distance factor by itself, and divide.</li>
+    <li><i>Example (ratio).</i> Two stars look equally bright, and one is 6 times as far away. The far one gives off 6 × 6 = <b>36 times</b> the light.</li>
+  </ul>
+  <!--VIDEO:todo|The same light, spread thinner: a lamp and a square hole in a card; the patch of light at one step, two steps and three steps, with 1, 4 and 9 squares drawn on it; then two stars that look alike at different distances (Seth, 3 minutes or less)-->
+  <!--STEP:magnitudes run backward-->
+  <p>Astronomers give brightness as a <b>magnitude</b>. The Greeks called the brightest stars “first class” and the faintest “sixth class”.</p>
+  <ul class="knowlist">
+    <li>So the <b>smaller</b> the number, the brighter the star. The very brightest are below zero.</li>
+    <li>Each step is a factor, not an amount. You read it from this table:</li>
+  </ul>
+  <table class="fill">
+    <tr><th>Difference in magnitudes</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+    <tr><th>Times as bright</th><td>2.5</td><td>6.3</td><td>16</td><td>40</td><td>100</td></tr>
+  </table>
+  <p><i>Example (ratio).</i> Magnitude 4 and magnitude 7: a difference of 3, so the first is <b>16 times</b> as bright.</p>
+  <!--VIDEO:todo|Magnitudes run backward: six candles in a row, from first class to sixth; steps that multiply instead of add; the table, used once for two stars in Orion (Seth, 3 minutes or less)-->
+  <!--STEP:ten times as far-->
+  <p>Watch only the pictures and one number, the <b>apparent magnitude</b>. The other numbers are in a short form that you do not need.</p>
+  <!--SIM:inverse-square-brightness-->
+  <ol class="steps">
+    <li>The star is like the Sun, 10 pc away. Read its apparent magnitude: about 4.8. You could just see it without a telescope.</li>
+    <li>Drag <b>distance</b> to about 100 pc, and leave it there. Read the apparent magnitude again.</li>
+  </ol>
+  <!--BOOK:brightness-->
+  <!--OPENSTAX:17.1-->
+  <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on the inverse square law and on magnitudes.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>The nearest stars are a little over 4 light-years away.</li>
+    <li>Luminosity: what the star gives off. Brightness: what arrives on each square meter.</li>
+    <li>Inverse square law: twice as far, a quarter as bright; 3 times as far, a ninth.</li>
+    <li>Magnitudes: the smaller the number, the brighter.</li>
+    <li>5 magnitudes = 100 times. 1 magnitude = about 2.5 times.</li>
+  </ul>
+</section>

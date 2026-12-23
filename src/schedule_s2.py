@@ -71,7 +71,7 @@ PROJECTS = [
        about='Your team takes its own star clusters, plots every star’s color against its brightness, and reads off how old each cluster is.',
        steps=[(8, 'Request', 'Each team asks for its own cluster', 1), (11, 'Check', 'Is every filter back? Ask again if not', None),
               (13, 'Measure', 'Your cluster’s H-R diagram', 1), (18, 'Measure', 'How old is your cluster?', 1)]),
-  dict(id='parallax', title='How far is a star?', short='Parallax', kind='day', guides=['parallax', 'skynet-alpha-cen'],
+  dict(id='parallax', title='How far is a star?', short='Parallax', kind='day', guides=['parallax', 'skynet-alpha-cen'], own=[('s2-parallax-outdoors', 'Parallax outdoors: how far is the cone? (class 9)'), ('s2-alpha-cen', 'How far is Alpha Centauri? (class 10)')],
        about='First you measure a distance across campus with your own two viewpoints. Then you do the same for the nearest star system, with the Earth’s orbit in place of your steps.',
        steps=[(9, 'Outdoors', 'Your own baseline and your own “pardegree”', 1), (10, 'Measure', 'Alpha Centauri, from archive pictures', 1)]),
   dict(id='nebulae', title='Where stars are born, and how they die', short='Two nebulae', kind='scope', guides=['skynet-nebula-color'],

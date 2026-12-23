@@ -1,0 +1,101 @@
+<!-- Bridge 9 of Astronomy 2 (Spring 2028, draft): after class 9 (parallax outdoors, the "pardegree"), before class 10 (the parsec;
+     Alpha Centauri from three pictures). Alpha Centauri's distance is what class 10 measures: not given.
+     Videos to make: "From the field to the sky" and "A wobble on top of a drift". -->
+<!--QUESTION:You found a cone’s distance from two photos. What must change before the same trick works for a star?-->
+<!--CHECKS (reading checks, never graded: pages/bridge/STEPS.md)
+half: back | The parallax p is <b>half</b> the jump from January to July | <b>half</b>
+  - twice :: January to July is two au. The parallax is the angle for one.
+  + half
+pardeg: back | In pardegrees, distance = <b>1 divided by p</b> | <b>1 divided by p</b>
+  + 1 divided by p
+  - p divided by 2 :: A larger p must give a smaller distance.
+toofar: back | so your distance came out <b>too large</b> | <b>too large</b>
+  - too small :: The cone seemed to jump less. Do things that jump less seem nearer or farther?
+  + too large
+try-flat: back | try | Now drag it to 0
+  ? With the star in the plane of the Earth’s orbit, its yearly path is…
+  - a circle :: That was at +90. Look again at 0.
+  + a straight line, back and forth
+  - a single point :: Is the year still running? Press Run a year.
+arcsec: ahead | One degree is <b>3,600</b> arcseconds | <b>3,600</b>
+  - 60 :: That is how many arcminutes there are. Each of those has 60 arcseconds.
+  + 3,600
+parsec: ahead | the distance at which 1 au spans <b>1 arcsecond</b> | <b>1 arcsecond</b>
+  + 1 arcsecond
+  - 1 degree :: That was the pardegree, on the field.
+under: ahead | every star’s parallax is <b>smaller than</b> 1 arcsecond | <b>smaller than</b>
+  - larger than :: Then some star would be nearer than one parsec.
+  + smaller than
+drift: ahead | Only the <b>drift</b> is left | <b>drift</b>
+  - wobble :: After a whole year the Earth is back where it was.
+  + drift
+-->
+<section id="back">
+  <h2>Practice: what the jump tells</h2>
+  <!--STEP:from the jump to the distance-->
+  <ul class="knowlist">
+    <li>The parallax p is <b>half</b> the jump from January to July: the angle for one field au, not two.</li>
+    <li>Distance = field au divided by p (in radians).</li>
+    <li>In pardegrees, distance = <b>1 divided by p</b> (in degrees). No 57.3, because it is built into the unit.</li>
+    <li><i>Example (dimensional).</i> Circle of 4 m. A cone jumps by 6 degrees, so p is 3 degrees, or 3 divided by 57.3 = 0.052 radians. The cone is 4 m divided by 0.052 = <b>76 m</b> away. In pardegrees: one third.</li>
+  </ul>
+  <!--STEP:when the background moves-->
+  <ul class="knowlist">
+    <li>Your far trees were not infinitely far. They jumped a little as well.</li>
+    <li>You measured the cone against them, so it seemed to jump less than it did, so your distance came out <b>too large</b>.</li>
+    <li>The far cone suffered more: its own jump was small to begin with.</li>
+  </ul>
+  <p>Astronomers have the same trouble. They compare with the faintest stars they can find, which are usually the farthest.</p>
+  <!--STEP:what does the path look like?-->
+  <p>Your cones stood level with your circle. Stars can stand above it, too.</p>
+  <!--SIM:stellar-parallax-->
+  <ol class="steps">
+    <li>Press <b>Run a year</b>, and drag <b>angle above Earth’s orbit plane</b> up to +90. In the lower picture the path is a circle, like the Earth’s orbit seen from the star.</li>
+    <li>Now drag it to 0, and leave it there. What does the path look like?</li>
+  </ol>
+  <p>Its <b>widest</b> part does not change: that is always twice the parallax. Its shape does.</p>
+  <p class="moodle-note">In Moodle, the <b>Practice questions</b> are on the jump and the distance, on what went wrong outdoors, and on the shape of the path.</p>
+</section>
+
+<section id="ahead">
+  <h2>Prep: the parsec</h2>
+  <!--STEP:tiny angles-->
+  <ul class="knowlist">
+    <li>A star’s jump is far too small for degrees. One degree is <b>3,600</b> arcseconds, written 3,600″.</li>
+    <li>One arcsecond is the width of a coin seen from about 5 km.</li>
+    <li>That is why the Greeks saw no shift. The first was measured in 1838, by Friedrich Bessel.</li>
+  </ul>
+  <!--STEP:a unit made for the job-->
+  <p>On the field you used a pardegree. For stars the au is the Earth’s distance from the Sun, and the angle is an arcsecond.</p>
+  <ul class="knowlist">
+    <li>One <b>parsec</b> (pc) is the distance at which 1 au spans <b>1 arcsecond</b>.</li>
+    <li>Distance in parsecs = 1 divided by the parallax in arcseconds.</li>
+    <li>One parsec is 3.26 light-years, or about 206,000 au.</li>
+    <li><i>Example (dimensional).</i> A parallax of 0.25″: 1 divided by 0.25 is <b>4 pc</b>, and 4 × 3.26 is about 13 light-years.</li>
+    <li>No star but the Sun is nearer than one parsec: every star’s parallax is <b>smaller than</b> 1 arcsecond.</li>
+  </ul>
+  <!--VIDEO:todo|From the field to the sky: the string circle and the cone from above; then the circle becomes the Earth’s orbit and the cone a star; the same triangle, with 1 degree changed to 1 arcsecond, and pardegree to parsec (Seth, 3 minutes or less)-->
+  <!--STEP:a wobble on top of a drift-->
+  <p>Stars move, too. The nearest ones drift across the sky by a few arcseconds each year. So a picture in February and one in August differ for two reasons.</p>
+  <ul class="knowlist">
+    <li><b>February to the next February:</b> the Earth is back in the same place. Only the <b>drift</b> is left.</li>
+    <li>Halfway between the two Februaries is where the star would have been in August, had it only drifted.</li>
+    <li>Where it really was in August, compared with that halfway point, is the jump.</li>
+  </ul>
+  <!--VIDEO:todo|A wobble on top of a drift: a person walks steadily past a window while the watcher sways left and right; then three dots, February, August, February, with the halfway point marked and the jump drawn in (Seth, 3 minutes or less)-->
+  <p>In class you do this for the nearest bright star, Alpha Centauri.</p>
+  <!--BOOK:star-distances-->
+  <!--OPENSTAX:19.2-->
+  <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on parsecs, on the nearest of several stars, and on drift and jump.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Parallax p: half the jump over half a year. It is the angle 1 au spans, seen from the star.</li>
+    <li>1 degree = 3,600 arcseconds.</li>
+    <li>Distance in parsecs = 1 divided by the parallax in arcseconds.</li>
+    <li>1 parsec = 3.26 light-years.</li>
+    <li>A background that is too near makes the distance come out too large.</li>
+  </ul>
+</section>
