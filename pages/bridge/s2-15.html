@@ -1,0 +1,99 @@
+<!-- Bridge 15 of Astronomy 2 (Spring 2028, draft): after class 15 (the midterm), before class 16 (binaries: weighing the stars; Algol's
+     eclipses in the planetarium). After an exam the Practice is one line and the Prep carries the page. Kepler's law with masses is taught
+     here in words, because this course has no prerequisite. Do not give Algol's period, depth or mass: class 16 measures them.
+     Videos to make: "Two stars on a stick" and "Reading a light curve". -->
+<!--QUESTION:Nobody can put a star on a scale. So how do we know that Sirius is twice as heavy as the Sun?-->
+<!--CHECKS (reading checks, never graded: pages/bridge/STEPS.md)
+teach: back | until you could <b>explain it to someone else</b> | <b>explain it to someone else</b>
+  - copy the answer :: Copying does not show whether you understood it.
+  + explain it to someone else
+pull: ahead | Mass shows itself only in <b>how it pulls</b> on something else | <b>how it pulls</b>
+  - how brightly it shines :: A small, light star can outshine a heavy, distant one.
+  + how it pulls
+try-slow: ahead | try | Set the mass of star A to <b>3.0</b>
+  ? Compared with the light star, the heavy star moves…
+  + more slowly, on a smaller circle
+  - faster, on a larger circle :: Look at the two measured speeds.
+turn: ahead | Both need the <b>same time</b> for one turn | <b>same time</b>
+  - the heavy one is done first :: Then the line between them would not go through the balance point any more.
+  + same time
+heavier: ahead | At the same distance, a heavier pair goes around <b>faster</b> | <b>faster</b>
+  + faster
+  - slower :: More mass, more pull.
+try-dips: ahead | try | Make both stars equally wide
+  ? In one turn you see…
+  - one dip :: Watch a whole turn. Each star gets covered once.
+  + two dips, one deeper than the other
+half: ahead | the middle of the eclipse is <b>halfway</b> between them | <b>halfway</b>
+  - at the first of the two :: At the first time the star is still fading.
+  + halfway
+-->
+<section id="back">
+  <h2>Practice: the midterm</h2>
+  <p>Done. When you get it back, redo what you missed until you could <b>explain it to someone else</b>.</p>
+  <p class="moodle-note">In Moodle, this Bridge has no Practice questions: all of them are Prep.</p>
+</section>
+
+<section id="ahead">
+  <h2>Prep: weighing the stars</h2>
+  <!--STEP:stars in pairs-->
+  <p>You can find a star’s temperature, luminosity and width. One thing is missing: its <b>mass</b>. It decides how a star lives and how it dies.</p>
+  <ul class="knowlist">
+    <li>Mass shows itself only in <b>how it pulls</b> on something else. We weigh the Sun by the planets that go around it.</li>
+    <li>Most stars have nothing around them that we can see, and a star alone gives no such clue.</li>
+    <li>But about half of the stars like the Sun have a companion star. Two stars that go around each other are a <b>binary</b>, or double star.</li>
+  </ul>
+  <!--VIDEO:todo|Two stars on a stick: a pencil with a large and a small ball of clay, balanced on a finger, then spun; the small ball swings wide and the large one hardly moves; then the same from the side, with the two sets of lines moving toward blue and red (Seth, 3 minutes or less)-->
+  <!--STEP:the balance point-->
+  <p>In a binary <b>both</b> stars move, around a point between them. It is where the pair would balance on a stick.</p>
+  <ul class="knowlist">
+    <li>The heavier star is closer to that point. It moves on the smaller circle, and more slowly. Both need the <b>same time</b> for one turn.</li>
+    <li><i>Example (ratio).</i> Star 1 has 5 times the mass of star 2. Then star 2 moves 5 times as fast.</li>
+    <li>We measure the speeds by the Doppler effect. Even when a telescope shows one dot, two sets of lines move in it, one toward blue while the other goes toward red.</li>
+  </ul>
+  <!--SIM:spectroscopic-binary-->
+  <ol class="steps">
+    <li>Set the mass of star A to <b>3.0</b> and leave star B at 1.0. Read the two “measured speeds”. Which star is slow?</li>
+    <li>Find the moment when the lines lie on top of each other. Where are the two stars then, as we see them?</li>
+  </ol>
+  <!--STEP:the whole mass, from the orbit-->
+  <p>The speeds only compare the two. For real amounts you need the size of the orbit and the time for one turn. (Johannes Kepler found this rule for the planets, and Isaac Newton found why.)</p>
+  <ul class="knowlist">
+    <li>At the same distance, a heavier pair goes around <b>faster</b>: a stronger pull.</li>
+    <li>The rule, with the distance between the stars in au and the time in years:
+      \[ \text{mass of both, in Suns} = \dfrac{\text{distance} \times \text{distance} \times \text{distance}}{\text{time} \times \text{time}} \]</li>
+    <li>Test it: the Earth is 1 au from the Sun and needs 1 year. That gives 1 Sun, as it must.</li>
+    <li><i>Example (dimensional).</i> Two stars, 10 au apart, need 25 years. 10 × 10 × 10 = 1,000 and 25 × 25 = 625. 1,000 divided by 625 is <b>1.6 Suns</b>, for both together.</li>
+    <li>The speeds tell how to share it. If one star is 3 times as fast, it has 1 part and the other has 3 parts: here 0.4 and 1.2 Suns.</li>
+  </ul>
+  <aside class="dig" data-title="Is a planet’s mass in there, too?"><p>Yes: the rule always gives both bodies together. But the Earth has only 1/330,000 of the Sun’s mass, so for a planet the answer is just the Sun’s mass.</p></aside>
+  <!--STEP:taking turns in front-->
+  <p>Some pairs circle so that we look at their orbit from the edge. Then each star covers the other once in every turn, and the light dips. That is an <b>eclipsing binary</b>. We must see the orbit almost exactly from the edge, so most pairs never do this.</p>
+  <!--SIM:eclipsing-binary-->
+  <ol class="steps">
+    <li>Make both stars equally wide with the two radius sliders. Let one full turn pass. How many dips do you see?</li>
+    <li>Lower the inclination until the dips are gone. By how many degrees did you have to tilt the orbit?</li>
+  </ol>
+  <!--STEP:when was the middle?-->
+  <p>A graph of brightness against time is a <b>light curve</b>. In class you draw one, for a star that people have called the Demon.</p>
+  <ul class="knowlist">
+    <li><b>How long does the eclipse last?</b> From the first drop to full light again.</li>
+    <li><b>When is its middle?</b> Near the bottom the light hardly changes, so use the steep sides. Take two moments with the <b>same</b> brightness, one on the way down and one on the way up. If the dip is the same on both sides, the middle of the eclipse is <b>halfway</b> between them.</li>
+    <li><i>Example.</i> The same counts at 2.6 hours and at 6.4 hours. 2.6 + 6.4 = 9.0, and half of that is <b>4.5 hours</b>.</li>
+    <li><b>The period</b>, the time for one turn, is from the middle of one deep dip to the middle of the next deep one.</li>
+  </ul>
+  <!--VIDEO:todo|Reading a light curve: a lamp and a ball that passes in front of it, with the light meter’s curve drawn as it goes; start, end, the halfway rule with two colored dots, and the period from one deep dip to the next (Seth, 3 minutes or less)-->
+  <!--BOOK:binaries-->
+  <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on the balance point, the mass of a pair, and light curves.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>Binary: two stars that go around each other. Nearly every star’s mass that we know comes from one.</li>
+    <li>The heavier star moves on the smaller circle, and more slowly.</li>
+    <li>Mass of both (in Suns) = distance (in au) three times over, divided by the time (in years) twice over.</li>
+    <li>Eclipsing binary: the light dips because the stars cover each other.</li>
+    <li>Period: from one deep dip to the next deep one.</li>
+  </ul>
+</section>

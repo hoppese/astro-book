@@ -36,7 +36,7 @@ TUTH = dict(id='s2', term='Spring 2028', time='2:30 p.m.', plan=1, draft=True, c
   ([('rev', 'Midterm review', ''), ('sky', 'Two jobs in each team', 'Ask for two nebulae; your own cluster’s H-R diagram')], [20]),
   ([('test', 'Midterm exam', 'The full 80 minutes')], [21]),
   # ---- 4. How do stars live and die?
-  ([('lec', 'Weighing the stars: binaries', ''), ('lab', 'Weighing a double star', 'Algol’s eclipses')], [22, 23]),
+  ([('lec', 'Weighing the stars: binaries', ''), ('lab', 'Weighing a double star', 'Two eclipses of Algol, in the planetarium. At the end, groups form for the observing project')], [22, 23]),
   ([('lec', 'How stars are born and live', ''), ('sky', 'A cloud where stars are born', 'Your nebula, in color')], [24, 25]),
   ([('lec', 'Star clusters and their ages', ''), ('sky', 'How old is your cluster?', '')], [26, 27]),
   ([('lec', 'How stars like the Sun die', 'Giants and white dwarfs'), ('sky', 'A star that has died', 'Your planetary nebula, in color')], [28]),
@@ -78,15 +78,15 @@ PROJECTS = [
   dict(id='nebulae', title='Where stars are born, and how they die', short='Two nebulae', kind='scope', guides=['skynet-nebula-color'], own=[('s2-request-nebulae', 'Ask for two nebulae (class 14)')],
        about='Two glowing clouds, each through several filters: one where stars are being born, one thrown off by a dying star.',
        steps=[(14, 'Request', 'Your two nebulae, for the dark of the Moon', 1), (17, 'Make', 'A cloud where stars are born', 1), (19, 'Make', 'A star that has died', 1)]),
-  dict(id='rr-lyrae', title='Stars that pulse', short='RR Lyrae', kind='scope', guides=['skynet-rr-lyrae'],
+  dict(id='rr-lyrae', title='Stars that pulse', short='RR Lyrae', kind='scope', guides=['skynet-rr-lyrae'], own=[('s2-request-rr-lyrae', 'Ask for a week of pulsing stars (after class 16)', [16])],
        about='One star cluster photographed again and again for a week. Some of its stars brighten and fade in half a day, and that tells how far away they are.',
-       steps=[(16, 'Request', 'The class asks for one cluster, many times', None), (18, 'Check', 'How many pictures have come back?', None), (21, 'Measure', 'A light curve and a distance', 1)]),
+       steps=[(16, 'Request', 'After class: each team asks for one night, a picture every hour', None), (18, 'Check', 'How many pictures have come back?', None), (21, 'Measure', 'A light curve and a distance', 1)]),
   dict(id='galaxies', title='Galaxies, and how the Milky Way turns', short='Galaxies', kind='scope', guides=['skynet-spiral-galaxies', 'skynet-milky-way-rotation', 'skynet-galaxy-mass'],
        about='A spiral galaxy in your own picture, and our own galaxy heard with a radio telescope. How fast a galaxy turns says how much matter it holds, seen and unseen.',
        steps=[(22, 'Request', 'A spiral galaxy, and radio spectra along the Milky Way', None), (25, 'Measure', 'Your galaxies, and how fast the Milky Way turns', 1)]),
-  dict(id='observing', title='The observing project', short='Observing project', kind='scope', guides=['skynet-observing-project'],
+  dict(id='observing', title='The observing project', short='Observing project', kind='scope', guides=['skynet-observing-project'], own=[('s2-observing-project', 'The observing project: dates, menu, proposal, points')],
        about='Each group observes something the class has not observed, and presents its image, how it was edited, what was measured in it, and its history and the people involved.',
-       steps=[(16, 'Start', 'Groups form and choose something the class has not observed', None), (18, 'Request', 'Groups send their image requests', None),
+       steps=[(16, 'Start', 'Groups form and choose something the class has not observed', None), (17, 'Due', 'The proposal, in Moodle at the start of class', None), (18, 'Request', 'Groups send their image requests', None),
               (20, 'Work time', 'Check the images that have come back; ask again if needed', 1), (23, 'Work time', 'Edit your image and measure something in it', 1),
               (24, 'Work time', 'The history: who observed it first, and who was involved', 1), (28, 'Present', 'Each group presents', 0)]),
 ]
@@ -106,8 +106,9 @@ BRING_FOR = {     # in place of BRING, for classes that need more
   7: ['A laptop, a ruler and a pencil. (Your teacher has the tracing paper and the graph paper.)'],
   9: ['A charged phone, a ruler, and a laptop to measure your photos on.', 'Clothes for the weather: we are outside for about half an hour.'],
   14: ['A laptop, your Skynet login, a calculator, and the two questions that you found hardest.'],
+  16: ['A laptop (the planetarium runs in the browser) and a calculator.'],
   10: ['A laptop and a ruler. (Your teacher has the graph paper.)'],
 }
 assert UNITS[0][0] == 1 and UNITS[-1][1] == len(TUTH['classes']) and all(a[1] + 1 == b[0] for a, b in zip(UNITS, UNITS[1:]))
-NOT_THIS_TERM = {'hr-diagram', 'skynet-cluster-hr', 'star-spectra', 'star-colors', 'proxima-parallax', 'barnard-parallax'}      # classes 12 and 13 have guides of their own (activity/s2-hr-stars, s2-cluster-hr): the planetarium's use logarithms; the two parallax ones are extras, linked where they are offered (plan 10); class 3 has a guide of its own (activity/s2-star-colors), because Part 2 of the planetarium's gives away class 5's order; class 5 sorts unlabeled spectra on its own page (activity/s2-sort-spectra) and meets the letters after that
+NOT_THIS_TERM = {'binaries', 'skynet-rr-lyrae', 'skynet-observing-project', 'hr-diagram', 'skynet-cluster-hr', 'star-spectra', 'star-colors', 'proxima-parallax', 'barnard-parallax'}      # classes 12 and 13 have guides of their own (activity/s2-hr-stars, s2-cluster-hr): the planetarium's use logarithms; the two parallax ones are extras, linked where they are offered (plan 10); class 3 has a guide of its own (activity/s2-star-colors), because Part 2 of the planetarium's gives away class 5's order; class 5 sorts unlabeled spectra on its own page (activity/s2-sort-spectra) and meets the letters after that
 MAIN = {2: 'romer'}            # class -> the one planetarium activity to do, when several are linked (course_build.MAIN for semester 1)
