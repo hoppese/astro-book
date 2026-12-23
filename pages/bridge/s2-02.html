@@ -1,0 +1,96 @@
+<!-- Bridge 2 of Astronomy 2 (Spring 2028, draft): after class 2 (what light is; the speed of light from Io), before class 3
+     (blackbodies and Wien's law; the colors of the stars in the planetarium).
+     After the Io activity, so the accepted speed of light is given here; Io's own delays and distances are not.
+     Wien's constant is written 2,900,000 nm K: no powers of ten in this course.
+     Videos to make. "How long does the light take?": the Moon worked out loud, then the same steps with a planet.
+     "Red-hot is the coolest kind of hot": a dimmer switch on a clear bulb (dull red, orange, white), the curves in the
+     sim, then Wien's law with the Sun and one cooler star. -->
+<!--QUESTION:A dull red coal, an orange lamp, a blue-white star. What does the color of a glowing thing say about how hot it is?-->
+<!--CHECKS (reading checks, never graded: pages/bridge/STEPS.md)
+late: back | the farther away Jupiter is, the <b>later</b> we see each eclipse | <b>later</b>
+  - earlier :: The light has farther to come, so it arrives after the timetable says.
+  + later
+divide: back | time = distance <b>divided by</b> speed | <b>divided by</b>
+  + divided by
+  - times :: Check with a car: 200 km at 100 km/h takes 2 hours, not 20,000.
+try-ladder: back | try | From which one does light need years?
+  ? Light takes years to reach us from…
+  - the Moon :: Read its light travel time again: a little more than a second.
+  + Proxima Cen
+  - the Sun :: Read its light travel time again: minutes.
+hotter: ahead | it is brighter at <b>every</b> wavelength | <b>every</b>
+  - only the blue :: Compare the two curves in the sim: the hotter one lies above the other all the way across.
+  + every
+shorter: ahead | its peak moves to <b>shorter</b> wavelengths | <b>shorter</b>
+  + shorter
+  - longer :: Hotter is bluer, and blue is the short-wavelength end.
+try-m: ahead | try | Drag the temperature slowly from the coolest to the hottest
+  ? As the star gets hotter, the peak of the curve moves…
+  + from the infrared, through the visible band, into the ultraviolet
+  - from the ultraviolet, through the visible band, into the infrared :: Read the peak wavelength at each end of the slider.
+kelvin: ahead | add <b>273</b> to the Celsius temperature | <b>273</b>
+  - 32 :: That number belongs to Fahrenheit. Zero Celsius is 273 K.
+  + 273
+-->
+<section id="back">
+  <h2>Practice: light takes time</h2>
+  <!--STEP:the speed of light-->
+  <p>In class you used Io as a clock: the farther away Jupiter is, the <b>later</b> we see each eclipse. The extra distance divided by the extra delay is the speed of light.</p>
+  <ul class="knowlist">
+    <li>The accepted value is about <b>300,000 km/s</b>, the same for every kind of light, from radio to gamma rays.</li>
+    <li>To find how long light takes: time = distance <b>divided by</b> speed.</li>
+    <li><i>Example (a dimensional problem: a real amount, with a unit).</i> The Moon is 384,000 km away:
+      \[ \text{time} = \dfrac{384{,}000\ \text{km}}{300{,}000\ \text{km/s}} = 1.28\ \text{s} \]
+      The km divide out and seconds are left.</li>
+  </ul>
+  <!--VIDEO:todo|How long does the light take? (Seth, 3 minutes or less)-->
+  <!--STEP:light travel times-->
+  <!--SIM:cosmic-distance-ladder-->
+  <ol class="steps">
+    <li>Click <b>the Moon</b> and read <b>light travel time</b>. Does it match the example above?</li>
+    <li>Click <b>the Sun</b>, then <b>Proxima Cen</b>, the nearest star after the Sun. From which one does light need years?</li>
+    <li>Click <b>Andromeda</b>. When its light set out, were there people on the Earth yet?</li>
+  </ol>
+  <p class="moodle-note">In Moodle, the <b>Practice questions</b> are on Io’s late clock, on travel times of light, and on the kinds of light.</p>
+</section>
+
+<section id="ahead">
+  <h2>Prep: hotter is bluer</h2>
+  <!--STEP:the glow of hot things-->
+  <p>Anything hot and dense glows, and gives off every color at once in a smooth curve. Such a glow is called a <b>blackbody</b> spectrum, and stars come close to it.</p>
+  <ul class="knowlist">
+    <li>The shape of the curve depends on <b>one thing only: the temperature</b>. Not on what the object is made of.</li>
+    <li>When an object gets hotter, two things happen. First, it is brighter at <b>every</b> wavelength. Second, its peak moves to <b>shorter</b> wavelengths.</li>
+    <li>So a red-hot coal is cooler than a yellow-white lamp filament, and a blue star is hotter than a red one.</li>
+  </ul>
+  <p>Astronomers measure temperature in <b>kelvin</b> (K), which starts at the coldest possible: add <b>273</b> to the Celsius temperature. Water freezes at 273 K, and a warm room is about 295 K.</p>
+  <!--VIDEO:todo|Red-hot is the coolest kind of hot (Seth, 3 minutes or less)-->
+  <!--STEP:where does it peak?-->
+  <p><b>Wien’s law</b> says where the curve is highest:</p>
+  <ul class="knowlist">
+    <li>\[ \text{peak wavelength (in nm)} = \dfrac{2{,}900{,}000}{\text{temperature (in K)}} \]</li>
+    <li><i>As a ratio problem:</i> the temperature is on the bottom, so a star 3 times hotter peaks at one third of the wavelength. No constant needed.</li>
+    <li><i>As a dimensional problem:</i> the Sun’s surface is about 5,800 K, so its peak is 2,900,000 divided by 5,800, or 500 nm: green light.</li>
+  </ul>
+  <!--SIM:blackbody-spectrum-->
+  <ol class="steps">
+    <li>The sim opens on the Sun. The colored band is the light we can see. Where is the peak?</li>
+    <li>Tick <b>compare with the Sun</b>. Drag the temperature slowly from the coolest to the hottest and watch the peak. Does the hotter curve ever cross below the cooler one?</li>
+    <li>Tick <b>scale each curve to its own peak</b> and drag again. Which side of the visible band is higher for a cool star? For a hot one?</li>
+  </ol>
+  <p><b>In class</b> you will measure the light of eleven stars through a blue and a red filter, and find each one’s temperature.</p>
+  <!--BOOK:blackbodies-->
+  <!--OPENSTAX:5.2-->
+  <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on kelvin, on what changes when an object gets hotter, and on Wien’s law as a ratio.</p>
+</section>
+
+<section id="memorize">
+  <h2>Memorize me</h2>
+  <ul>
+    <li>The speed of light: about 300,000 km/s, for every kind of light.</li>
+    <li>Time = distance divided by speed.</li>
+    <li>Hotter: brighter at every wavelength, and a peak at a shorter wavelength.</li>
+    <li>Red stars are cool, blue stars are hot.</li>
+    <li>Kelvin = Celsius + 273.</li>
+  </ul>
+</section>
