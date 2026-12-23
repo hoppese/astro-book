@@ -105,5 +105,5 @@ BRING_FOR = {     # in place of BRING, for classes that need more
   10: ['A laptop and a ruler. (Your teacher has the graph paper.)'],
 }
 assert UNITS[0][0] == 1 and UNITS[-1][1] == len(TUTH['classes']) and all(a[1] + 1 == b[0] for a, b in zip(UNITS, UNITS[1:]))
-NOT_THIS_TERM = {'star-spectra', 'star-colors', 'proxima-parallax', 'barnard-parallax'}      # the two parallax ones are extras, linked where they are offered (plan 10); class 3 has a guide of its own (activity/s2-star-colors), because Part 2 of the planetarium's gives away class 5's order; class 5 sorts unlabeled spectra on its own page (activity/s2-sort-spectra) and meets the letters after that
+NOT_THIS_TERM = {'hr-diagram', 'skynet-cluster-hr', 'star-spectra', 'star-colors', 'proxima-parallax', 'barnard-parallax'}      # classes 12 and 13 have guides of their own (activity/s2-hr-stars, s2-cluster-hr): the planetarium's use logarithms; the two parallax ones are extras, linked where they are offered (plan 10); class 3 has a guide of its own (activity/s2-star-colors), because Part 2 of the planetarium's gives away class 5's order; class 5 sorts unlabeled spectra on its own page (activity/s2-sort-spectra) and meets the letters after that
 MAIN = {2: 'romer'}            # class -> the one planetarium activity to do, when several are linked (course_build.MAIN for semester 1)

@@ -1,0 +1,83 @@
+<!--
+title: Build the H-R diagram
+kind: Activity · class 12
+about: Your team measures how hot and how luminous four stars are. Twenty stars together make a picture.
+sources: the planetarium's activity "Build the H-R diagram", shortened: four stars a team in place of twenty each, the color table of class 3 in place of its formula, and chi-1 Orionis (nearly the Sun's twin) as the comparison star, so that luminosities come out in Suns with no constant to look up. All twenty stars were measured this way in the browser, December 2026 (activity/s2-figs.js, STAR). The panel's own steps use a logarithm: students follow this page, not the panel.
+-->
+<section id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li>A team of three to five, two laptops, and four sticky dots for the poster on the wall. About 45 minutes.</li>
+    <li>This page on one laptop, the planetarium on the other.</li>
+  </ul>
+  <p><a class="btn" href="/astro-labs/planetarium/?lab=hr-diagram" target="_blank" rel="noopener">Open the planetarium for this activity ↗</a></p>
+  <p>The activity’s panel describes a longer version with twenty stars and a formula. <b>Follow this page</b>, and close the panel with its ×.</p>
+</section>
+<section id="guess">
+  <h2>First, a guess</h2>
+  <p>Take twenty stars. Plot how luminous each one is against how hot it is. Will the dots make a cloud, a line, or clumps? Sketch it before you measure.</p>
+</section>
+<section id="stars">
+  <h2>Your four stars</h2>
+  <table><tr><th>Team</th><th>Stars</th></tr>
+    <tr><td>1</td><td>Sirius, Aldebaran, Lalande 21185, Rigel</td></tr><tr><td>2</td><td>Regulus, Pollux, Ran, Wezen</td></tr><tr><td>3</td><td>Procyon, Betelgeuse, Bellatrix, Groombridge 1618</td></tr>
+    <tr><td>4</td><td>Vega, Capella, Mirzam, Van Maanen</td></tr><tr><td>5</td><td>sigma Ori, Polaris, Tabit, Castor</td></tr></table>
+  <p>Everybody also measures one more: <b>chi1 Ori</b>. It is almost a twin of the Sun, and it is your comparison star.</p>
+</section>
+<section id="measure">
+  <h2>Measure</h2>
+  <ol>
+    <li><b>Set up the notebook</b> (right side). Press <b>Choose what Record copies</b>. Tick <b>Name</b>; the last exposure through the <b>B</b>, <b>G</b> and <b>R</b> filter; and the <b>distance of a star, from its parallax</b>. Press <b>Next: name the columns</b>. Type star, B counts, G counts, R counts and distance. <b>Save</b>.</li>
+    <li><b>The comparison star.</b> Type <b>chi1 Ori</b> into the search box and press Enter. In its panel press <b>B</b>, <b>G</b>, <b>R</b>, then <b>Record</b>. <i>You see:</i> one row. The counts are long numbers; the notebook keeps them for you.</li>
+    <li><b>Your four stars.</b> For each: search, <b>B</b>, <b>G</b>, <b>R</b>, <b>Record</b>. <i>You are done when</i> the notebook has five rows.</li>
+  </ol>
+</section>
+<section id="temperature">
+  <h2>How hot?</h2>
+  <ol start="4">
+    <li>Press <b>Add Column</b>, then <b>Calculate from other columns</b>. Name it ratio and type <code>[B counts] / [R counts]</code>.</li>
+    <li>Read the temperature from the table. Between two rows, go the same share of the way in both, as in class 3.</li>
+  </ol>
+  <table><tr><th>B divided by R</th><th>Temperature (K)</th><th>B divided by R</th><th>Temperature (K)</th></tr>
+    <tr><td>0.12</td><td>3,000</td><td>0.82</td><td>8,000</td></tr><tr><td>0.18</td><td>3,500</td><td>1.03</td><td>10,000</td></tr><tr><td>0.25</td><td>4,000</td><td>1.19</td><td>12,000</td></tr><tr><td>0.33</td><td>4,500</td><td>1.36</td><td>15,000</td></tr>
+    <tr><td>0.41</td><td>5,000</td><td>1.55</td><td>20,000</td></tr><tr><td>0.56</td><td>6,000</td><td>1.66</td><td>25,000</td></tr><tr><td>0.70</td><td>7,000</td><td>1.74</td><td>30,000</td></tr><tr><td></td><td></td><td>1.84</td><td>40,000</td></tr></table>
+</section>
+<section id="luminosity">
+  <h2>How luminous?</h2>
+  <p>Compare each star with chi1 Ori, which gives off almost exactly one Sun of light. A star can look brighter because it <b>is</b> brighter, or because it is nearer. So take the distance out:</p>
+  <ol start="6">
+    <li><b>Times as bright.</b> The star’s G counts divided by chi1 Ori’s G counts.</li>
+    <li><b>Times as far.</b> The star’s distance divided by chi1 Ori’s distance.</li>
+    <li><b>Luminosity, in Suns.</b> Times as bright, multiplied by times as far, multiplied by times as far <b>again</b>. (Why twice? Twice as far, a quarter as bright.)</li>
+  </ol>
+  <p><i>Example, a made-up star.</i> It looks 0.5 times as bright as chi1 Ori and is 20 times as far. 0.5 × 20 × 20 = <b>200 Suns</b>.</p>
+  <p>Do it with a calculator, or let the notebook do it with three more columns. A star much fainter than chi1 Ori gives a small number such as 0.03. That is right.</p>
+  <table><tr><th>Star</th><th>Temperature (K)</th><th>Times as bright</th><th>Times as far</th><th>Luminosity (Suns)</th></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
+</section>
+<section id="diagram">
+  <h2>Put your stars on the diagram</h2>
+  <p>Hot is on the <b>left</b>. Each line up is <b>100 times</b> the one below. Press a name, drag the dot until it says your two numbers, and press <b>Put it here</b>. Then put four sticky dots, with names, on the poster.</p>
+  <figure><div data-s2fig="hrplot">This diagram needs JavaScript. Use the poster on the wall, or draw the axes on paper: 30,000 K at the left to 3,000 K at the right; 0.0001 Suns at the bottom to 1,000,000 at the top.</div><figcaption>Your dots are kept in this browser only.</figcaption></figure>
+  <script type="module" src="s2-figs.js"></script>
+</section>
+<section id="think">
+  <h2>What do you find?</h2>
+  <p>When the poster is full, or with “Show the other teams’ stars”:</p>
+  <ol>
+    <li>Cloud, line or clumps? Describe the picture in one sentence. How was your guess?</li>
+    <li>Most dots lie along one band. Which stars are <b>not</b> on it, and on which side of it are they?</li>
+    <li>Aldebaran and Groombridge 1618 have almost the same temperature. How many times as luminous is Aldebaran? Each square meter of the two gives off the same light. So what must be different?</li>
+    <li>Van Maanen’s Star is a little hotter than the Sun. How can it be so faint?</li>
+    <li>Our twenty stars were picked by hand. If we took the twenty <b>nearest</b> stars, most would sit at the lower right. Why do you never notice them in the sky?</li>
+  </ol>
+</section>
+<section id="handin">
+  <h2>Hand in (40 points)</h2>
+  <ul>
+    <li>Your table with four stars.</li>
+    <li>A screenshot of your diagram, or a photo of the poster.</li>
+    <li>A sentence or two for each question.</li>
+  </ul>
+  <aside class="dig" data-title="Light that we did not count"><p>You compared the light through one green filter. The hottest stars give off most of their light in the ultraviolet, and the coolest in the infrared. So σ Ori and Mirzam are really many times more luminous than you found, and Betelgeuse too. On this diagram that moves them up by about half a line. The picture stays the same.</p></aside>
+</section>

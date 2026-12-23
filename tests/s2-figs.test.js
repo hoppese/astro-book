@@ -1,7 +1,7 @@
 // The drag figures of the second semester's Bridges (activity/s2-figs.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { STARS, middle, august, near, times, say } from '../activity/s2-figs.js';
+import { STARS, middle, august, near, times, say, STAR, TEAMS, hx, hy, hT, hL, sayT, sayL } from '../activity/s2-figs.js';
 test('drift: every dot is on the grid, the middle is on no dot, and the jump is what is left after half the drift', () => {
   for (const s of STARS) {
     const E = [s.f[0] + s.d[0], s.f[1] + s.d[1]], A = august(s), M = middle(s);
@@ -13,4 +13,9 @@ test('drift: every dot is on the grid, the middle is on no dot, and the jump is 
 test('magslide: the slider says what the table of the Bridges says', () => {
   assert.deepEqual([1, 2, 3, 4, 5].map((d) => say(times(d))), ['2.5', '6.3', '16', '40', '100']);
   assert.equal(say(times(0)), '1.00'); assert.equal(say(times(0.35)), '1.38');
+});
+test('hrplot: five teams share twenty stars, every star fits on the diagram, and a place reads back as its numbers', () => {
+  assert.equal(TEAMS.flat().length, 20); assert.deepEqual([...new Set(TEAMS.flat())].sort(), Object.keys(STAR).sort());
+  for (const [T, L] of Object.values(STAR)) { assert.ok(hx(T) > 92 && hx(T) < 628 && hy(L) > 16 && hy(L) < 424); assert.ok(Math.abs(hT(hx(T)) / T - 1) < 1e-9 && Math.abs(hL(hy(L)) / L - 1) < 1e-9); }
+  assert.ok(hx(30000) < hx(3000), 'hot on the left'); assert.equal(sayT(9612), '9,600 K'); assert.equal(sayL(0.00016), '0.00016 Suns'); assert.equal(sayL(34000), '34,000 Suns');
 });

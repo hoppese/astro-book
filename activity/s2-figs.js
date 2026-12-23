@@ -2,6 +2,8 @@
 // this file fills it in. Nothing is graded, saved or sent.
 //   drift: three pictures of a near star (February, August, the next February). The student drags a cross to where the star would
 //          have been in August had it only drifted; then the jump is drawn, and they read it off the squares.
+//   hrplot: an empty H-R diagram. The student picks a team, drags each of its stars to the place its two numbers say (they are read
+//          out while dragging) and keeps it there; after the fourth, the other teams' stars can be shown. Kept in this browser only.
 //   magslide: a slider from 0 to 5 magnitudes, and how many times as bright that is (two discs whose areas are in that ratio).
 const NS = 'http://www.w3.org/2000/svg';
 const el = (t, a = {}, ...k) => { const e = document.createElementNS(NS, t); for (const [x, v] of Object.entries(a)) e.setAttribute(x, v); e.append(...k); return e; };
@@ -64,7 +66,57 @@ function magslide(fig) {
   const draw = () => { const d = +r.value, t = times(d); dim.setAttribute('r', big / Math.sqrt(t)); out.replaceChildren(h('b', {}, `${d.toFixed(2)} magnitudes apart`), ': one is ', h('b', {}, `${say(t)} times`), ' as bright as the other.'); };
   r.addEventListener('input', draw); fig.replaceChildren(svg, r, out); draw();
 }
+
+// The class's twenty stars: what the planetarium's photometer gives with the page's own method (table of colors; brightness and
+// distance against chi-1 Orionis), measured December 2026. T in kelvin, L compared with chi-1 Orionis, which is almost a Sun.
+export const STAR = { 'Sirius': [9600, 19], 'Aldebaran': [4050, 140], 'Lalande 21185': [3560, 0.005], 'Rigel': [12300, 45000], 'Regulus': [14100, 126], 'Pollux': [4630, 28], 'Ran': [5000, 0.25], 'Wezen': [6170, 34000],
+  'Procyon': [6490, 6.5], 'Betelgeuse': [3700, 12000], 'Bellatrix': [20200, 990], 'Groombridge 1618': [3990, 0.041], 'Vega': [9700, 43], 'Capella': [4790, 120], 'Mirzam': [26300, 2800], 'Van Maanen’s Star': [6200, 0.00016],
+  'σ Ori': [32000, 2500], 'Polaris': [6270, 2100], 'Tabit': [6400, 2.6], 'Castor': [8900, 40] };
+export const TEAMS = [['Sirius', 'Aldebaran', 'Lalande 21185', 'Rigel'], ['Regulus', 'Pollux', 'Ran', 'Wezen'], ['Procyon', 'Betelgeuse', 'Bellatrix', 'Groombridge 1618'], ['Vega', 'Capella', 'Mirzam', 'Van Maanen’s Star'], ['σ Ori', 'Polaris', 'Tabit', 'Castor']];
+const HW = 640, HH = 480, BX = [92, 628], BY = [16, 424], LT = [Math.log(42000), Math.log(2500)], LL = [Math.log(1e6), Math.log(1e-5)], mix = (a, b, f) => a + (b - a) * f;
+export const hx = (T) => mix(BX[0], BX[1], (Math.log(T) - LT[0]) / (LT[1] - LT[0])), hy = (L) => mix(BY[0], BY[1], (Math.log(L) - LL[0]) / (LL[1] - LL[0]));
+export const hT = (x) => Math.exp(mix(LT[0], LT[1], (x - BX[0]) / (BX[1] - BX[0]))), hL = (y) => Math.exp(mix(LL[0], LL[1], (y - BY[0]) / (BY[1] - BY[0])));
+const round2 = (v) => { const p = 10 ** (Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; };
+export const sayT = (T) => (Math.round(T / (T < 10000 ? 50 : 200)) * (T < 10000 ? 50 : 200)).toLocaleString('en-US') + ' K';
+export const sayL = (L) => (L >= 10 ? Math.round(round2(L)).toLocaleString('en-US') : String(+round2(L).toFixed(6))) + (round2(L) === 1 ? ' Sun' : ' Suns');
+function hrplot(fig) {
+  const KEY = 'a2-hrplot'; let S = { team: 0, put: {}, all: false }; try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* a private window */ }
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* ditto */ } };
+  let cur = null, pos = [360, 220], drag = false;
+  const svg = el('svg', { viewBox: `0 0 ${HW} ${HH}`, tabindex: 0, role: 'application', 'aria-label': 'H-R diagram: drag the star to its place, or use the arrow keys', style: 'width:100%;height:auto;background:#10131c;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;display:block' });
+  const txt = (x, y, t, a = 'middle', c = '#aeb9d0', z = 14) => el('text', { x, y, 'text-anchor': a, fill: c, 'font-size': z, 'font-family': 'system-ui, sans-serif', style: 'paint-order:stroke;stroke:#10131c;stroke-width:3px' }, t);
+  const out = h('p', { 'aria-live': 'polite', style: 'min-height:3em;margin:10px 0 6px' }), team = h('select', { 'aria-label': 'Your team', style: 'font:inherit;padding:6px;margin:0 10px 8px 0' }, ...TEAMS.map((_, k) => h('option', { value: k }, `Team ${k + 1}`)));
+  const stars = h('div', {}), ok = h('button', { type: 'button', class: 's2f-btn' }, 'Put it here'), all = h('button', { type: 'button', class: 's2f-btn' }, 'Show the other teams’ stars'), wipe = h('button', { type: 'button', class: 's2f-btn' }, 'Start again');
+  const SIDE = { Regulus: [-9, 5, 'end'], 'Groombridge 1618': [-9, 14, 'end'], 'Lalande 21185': [-9, 8, 'end'], 'σ Ori': [-4, -11, 'middle'], Mirzam: [6, 18, 'start'], Vega: [8, -8, 'start'], Sirius: [-9, 14, 'end'], Castor: [10, 8, 'start'], Tabit: [-9, 12, 'end'], Procyon: [-9, 0, 'end'] };
+  const lab = (n, T, L, c, z) => { const [dx, dy, a] = SIDE[n] || [9, 5, 'start']; return txt(hx(T) + dx, hy(L) + dy, n, a, c, z); };
+  const near4 = () => TEAMS[S.team].every((n) => S.put[n]);
+  function draw() {
+    const g = []; for (const T of [30000, 20000, 10000, 7000, 5000, 4000, 3000]) g.push(el('line', { x1: hx(T), x2: hx(T), y1: BY[0], y2: BY[1], stroke: '#262d40' }), txt(hx(T), 443, T.toLocaleString('en-US')));
+    for (const [L, t] of [[1e6, '1,000,000'], [1e4, '10,000'], [100, '100'], [1, '1 (Sun)'], [0.01, '0.01'], [0.0001, '0.0001']]) g.push(el('line', { x1: BX[0], x2: BX[1], y1: hy(L), y2: hy(L), stroke: '#262d40' }), txt(BX[0] - 7, hy(L) + 5, t, 'end'));
+    g.push(txt(360, 468, 'surface temperature (K): hot on the left'), el('g', { transform: 'rotate(-90 12 220)' }, txt(12, 224, 'luminosity (Suns)')));
+    g.push(el('circle', { cx: hx(5800), cy: hy(1), r: 7, fill: '#ffd84d' }), txt(hx(5800) + 11, hy(1) + 16, 'Sun', 'start', '#ffd84d'));
+    if (S.all && near4()) for (const [n, [T, L]] of Object.entries(STAR)) if (!TEAMS[S.team].includes(n)) g.push(el('circle', { cx: hx(T), cy: hy(L), r: 5, fill: '#8fb2e8' }), lab(n, T, L, '#8fb2e8', 12));
+    for (const n of TEAMS[S.team]) if (S.put[n] && n !== cur) { const [T, L] = S.put[n]; g.push(el('circle', { cx: hx(T), cy: hy(L), r: 6, fill: '#ff9d5c' }), lab(n, T, L, '#ffc49a', 13)); }
+    if (cur) g.push(el('path', { d: `M${pos[0]} ${pos[1]}V${BY[1]}M${pos[0]} ${pos[1]}H${BX[0]}`, stroke: '#fff', 'stroke-dasharray': '3 5', opacity: 0.6 }), el('circle', { cx: pos[0], cy: pos[1], r: 9, fill: '#ff9d5c', stroke: '#fff', 'stroke-width': 2 }));
+    svg.replaceChildren(...g);
+    stars.replaceChildren(...TEAMS[S.team].map((n) => h('button', { type: 'button', class: 's2f-btn', 'aria-pressed': String(n === cur), style: n === cur ? 'background:#ff9d5c;color:#10131c' : '', onclick: () => { cur = n; pos = S.put[n] ? [hx(S.put[n][0]), hy(S.put[n][1])] : [360, 220]; draw(); } }, (S.put[n] ? '✓ ' : '') + n)));
+    ok.hidden = !cur; all.hidden = !near4() || S.all;
+    if (cur) out.replaceChildren(h('b', {}, cur), ': ', h('b', {}, sayT(hT(pos[0]))), ' and ', h('b', {}, sayL(hL(pos[1]))), '. Drag until these are your two numbers.');
+    else if (!out.dataset.note) out.textContent = near4() ? 'All four are on the diagram.' : 'Press a star’s name, then drag its dot.';
+    delete out.dataset.note;
+  }
+  const at = (ev) => { const r = svg.getBoundingClientRect(); pos = [Math.max(BX[0], Math.min(BX[1], (ev.clientX - r.left) / r.width * HW)), Math.max(BY[0], Math.min(BY[1], (ev.clientY - r.top) / r.height * HH))]; draw(); };
+  svg.addEventListener('pointerdown', (ev) => { if (!cur) return; drag = true; svg.setPointerCapture(ev.pointerId); at(ev); }); svg.addEventListener('pointermove', (ev) => { if (drag) at(ev); });
+  for (const n of ['pointerup', 'pointercancel']) svg.addEventListener(n, () => { drag = false; });
+  svg.addEventListener('keydown', (ev) => { const m = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] }[ev.key]; if (!m || !cur) return; ev.preventDefault(); pos = [Math.max(BX[0], Math.min(BX[1], pos[0] + m[0])), Math.max(BY[0], Math.min(BY[1], pos[1] + m[1]))]; draw(); });
+  ok.addEventListener('click', () => {
+    const n = cur, T = hT(pos[0]), L = hL(pos[1]), [t, l] = STAR[n], far = Math.max(T / t, t / T) > 1.25 ? 'temperature' : Math.max(L / l, l / L) > 2.5 ? 'luminosity' : ''; S.put[n] = [T, L]; cur = null; keep(); out.dataset.note = 1;
+    out.textContent = far ? `${n} is on the diagram, but check its ${far} once more: other teams found something quite different. Press its name to move it.` : `${n} is on the diagram.${near4() ? ' That was the last of your four.' : ''}`; draw(); });
+  team.value = S.team; team.addEventListener('change', () => { S.team = +team.value; S.all = false; cur = null; keep(); draw(); });
+  all.addEventListener('click', () => { S.all = true; keep(); draw(); }); wipe.addEventListener('click', () => { S = { team: S.team, put: {}, all: false }; cur = null; keep(); draw(); });
+  fig.replaceChildren(h('label', {}, 'Your team: ', team), stars, svg, out, h('div', {}, ok, all, wipe)); draw();
+}
 if (typeof document !== 'undefined') {
   document.head.append(h('style', {}, '.s2f-btn{font:inherit;font-weight:600;padding:8px 16px;margin:0 8px 6px 0;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}.s2f-btn[hidden]{display:none}'));
-  for (const f of document.querySelectorAll('[data-s2fig]')) ({ drift, magslide })[f.dataset.s2fig]?.(f);
+  for (const f of document.querySelectorAll('[data-s2fig]')) ({ drift, magslide, hrplot })[f.dataset.s2fig]?.(f);
 }
