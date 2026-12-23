@@ -26,7 +26,7 @@ TUTH = dict(id='s2', term='Spring 2028', time='2:30 p.m.', plan=1, draft=True, c
   ([('lec', 'The Doppler effect, and telescopes', ''), ('sky', 'A picture in three colors', 'Red, green and blue from black and white')], [8]),
   # ---- 2. What is the Sun?
   ([('lec', 'The Sun’s surface, and what holds the Sun up', ''), ('act', 'How fast does the Sun turn?', 'Follow the sunspots, in the planetarium')], [10, 11]),
-  ([('lec', 'What powers the Sun', 'Fusion and neutrinos'), ('flex', 'Flex block', 'Practice in pairs on light and the Sun if not needed')], [12]),
+  ([('lec', 'What powers the Sun', 'Fusion and neutrinos'), ('sky', 'Your team’s own star cluster', 'Send the request; then practice in pairs')], [12]),
   # ---- 3. How far, how bright, how big?
   ([('lec', 'How far are the stars? Parallax', ''), ('out', 'Parallax outdoors', 'Your own baseline, your own “pardegree”; rain date class 11')], [13, 14]),
   ([('lec', 'The parsec, and the nearest stars', ''), ('sky', 'The parallax of Alpha Centauri', 'Real telescope pictures from the archive')], [15]),
@@ -67,9 +67,9 @@ PROJECTS = [
   dict(id='three-colors', title='A picture in three colors', short='Three colors', kind='scope', guides=['skynet-color-images'], own=[('s2-three-colors', 'A picture in three colors (request after class 3; picture in class 6)')],
        about='Telescope cameras see only black and white. You take one object through several filters and build the color picture yourself.',
        steps=[(3, 'Request', 'One nebula through three filters', None), (6, 'Make', 'The color picture', 1)]),
-  dict(id='cluster', title='The life story of a star cluster', short='Star cluster', kind='scope', guides=['skynet-cluster-hr', 'skynet-cluster-ages'],
+  dict(id='cluster', title='The life story of a star cluster', short='Star cluster', kind='scope', guides=['skynet-cluster-hr', 'skynet-cluster-ages'], own=[('s2-request-team-cluster', 'Ask for your team’s own star cluster (class 8)')],
        about='Your team takes its own star clusters, plots every star’s color against its brightness, and reads off how old each cluster is.',
-       steps=[(8, 'Request', 'Each team asks for its clusters', None), (11, 'Check', 'Is every filter back? Ask again if not', None),
+       steps=[(8, 'Request', 'Each team asks for its own cluster', 1), (11, 'Check', 'Is every filter back? Ask again if not', None),
               (13, 'Measure', 'Your cluster’s H-R diagram', 1), (18, 'Measure', 'How old is your cluster?', 1)]),
   dict(id='parallax', title='How far is a star?', short='Parallax', kind='day', guides=['parallax', 'skynet-alpha-cen'],
        about='First you measure a distance across campus with your own two viewpoints. Then you do the same for the nearest star system, with the Earth’s orbit in place of your steps.',
