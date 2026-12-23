@@ -45,7 +45,7 @@ from book_data import CHAPTERS, SIMS
 esc = html.escape
 WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 ZONE = {'back': 'Look back: Practice', 'ahead': 'Look ahead: Prepare', 'memorize': 'Memorize me'}
-BOOK_OF_DAY = {c_day: c for c in CHAPTERS if c['sem'] == 's1' for c_day in c['days']}   # MWF class number -> chapter
+BOOK_OF_DAY = {c_day: c for c in CHAPTERS if c['sem'] == S.SID for c_day in c['days']}   # MWF class number -> chapter
 SIMS_SITE = S.SIMS_SITE
 
 # Weekly Sprint. The board (board.sethhopper.com) runs a separate sprint for each course; the banner asks for the
@@ -124,7 +124,7 @@ def written_set(here, k, nn):
     week, as cards, one column for each class day; a click opens that problem under the cards. On Bridge k the column for
     a class not yet held is grayed, but its cards still open. Without the page's script every problem shows in full.
     Problems only: no solutions on this public site. (physics1-book build.py, written_set; Seth 2026-12-15.)"""
-    f = os.path.join(here, 'bridge', 'written', f's1-{nn}.html')
+    f = os.path.join(here, 'bridge', 'written', f'{S.SID}-{nn}.html')
     if not os.path.exists(f): raise SystemExit(f'bridge {k}: <!--WRITTEN:{nn}-->: no file {f}')
     t = re.sub(r'^\s*<!--.*?-->', '', open(f, encoding='utf8').read(), flags=re.S).strip()
     m = re.match(r'<div class="written" data-set="(\d+)" data-due="([^"]*)" data-points="(\d*)">', t)
@@ -266,11 +266,11 @@ def build(here, moodle=None):
     band = S.topbar(1, 'bridges')
     C, D = TUTH['classes'], TUTH['dates']
     n_br, written, warns, wanted, step_report = len(C) - 1, 0, [], [], []
-    old = SEMESTERS[0]['days']
+    old = SEMESTERS[TUTH.get('plan', 0)]['days']
     for i in range(n_br):
         k = i + 1
         (blk, srcs), (nblk, nsrcs), d, nd = C[i], C[i + 1], D[i], D[i + 1]
-        src = os.path.join(src_dir, f's1-{k:02d}.html')
+        src = os.path.join(src_dir, f'{S.SID}-{k:02d}.html')
         question, stepped = '', None
         if os.path.exists(src):
             body = open(src, encoding='utf8').read(); written += 1
@@ -313,34 +313,34 @@ def build(here, moodle=None):
             body = ('<section id="outline"><div class="outline-note"><b>This Bridge is not written yet.</b> '
                     'Until it is, here is what the next class is about.</div><ul class="outline-list">'
                     + ''.join(f'<li>Next class: <b>{esc(b[1])}</b>{(" (" + esc(b[2]) + ")") if b[2] else ""}</li>' for b in nblk if b[0] != 'flex')
-                    + f'<li>The class page: <a href="../class/s1-{k + 1:02d}.html">Class {k + 1}, {day(nd)}</a></li>'
+                    + f'<li>The class page: <a href="../class/{S.SID}-{k + 1:02d}.html">Class {k + 1}, {day(nd)}</a></li>'
                     + ''.join(f'<li>The book: <a href="../book/{c["id"]}.html">{esc(c["title"])}</a></li>' for c in chs)
                     + (('<li>OpenStax <i>Astronomy 2e</i>: ' + ', '.join(f'<a href="{esc(tags.os_url(here, r.split("-")[0])[0])}" target="_blank" rel="noopener">§{esc(r)}</a>' for r in rd) + '</li>') if rd else '')
                     + '</ul></section>')
             toc = []
         cm = moodle.get(f's1-bridge{k:02d}')
         go = f'<a class="hw-go" href="{esc(cm)}" target="_blank" rel="noopener">Open the Bridge {k} quiz on Moodle ↗</a>' if cm else ''
-        prev_ = f'<a href="s1-{k - 1:02d}.html">‹ Bridge {k - 1}</a>' if k > 1 else '<span></span>'
-        next_ = f'<a href="s1-{k + 1:02d}.html">Bridge {k + 1} ›</a>' if k < n_br else '<span></span>'
-        o = page_head(f'Bridge {k} · PHYS 115', f'After {title_of(blk)}, before {title_of(nblk)}.') + band
-        o += ('<header class="btop"><div class="in"><div class="eyebrow">PHYS 115 · ' + esc(TUTH['term']) + '</div>'
-              f'<h1>Bridge {k}</h1><dl class="facts"><dt>After</dt><dd><a href="../class/s1-{k:02d}.html">{esc(title_of(blk))}</a> ({day(d)})</dd>'
-              f'<dt>Before</dt><dd><a href="../class/s1-{k + 1:02d}.html">{esc(title_of(nblk))}</a></dd><dt>Due</dt><dd><b>{day(nd)}, at the start of class ({TUTH["time"]})</b></dd></dl>'
+        prev_ = f'<a href="{S.SID}-{k - 1:02d}.html">‹ Bridge {k - 1}</a>' if k > 1 else '<span></span>'
+        next_ = f'<a href="{S.SID}-{k + 1:02d}.html">Bridge {k + 1} ›</a>' if k < n_br else '<span></span>'
+        o = page_head(f'Bridge {k} · {S.COURSE}', f'After {title_of(blk)}, before {title_of(nblk)}.') + band
+        o += ('<header class="btop"><div class="in"><div class="eyebrow">' + S.COURSE + ' · ' + esc(TUTH['term']) + '</div>'
+              f'<h1>Bridge {k}</h1><dl class="facts"><dt>After</dt><dd><a href="../class/{S.SID}-{k:02d}.html">{esc(title_of(blk))}</a> ({day(d)})</dd>'
+              f'<dt>Before</dt><dd><a href="../class/{S.SID}-{k + 1:02d}.html">{esc(title_of(nblk))}</a></dd><dt>Due</dt><dd><b>{day(nd)}, at the start of class ({TUTH["time"]})</b></dd></dl>'
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'<span class="qslot"></span>{go}</div></header>')
-        o += (f'<main class="in"{f" data-steps=\"s1-{k:02d}\"" if stepped else ""}><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else ''))
-        o += body + f'<p class="bnav">{prev_}<a href="index.html">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}'
+        o += (f'<main class="in"{f" data-steps=\"{S.SID}-{k:02d}\"" if stepped else ""}><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else ''))
+        o += body + f'<p class="bnav">{prev_}<a href="{S.INDEX["bridges"].split("/")[-1]}">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}'
         o += (f'<script src="steps.js?v={S.ver("bridge/steps.js")}"></script>' if stepped else '') + '</body></html>\n'
-        open(os.path.join(out, f's1-{k:02d}.html'), 'w', encoding='utf8').write(S.glossary(o, f'Bridge {k}'))
+        open(os.path.join(out, f'{S.SID}-{k:02d}.html'), 'w', encoding='utf8').write(S.glossary(o, f'Bridge {k}'))
     # the list of Bridges
-    o = page_head('Bridges · PHYS 115', 'PHYS 115 Bridges, one between each pair of classes.') + band
-    o += ('<header class="btop"><div class="in"><div class="eyebrow">PHYS 115 · ' + esc(TUTH['term']) + '</div><h1>Bridges</h1>'
+    o = page_head(f'Bridges · {S.COURSE}', f'{S.COURSE} Bridges, one between each pair of classes.') + band
+    o += ('<header class="btop"><div class="in"><div class="eyebrow">' + S.COURSE + ' · ' + esc(TUTH['term']) + '</div><h1>Bridges</h1>'
           '<p class="muted">One Bridge between each pair of classes, due at the start of the next one (Tuesdays and Thursdays, 2:30 p.m.).</p></div></header><main class="in"><ol class="blist">')
     for i in range(n_br):
-        k = i + 1; ok = os.path.exists(os.path.join(src_dir, f's1-{k:02d}.html'))
-        o += (f'<li><a href="s1-{k:02d}.html"><b>Bridge {k}</b> <span>after {esc(title_of(C[i][0]))}</span> '
+        k = i + 1; ok = os.path.exists(os.path.join(src_dir, f'{S.SID}-{k:02d}.html'))
+        o += (f'<li><a href="{S.SID}-{k:02d}.html"><b>Bridge {k}</b> <span>after {esc(title_of(C[i][0]))}</span> '
               f'<small>due {short(D[i + 1])}{"" if ok else " · not written yet"}</small></a></li>')
     o += '</ol></main></body></html>\n'
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf8').write(o)
+    open(os.path.join(S.ROOT, S.INDEX['bridges']), 'w', encoding='utf8').write(o)
     if step_report: print('  stepped Bridges (pages/bridge/STEPS.md):\n    ' + '\n    '.join(step_report))
     if wanted: print('  bridge videos wanted:\n    ' + '\n    '.join(wanted))
     if warns: print('  BRIDGE STYLE:\n' + '\n'.join(warns))

@@ -79,6 +79,7 @@ ALLOW = [r'Sprint', r'5 p\.m\.', r'evening']
 pages = ['index.html'] + [os.path.join(d, f) for d in ('class', 'bridge', 'project', 'book', 'sprints', 'plan')
                           if os.path.isdir(os.path.join(ROOT, d)) for f in sorted(os.listdir(os.path.join(ROOT, d))) if f.endswith('.html')]
 for p in pages:
+    if os.path.basename(p).startswith('s2-'): continue      # the draft Spring 2028 pages have their own dates (tests/test_s2.py)
     t = text(os.path.join(ROOT, p))
     for pat in OLD:
         for m in re.finditer(pat, t, flags=re.I):
@@ -139,18 +140,21 @@ LABELS = ('<i>Screen:</i>', '<i>Students:</i>', '<i>Teacher:</i>', '<i>Done when
 clock = lambda t: (int(t.split(':')[0]) % 12 + 12) * 60 + int(t.split(':')[1])      # every class time is p.m.
 hm = lambda m: f'{(m // 60 - 1) % 12 + 1}:{m % 60:02d}'
 nplans = 0
+import schedule_s2
+CLASSES = {'s1': classes, 's2': schedule_s2.TUTH['classes']}
 for f in sorted(os.listdir(PLANS)) if os.path.isdir(PLANS) else []:
-    m = re.match(r's1-(\d\d)\.html$', f)
+    m = re.match(r'(s[12])-(\d\d)\.html$', f)
     if not m: continue
-    n, nplans, raw = int(m.group(1)), nplans + 1, open(os.path.join(PLANS, f), encoding='utf8').read()
+    sem, classes = m.group(1), CLASSES[m.group(1)]
+    n, nplans, raw = int(m.group(2)), nplans + 1, open(os.path.join(PLANS, f), encoding='utf8').read()
     where = f'pages/plan/{f}'
     if not 1 <= n <= 28: bad.append(f'{where}: there is no class {n}'); continue
     if any(b[0] == 'test' for b in classes[n - 1][0]): bad.append(f'{where}: class {n} is the exam; it needs no plan')
     sec = dict(re.findall(r'<section id="([\w-]+)">(.*?)</section>', raw, flags=re.S))
     for sid in SECTIONS:
         if sid not in sec: bad.append(f'{where}: no <section id="{sid}">')
-    if n > 1 and f'bridge/s1-{n - 1:02d}.html' not in sec.get('before', ''): bad.append(f'{where}: "before" does not link Bridge {n - 1} (its Prep is due today)')
-    if n < 28 and f'bridge/s1-{n:02d}.html' not in sec.get('after', ''): bad.append(f'{where}: "after" does not link Bridge {n}')
+    if n > 1 and f'bridge/{sem}-{n - 1:02d}.html' not in sec.get('before', ''): bad.append(f'{where}: "before" does not link Bridge {n - 1} (its Prep is due today)')
+    if n < 28 and f'bridge/{sem}-{n:02d}.html' not in sec.get('after', ''): bad.append(f'{where}: "after" does not link Bridge {n}')
     for lid in re.findall(r'[?&](?:amp;)?lab=([\w-]+)', raw):
         if lid not in LAB_IDS: bad.append(f'{where}: ?lab={lid} is not a lab the planetarium has')
     tab = re.search(r'<table class="plan-flow">(.*?)</table>', sec.get('flow', ''), flags=re.S)

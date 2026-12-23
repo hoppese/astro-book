@@ -25,6 +25,11 @@ LABS_DIR = os.path.abspath(os.environ.get('ASTRO_LABS_DIR', os.path.join(ROOT, '
 SIMS_SITE = 'https://hoppese.github.io/Intro-physics-sims/'
 COURSE = 'PHYS 115'
 COURSE_NAME = 'Encounters with the Cosmos'
+# Which semester's pages are being built (src/s2_build.py changes these while it builds the draft second semester):
+SID = 's1'                                                      # the pages' names: class/s1-NN.html, bridge/s1-NN.html, ...
+INDEX = {'calendar': 'index.html', 'bridges': 'bridge/index.html', 'projects': 'project/index.html', 'plans': 'plan/index.html'}
+PROJ_PREFIX = ''                                                # project/<prefix><id>.html
+DRAFT = ''                                                      # HTML shown under the top bar of every page (a draft term's banner)
 
 def planetarium(query=''): return LABS + 'planetarium/' + query
 def guide_url(path): return LABS + 'planetarium/guide/' + path       # path: 'parallax.html#proxima'
@@ -74,12 +79,13 @@ def ver(rel):
     """A short version of a file of the site, put on its URL so a cached copy never hides an edit."""
     return hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:8]
 
+ROBOTS = '<meta name="robots" content="noindex">'
 def head(title, desc, depth=1, css=(), body_class='', math=False):
     """depth: how many folders below the site root the page is (0 for index.html)."""
     up = '../' * depth
     links = f'<link rel="stylesheet" href="{up}guide.css?v={ver("guide.css")}">' + ''.join(f'<link rel="stylesheet" href="{up}{c}?v={ver(c)}">' for c in css)
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{FONTS}{links}{MATHJAX if math else ""}</head>'
+            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{ROBOTS if DRAFT else ""}{FONTS}{links}{MATHJAX if math else ""}</head>'
             f'<body{f" class={chr(34)}{body_class}{chr(34)}" if body_class else ""}>')
 
 NAV = [('calendar', 'Calendar', ''), ('bridges', 'Bridges', 'bridge/index.html'), ('projects', 'Projects', 'project/index.html'),
@@ -90,11 +96,12 @@ def topbar(depth, active=''):
     2026-12-16 (Seth: "it's all in the bridges"): activities are reached from their class page and Bridge, project guides from
     the project's page."""
     up = '../' * depth
-    a = lambda k, t, h: f'<a href="{(up + h) or "./"}"' + (' aria-current="page"' if k == active else '') + f'>{t}</a>'
+    here = lambda k, h: INDEX[k] if SID != 's1' and k in INDEX else h
+    a = lambda k, t, h: f'<a href="{(up + here(k, h)) or "./"}"' + (' aria-current="page"' if k == active else '') + f'>{t}</a>'
     return ('<nav class="band topnav" aria-label="Course"><div class="in">'
-            f'<a class="brand" href="{up or "./"}">{COURSE}</a><span class="sp"></span>'
+            f'<a class="brand" href="{(up + ("" if SID == "s1" else INDEX["calendar"])) or "./"}">{COURSE}</a><span class="sp"></span>'
             + ''.join(a(*x) for x in NAV)
-            + f'<a href="{planetarium()}">Planetarium</a></div></nav>')
+            + f'<a href="{planetarium()}">Planetarium</a></div></nav>' + DRAFT)
 
 def calculator(depth=1):
     """The calculator and unit converter at the bottom right (calc.js, calc.css; Seth, 2026-12-21): on every Bridge and every
