@@ -1,0 +1,90 @@
+<!--
+title: Your cluster’s H-R diagram
+kind: Telescope project · Star cluster · class 13
+about: One picture of a star cluster through two filters holds a whole H-R diagram. Make it, read it, and find how far away the cluster is.
+sources: written for Astro Stack v0.0.5 and its sample cluster (made up); walked through in a browser, December 2026: 93 stars, star 1 at 10.70 and 1.02, the band at 1.0 between 15.2 and 15.5, Sun-colored stars (0.63 to 0.68) between 14.0 and 14.3, class 11's stars P and Q are numbers 46 and 66. Colors to temperatures: E. Mamajek's table for main-sequence stars, rounded.
+UNVERIFIED (Seth: with the first real request): that the six long frames of a team's cluster load and stack as described, how many stars the app finds, and that the band can be seen in all three clusters.
+-->
+<section id="need">
+  <h2>What you need</h2>
+  <ul>
+    <li>Your team, a laptop with <a href="/astro-stack/" target="_blank" rel="noopener">Astro Stack</a>, and your team’s Skynet pictures if they are back.</li>
+    <li>Paper for a sketch. About 45 minutes.</li>
+    <li>Start with the <b>sample cluster</b>, which is made up: you know some of its stars already. Then do your own.</li>
+  </ul>
+</section>
+<section id="color">
+  <h2>A number for color: B − V</h2>
+  <p>Until now you divided B light by V light. Astronomers write the same thing in magnitudes: the star’s B magnitude <b>minus</b> its V magnitude. It is called the <b>color number</b>, B − V.</p>
+  <p>Remember that a small magnitude means bright. So a star that is bright in blue has a <b>small</b> B − V. Small number: blue and hot. Large number: red and cool.</p>
+  <table><tr><th>B − V</th><td>0.0</td><td>0.3</td><td>0.65 (the Sun)</td><td>1.0</td><td>1.2</td></tr><tr><th>Temperature (K)</th><td>10,000</td><td>7,200</td><td>5,800</td><td>4,800</td><td>4,300</td></tr></table>
+</section>
+<section id="sketch">
+  <h2>By hand first: three stars</h2>
+  <p>You marked these three in class 4. Now they have magnitudes from a catalog.</p>
+  <table><tr><th>Star</th><th>V</th><th>B</th><th>B − V</th></tr><tr><td>X</td><td>11.16</td><td>11.12</td><td></td></tr><tr><td>Y</td><td>12.41</td><td>12.62</td><td></td></tr><tr><td>Z</td><td>11.50</td><td>12.43</td><td></td></tr></table>
+  <ol>
+    <li>Work out B − V for each. (One is a little below zero. That is right: it is very blue.)</li>
+    <li>Draw two axes. Across: B − V from −0.2 at the left to 1.4 at the right. Up: V from 16 at the bottom to 10 at the top. Bright is up, so the numbers run <b>backward</b>. Put in X, Y and Z.</li>
+    <li>The cluster has about 90 more stars. <b>Sketch</b> where you expect them, before you look.</li>
+  </ol>
+</section>
+<section id="sample">
+  <h2>All the stars at once</h2>
+  <ol start="4">
+    <li>In Astro Stack press <b>A star cluster</b> and wait about 10 seconds. Press <b>Find and measure all the stars</b>. The app now does for every star what you did by hand in class 4. <i>You see:</i> a dot for each star, and a table with their numbers.</li>
+    <li>At the right, under <b>Real magnitudes</b>, type V and B of X, Y and Z into their boxes. <i>You see:</i> the numbers on the axes change, and Y stands at 12.4. The picture itself does not change.</li>
+    <li>Compare with your sketch. Copy the main features into it: where most stars are, and where the others are.</li>
+  </ol>
+</section>
+<section id="read">
+  <h2>Read it</h2>
+  <ol start="7">
+    <li><b>The band.</b> What is it called? Which end is hot?</li>
+    <li><b>A giant.</b> Click star <b>1</b> in the table. The app circles its dot. Read its V and its B − V. Now find a star <b>on the band</b> with nearly the same B − V: scroll far down the table, to V of about 15. How many magnitudes apart are the two? How many times as luminous is star 1? Use the slider.</li>
+    <li>Same color, so the same temperature. How many times <b>as wide</b> is star 1?</li>
+    <li><b>Old friends.</b> In class 11 you met P and Q. They are star <b>46</b> and star <b>66</b>. Click both. Where does Q lie, compared with the band? Does that fit what you found then?</li>
+  </ol>
+  <figure><div data-s2fig="magslide">5 magnitudes are 100 times as bright. 4.5: 63 times. 4: 40 times. 3: 16 times. 2: 6.3 times. 1: 2.5 times.</div><figcaption>Magnitudes apart, and times as bright.</figcaption></figure>
+  <script type="module" src="s2-figs.js"></script>
+</section>
+<section id="far">
+  <h2>How far is the cluster?</h2>
+  <p>Seen from 10 parsecs, the Sun would have magnitude 4.8. Some stars on your band are just like the Sun: B − V about 0.65.</p>
+  <ol start="11">
+    <li>What is V for such stars? Take the middle of three or four.</li>
+    <li>How many magnitudes fainter is that than 4.8? It is more than 5, so take it in two parts. The first 5 magnitudes are 100 times. Use the slider for the rest, and multiply the two.</li>
+    <li>So many times fainter. How many times farther than 10 parsecs? Find the number that gives it when multiplied by itself.</li>
+  </ol>
+  <p><i>Example, another cluster.</i> Its Sun-like stars have V = 12.8. That is 8 magnitudes fainter than 4.8: 5 and 3, so 100 × 16 = 1,600 times. 40 × 40 is 1,600. It is 40 times as far as 10 parsecs: <b>400 pc</b>.</p>
+</section>
+<section id="own">
+  <h2>Your own cluster</h2>
+  <p>If your pictures are back:</p>
+  <ol start="14">
+    <li>On your observation page press <b>Download FITS</b> beside each of the six <b>long</b> pictures, three through B and three through V.</li>
+    <li>Reload Astro Stack and drop the six files on it together. If it asks “Are these frames already calibrated?”, press <b>Yes, corrected</b>. Press <b>Stack</b>, then <b>Measure</b>, then <b>Two filters</b>.</li>
+    <li>Press <b>Find and measure all the stars</b>. You have no catalog values, so the numbers on the axes are not real magnitudes. That only slides the whole picture. Its <b>shape</b> is real.</li>
+    <li>The app says how many stars could not be measured. The brightest ones are overfilled in long pictures. Do the same with the two <b>short</b> pictures in a second window, and look for them at the top.</li>
+    <li>Press <b>Save the plot (PNG)</b>, and <b>Save the table (CSV)</b>. You need both again in class 18, when the teams compare their clusters.</li>
+  </ol>
+  <p>If they are not back, use the sample for everything. It counts in full.</p>
+</section>
+<section id="think">
+  <h2>What do you find?</h2>
+  <ol>
+    <li>Why did you not need a single distance to make this diagram?</li>
+    <li>The dots spread out at the bottom right. Is that the stars, or the measuring? What do the thin lines through those dots mean?</li>
+    <li>Your own cluster: is there a band? Are there giants? Which end of the band is missing or thin, if any?</li>
+  </ol>
+</section>
+<section id="handin">
+  <h2>Hand in (40 points)</h2>
+  <ul>
+    <li>Your sketch, with your guess and the main features.</li>
+    <li>How many times as wide star 1 is, with your work.</li>
+    <li>The distance of the sample cluster, with your work.</li>
+    <li>Your own cluster’s plot, or a line in your log that says what is missing.</li>
+    <li>A sentence or two for each question.</li>
+  </ul>
+</section>
