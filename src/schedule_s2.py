@@ -43,13 +43,13 @@ TUTH = dict(id='s2', term='Spring 2028', time='2:30 p.m.', plan=1, draft=True, c
   ([('lec', 'How heavy stars die', 'Supernovae, neutron stars and pulsars'), ('act', 'Observing project: work time', 'Check the images that have come back; ask again if needed')], [29]),
   # ---- 5. How far can we measure?
   ([('lec', 'Standard candles: the stars that pulse', ''), ('sky', 'A star that pulses: a light curve and a distance', 'A made-up star; then a look at the class’s own week of Omega Centauri')], [30]),
-  ([('lec', 'Standard candles: exploding stars', 'Type Ia supernovae'), ('lab', 'How far is that supernova?', 'Real light curves, one laid on the other')], [35]),
+  ([('lec', 'Standard candles: exploding stars', 'Type Ia supernovae'), ('act', 'How far is that supernova?', 'Real light curves, one laid on the other')], [35]),
   # ---- 6. Where does gravity win?
   ([('lec', 'Relativity', 'One speed of light for everyone; gravity bends space and time'), ('act', 'Observing project: work time', 'Edit your image and measure something in it')], [32, 33]),
   ([('lec', 'Black holes and gravitational waves', ''), ('act', 'Observing project: work time', 'The history: who observed it first, and who was involved')], [34]),
   # ---- 7. How big is the universe, and where did it come from?
   ([('lec', 'The Milky Way, other galaxies and dark matter', ''), ('sky', 'Two galaxies: M83, and our own', 'How wide is one, how fast does the other turn, and what holds it?')], [36, 37]),
-  ([('lec', 'The expanding universe', 'Redshift and distance'), ('lab', 'How fast is the universe growing?', 'Your own supernovae and their galaxies’ redshifts: the Hubble constant, and an age')], [38]),
+  ([('lec', 'The expanding universe', 'Redshift and distance'), ('act', 'How fast is the universe growing?', 'Your own supernovae and their galaxies’ redshifts: the Hubble constant, and an age')], [38]),
   ([('lec', 'The Big Bang, and the whole ladder', ''), ('rev', 'Review for the final', 'Seven units, seven tasks, notes closed')], [39]),
   ([('act', 'Observing project presentations', 'Each group: its own image, how they edited it, what they measured in it, and its history')], [40]),
 ])
@@ -59,7 +59,14 @@ assert all(d.weekday() in (1, 3) for d in TUTH['dates'])
 
 IDEAS = {28: 0}
 MINUTES = ('about 35 minutes', 'about 40 minutes')
-MINUTES_FOR = {14: ('about 45 minutes', 'about 35 minutes'), 8: ('about 40 minutes', 'about 40 minutes'), 9: ('about 25 minutes', 'about 55 minutes, with the walk')}
+MINUTES_FOR = {**{n: ('about 30 minutes', 'about 50 minutes') for n in (2, 3, 4, 5, 6, 10, 11, 12, 13, 16, 26)},      # as in the lesson plans
+               14: ('about 45 minutes', 'about 35 minutes'), 8: ('about 40 minutes', 'about 40 minutes'), 9: ('about 25 minutes', 'about 55 minutes, with the walk')}
+
+KICKOFFS = {n: 'open from 2:30 to 2:45 p.m.' for n in range(2, 29) if n != MIDTERM}
+NO_PLANETARIUM = {4, 6, 8, 13, 14, 17, 19, 20, 23, 24, 26, 27, 28}      # neither the guide nor the lesson plan of these days uses it
+SIM_AFTER = {26: 'to play with after you have your own number. (It opens with one on the screen.)'}
+GO = {5: 's2-sort-spectra', 7: 's2-sun-spin', 12: 's2-hr-stars', 22: 's2-supernova', 26: 's2-hubble', 27: 's2-review-final'}
+ALSO = ': has the telescope sent anything? In Skynet, open My Observatory, Optical Observing.'
 
 PROJECTS = [
   dict(id='star-colors', title='The colors of a star cluster', short='Star colors', kind='scope', guides=['skynet-star-colors'], own=[('s2-request-cluster', 'Ask for a star cluster through two filters (class 1)'), ('s2-cluster-colors', 'From two pictures to the temperatures of the stars (class 4)'), ('s2-cluster-own', 'Your own cluster, M67 (when your pictures are back)')],
@@ -100,7 +107,7 @@ FINAL = 'Final exam in exam week (May 8, 10 or 11; the day and time are set by t
 BRING = {'lab': 'A laptop: the planetarium runs in the browser.', 'sky': 'A laptop, and your Skynet login.',
          'out': 'Clothes for outside.', 'test': 'A pencil and a calculator.', 'act': 'A laptop.'}
 BRING_FOR = {     # in place of BRING, for classes that need more
-  28: ['Your slides are already with your teacher. A pencil, for a question to each group.'],
+  28: ['Your slides are already in Moodle, your log too by the end of today. A pencil, for a question to each group.'],
   27: ['A laptop, a calculator, and the two things that you find hardest.'],
   26: ['A laptop, a calculator, and your table of supernovae from class 22.'],
   25: ['A laptop, your Skynet login, a ruler and a calculator.'],

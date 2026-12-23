@@ -56,7 +56,7 @@ BOOK_LINK = re.compile(r'(?<=")((?:\.\./|/astro-book/)*)book/(?=[\w-]*(?:\.html|
 
 def tables(text):
     """<table class="fill">: a table with lines, to fill in or to read from, on any page of this course."""
-    return text.replace('</head>', FILL + '</head>', 1) if 'class="fill"' in text and '.fill{' not in text else text
+    return text.replace('</head>', FILL + '</head>', 1) if ('class="fill"' in text or 'class="menu"' in text) and '.fill{' not in text else text
 
 def classes_of(cid):
     """The classes of this course that draw on a chapter of the book (course_build.chapters, the way the class pages do it)."""
@@ -70,6 +70,11 @@ OWN = {
   'href="/astro-labs/planetarium/guide/skynet-alpha-cen.html"': 'href="../activity/s2-alpha-cen.html"',
   'href="/astro-labs/planetarium/guide/parallax.html"': 'href="../activity/s2-parallax-outdoors.html"',
   'In the planetarium and in archive telescope images, a nearby star': 'In three pictures made for the activity from real star positions, a nearby star',
+  'You will weigh it in class. Nearly every': 'You will weigh it in class 24, from the orbit of one star. Nearly every',
+  '>Milky Way</span>’s own rotation, and weigh it and Andromeda, with a radio telescope in the projects.': '>Milky Way</span>’s own rotation in class 25, in radio signals that a program drew at speeds astronomers have measured, and weigh it.',
+  '<li><a href="/astro-labs/planetarium/guide/skynet-milky-way-rotation.html">The Milky Way’s rotation, from your own radio spectra</a></li>': '<li><a href="../activity/s2-galaxy.html">Two galaxies: M83, and our own (its radio signals are drawn by a program, at measured speeds)</a></li>',
+  '<li><a href="/astro-labs/planetarium/guide/skynet-spiral-galaxies.html">Your spiral galaxies: how big, and what color where?</a></li>': '',
+  '<li><a href="/astro-labs/planetarium/guide/skynet-galaxy-mass.html">Weighing Andromeda, and the Milky Way, with radio spectra</a></li>': '',
   'The distance to Alpha Centauri, from three archive images': 'How far is Alpha Centauri? Three pictures made from real star positions',
 }
 
@@ -105,7 +110,7 @@ def book_copy():
     shutil.copyfile(os.path.join(src, 'search.json'), os.path.join(out, 'search.json'))
     return n
 
-FILL = ('<style>.fill{border-collapse:collapse;margin:14px 0}.fill th,.fill td{border:1px solid #c9c4b6;padding:6px 14px;text-align:left}.fill td{background:#fff}@media(max-width:640px){.fill{display:block;overflow-x:auto;max-width:100%}.fill th,.fill td{padding:6px 9px}}.digd{margin:14px 0}.digd summary{cursor:pointer;font-weight:600}</style>')
+FILL = ('<style>.menu{border-collapse:collapse;width:100%}.menu th,.menu td{text-align:left;border-bottom:1px solid #d9d4c6;padding:7px 12px}.menu th[colspan]{padding-top:18px}.menu-m{font-weight:400}@media(max-width:640px){.menu th,.menu td{padding:6px 5px;font-size:15px}}.fill{border-collapse:collapse;margin:14px 0}.fill th,.fill td{border:1px solid #c9c4b6;padding:6px 14px;text-align:left}.fill td{background:#fff}@media(max-width:640px){.fill{display:block;overflow-x:auto;max-width:100%}.fill th,.fill td{padding:6px 9px}}.digd{margin:14px 0}.digd summary{cursor:pointer;font-weight:600}</style>')
 
 def activities():
     """pages/activity/s2-<id>.html -> activity/s2-<id>.html: this semester's own student guides (the planetarium activities'

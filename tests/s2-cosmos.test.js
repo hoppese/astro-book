@@ -1,7 +1,7 @@
 // The figures of the last classes of Astronomy 2 (activity/s2-cosmos.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clock, SPOTS, FAR, signal, SUNS, seen, GAL, REST, slopeAt, number, escape, SIZES } from '../activity/s2-cosmos.js';
+import { clock, SPOTS, FAR, signal, SUNS, seen, GAL, REST, slopeAt, number, escape, SIZES, fits, TOL, PLACES, seenFrom } from '../activity/s2-cosmos.js';
 test('the light clock: 3, 4, 5 at eight tenths of the speed of light', () => {
   const c = clock(0.8); assert.ok(Math.abs(c.side - 4) < 1e-9 && Math.abs(c.path - 5) < 1e-9); assert.ok(Math.abs(clock(0.6).slow - 1.25) < 1e-9); assert.equal(clock(0).path, 3); assert.ok(clock(0.97).side < 15);
 });
@@ -19,4 +19,10 @@ test('the redshifts: five Type Ia galaxies, the line where their redshift puts i
 });
 test('squeezing the Sun: about 618 km/s today, the speed of light at 3 km', () => {
   assert.ok(Math.abs(escape(696000) - 618) < 3); assert.ok(escape(3) > 297000 && escape(2.9) > 299792); assert.ok(Math.abs(escape(6400) - 6440) < 40); SIZES.reduce((a, b) => { assert.ok(b[0] < a[0]); return b; });
+});
+test('the radio line is kept only near the edge, and the message says on which side it is, not by how much', () => {
+  SPOTS.forEach(([, V], k) => { assert.equal(fits(k, V), ''); assert.equal(fits(k, V - TOL), ''); assert.equal(fits(k, V + TOL), ''); assert.equal(fits(k, V - TOL - 1), 'left'); assert.equal(fits(k, 60), 'left'); assert.equal(fits(k, V + TOL + 1), 'right'); });
+});
+test('from every galaxy all others move away, twice as far twice as fast, and no arrow leaves the picture', () => {
+  PLACES.forEach((_, k) => seenFrom(k).forEach(({ i, d, ax, ay }) => { if (i === k) { assert.equal(d, 0); return; } const [x, y] = PLACES[i], [X, Y] = PLACES[k]; assert.ok((x - X) * ax + (y - Y) * ay > 0); assert.ok(Math.abs(Math.hypot(ax, ay) / d - 0.16) < 1e-9); assert.ok(x + ax > 0 && x + ax < 640 && y + ay > -10 && y + ay < 300, `${k} ${i}`); }));
 });

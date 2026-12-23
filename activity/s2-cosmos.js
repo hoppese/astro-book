@@ -5,6 +5,8 @@
 //   radio:      five made-up radio signals from the Milky Way's hydrogen. The student drags a line to the edge of each one.
 //   redshift:   one hydrogen line of the galaxies in which the class-22 supernovae went off, at their real redshifts.
 //   hubble:     speed against distance, from the student's own numbers, and a line through the corner to turn.
+//   away:       a picture of galaxies with an arrow each for its speed, seen from any one of them, and the graph without numbers
+//               (Bridge 25: the Hubble constant is measured in class 26, so no value may stand here).
 import { SUPERNOVAE } from './s2-supernovae.js';
 const NS = 'http://www.w3.org/2000/svg';
 const el = (t, a = {}, ...k) => { const e = document.createElementNS(NS, t); for (const [x, v] of Object.entries(a)) e.setAttribute(x, v); e.append(...k); return e; };
@@ -24,13 +26,13 @@ function drag(svg, set, step) {
 /** Mirrors 3 squares apart; the clock flies at v (1 = light). While the light goes up it covers [sideways, path] squares, for us. */
 export const clock = (v) => { const g = 1 / Math.sqrt(1 - v * v); return { side: 3 * v * g, path: 3 * g, slow: g }; };
 function lightclock(fig) {
-  const S = 40, W = 640, H = 200, X = 40, Y = 160, svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A pulse of light going up between two mirrors that move to the right, on a grid of squares', style: 'width:100%;height:auto;background:#10131c;border-radius:8px;display:block' });
+  const S = 40, W = 640, H = 216, X = 40, Y = 160, svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A pulse of light going up between two mirrors that move to the right, on a grid of squares', style: 'width:100%;height:auto;background:#10131c;border-radius:8px;display:block' });
   const r = h('input', { type: 'range', min: 0, max: 0.97, step: 0.01, value: 0, 'aria-label': 'Speed of the clock, as a part of the speed of light', style: 'width:100%;display:block;margin:12px 0 4px' }), out = h('p', { 'aria-live': 'polite', style: 'margin:4px 0;min-height:3.2em' });
   const draw = () => { const v = +r.value, c = clock(v), g = [], x2 = X + c.side * S, y2 = Y - 3 * S;
     for (let x = 0; x <= 15; x++) g.push(el('line', { x1: X + x * S, x2: X + x * S, y1: 20, y2: Y + 20, stroke: '#2b3246' })); for (let y = 0; y <= 3; y++) g.push(el('line', { x1: X, x2: X + 15 * S, y1: Y - y * S, y2: Y - y * S, stroke: '#2b3246' }));
     const mirror = (x, y, o) => el('rect', { x: x - 26, y: y - 4, width: 52, height: 8, rx: 3, fill: '#8fb2e8', opacity: o });
     g.push(mirror(X, Y + 5, 0.55), mirror(X, y2 - 5, 0.55), mirror(x2, Y + 5, 1), mirror(x2, y2 - 5, 1), el('line', { x1: X, y1: Y, x2, y2, stroke: '#ffcf5a', 'stroke-width': 4 }), el('circle', { cx: x2, cy: y2, r: 7, fill: '#ffe7ad' }));
-    if (c.side > 1) g.push(el('path', { d: `M${X} ${Y + 26}H${x2}m-8 -5l8 5l-8 5`, stroke: '#8fb2e8', 'stroke-width': 2, fill: 'none' }), txt(X + c.side * S / 2, Y + 24, 'the clock moves', { 'text-anchor': 'middle', style: 'paint-order:stroke;stroke:#10131c;stroke-width:5px' }));
+    if (c.side > 1) g.push(el('path', { d: `M${X} ${Y + 26}H${x2}m-8 -5l8 5l-8 5`, stroke: '#8fb2e8', 'stroke-width': 2, fill: 'none' }), txt(Math.max(X + 50, X + c.side * S / 2), Y + 46, 'the clock moves', { 'text-anchor': 'middle' }));
     svg.replaceChildren(...g);
     out.replaceChildren('The clock flies at ', h('b', {}, `${v.toFixed(2)}`), ' of the speed of light. On the way up its light covers ', h('b', {}, `${c.path.toFixed(2)} squares`), ' for us, and always 3 squares for the pilot.', v ? ` ${c.path.toFixed(2)} divided by 3: for us one tick takes ${c.slow.toFixed(2)} times as long.` : ''); };
   r.addEventListener('input', draw); fig.replaceChildren(svg, r, out); draw();
@@ -59,11 +61,14 @@ export const signal = (k, v) => { const V = SPOTS[k][1], b = [[0.18, 14, 0.5], [
 export const AU = 63240, SUNS = (d, v) => (v / 30) ** 2 * d * AU;     // the mass inside an orbit, compared with the Earth's (30 km/s, 1 au)
 /** What the stars and gas that we see can hold: about 65 billion Suns in all, most of it inside. */
 export const seen = (d) => { const x = d / 8500, M = 12e9 * (1 - Math.exp(-d / 2500)) + 53e9 * (1 - Math.exp(-x) * (1 + x)); return 30 * Math.sqrt(M / (d * AU)); };
+/** A line is kept only within TOL km/s of the edge. What is wrong is said by the picture ("still in the gas", "in the hiss"), never by how many km/s. */
+export const TOL = 8, fits = (k, v) => v < SPOTS[k][1] - TOL ? 'left' : v > SPOTS[k][1] + TOL ? 'right' : '';
+const NOT_YET = { left: 'Not kept: to the right of your line there is still gas. Go to the last slope, where the signal drops for good, and stop halfway down.', right: 'Not kept: your line is in the hiss, past the end of the signal. Come back to the last slope, and stop halfway down.' };
 const BX = [60, 620], bx = (v) => BX[0] + (v + 40) / 340 * (BX[1] - BX[0]), DX = (d) => 60 + d / 65000 * 560, DY = (v) => 236 - v / 280 * 210;
 function radio(fig) {
-  let k = 0, line = 60, shown = false; const kept = {}, svg = board(640, 250, 'Radio signal against speed'), plot = board(640, 280, 'Speed against distance from the center'), out = h('p', { 'aria-live': 'polite', style: 'margin:10px 0 6px;min-height:1.6em' }); plot.style.cursor = 'default'; plot.removeAttribute('tabindex');
-  const tabs = SPOTS.map(([d], i) => btn(`${d.toLocaleString('en-US')} ly`, () => { k = i; line = kept[i] ?? 60; draw(); }));
-  const keep = btn('Keep this speed', () => { kept[k] = line; const next = SPOTS.findIndex((_, i) => !(i in kept)); if (next >= 0) { k = next; line = 60; } draw(); });
+  let k = 0, line = 60, shown = false, note = ''; const kept = {}, svg = board(640, 250, 'Radio signal against speed'), plot = board(640, 280, 'Speed against distance from the center'), out = h('p', { 'aria-live': 'polite', style: 'margin:10px 0 6px;min-height:1.6em' }); plot.style.cursor = 'default'; plot.removeAttribute('tabindex');
+  const tabs = SPOTS.map(([d], i) => btn(`${d.toLocaleString('en-US')} ly`, () => { k = i; line = kept[i] ?? 60; note = ''; draw(); }));
+  const keep = btn('Keep this speed', () => { const f = fits(k, line); note = f ? NOT_YET[f] : ''; if (f) { draw(); return; } kept[k] = line; const next = SPOTS.findIndex((_, i) => !(i in kept)); if (next >= 0) { k = next; line = 60; } draw(); });
   const vis = btn('Draw what the visible stars and gas would give', () => { shown = !shown; draw(); });
   const wave = SPOTS.map((_, i) => { const n = noise(i); let p = ''; for (let v = -40; v <= 300; v += 1.5) p += `${p ? 'L' : 'M'}${bx(v).toFixed(1)} ${(205 - 135 * Math.max(-0.05, signal(i, v) + 0.06 * n())).toFixed(1)}`; return p; });
   const axis = (g, x, y0, y1, t) => { g.push(el('line', { x1: x, x2: x, y1: y0, y2: y1, stroke: '#2b3246' }), txt(x, y1 + 17, t, { 'text-anchor': 'middle', 'font-size': 13 })); };
@@ -76,9 +81,9 @@ function radio(fig) {
     if (all) for (const [d, v] of FAR) p.push(el('circle', { cx: DX(d), cy: DY(v), r: 6, fill: '#8fb2e8' }), txt(DX(d), DY(v) - 12, v, { 'text-anchor': 'middle', fill: '#8fb2e8' }));
     if (all && shown) { let s = ''; for (let d = 9000; d <= 62000; d += 1000) s += `${s ? 'L' : 'M'}${DX(d).toFixed(1)} ${DY(seen(d)).toFixed(1)}`; p.push(el('path', { d: s, stroke: '#ff9d5c', 'stroke-width': 3, 'stroke-dasharray': '8 6', fill: 'none' }), txt(DX(47000), DY(seen(47000)) + 26, 'visible stars and gas alone', { fill: '#ff9d5c', 'text-anchor': 'middle' })); }
     plot.replaceChildren(...p); tabs.forEach((b, i) => { b.setAttribute('aria-pressed', i === k); b.textContent = `${SPOTS[i][0].toLocaleString('en-US')} ly${i in kept ? ` ✓ ${kept[i]}` : ''}`; }); vis.hidden = !all;
-    out.textContent = all ? 'All five are kept. The two blue dots farther out were measured with stars.' : `Gas ${SPOTS[k][0].toLocaleString('en-US')} light-years from the center. Drag the yellow line halfway down the last slope.`;
+    out.textContent = note || (all ? 'All five are kept. The two blue dots farther out were measured with stars.' : `Gas ${SPOTS[k][0].toLocaleString('en-US')} light-years from the center. Drag the yellow line halfway down the last slope.`);
   }
-  drag(svg, (x) => { line = Math.round(Math.max(-40, Math.min(300, (x - BX[0]) / (BX[1] - BX[0]) * 340 - 40))); draw(); }, (d, big) => { line = Math.max(-40, Math.min(300, line + d * (big ? 10 : 1))); draw(); });
+  drag(svg, (x) => { line = Math.round(Math.max(-40, Math.min(300, (x - BX[0]) / (BX[1] - BX[0]) * 340 - 40))); note = ''; draw(); }, (d, big) => { note = ''; line = Math.max(-40, Math.min(300, line + d * (big ? 10 : 1))); draw(); });
   fig.replaceChildren(h('div', {}, ...tabs), svg, out, h('div', {}, keep), plot, h('div', { style: 'margin-top:10px' }, vis)); draw();
 }
 
@@ -117,7 +122,29 @@ function hubble(fig) {
   fig.replaceChildren(tab, svg, out); draw();
 }
 
+// ------------------------------------------------------------------ everybody sees the others move away
+/** Made-up places of 13 galaxies in the picture; number 0 is ours. seenFrom(k): each other galaxy's distance and arrow. */
+export const PLACES = [[300, 150], [345, 118], [236, 176], [392, 196], [204, 92], [318, 232], [452, 88], [140, 208], [262, 44], [512, 214], [92, 70], [560, 130], [400, 40]];
+const PULL = 0.16, SKY = 620, GX = (d) => 60 + d, GY = (d) => 150 - d * 0.235;
+export const seenFrom = (k) => PLACES.map(([x, y], i) => { const dx = x - PLACES[k][0], dy = y - PLACES[k][1]; return { i, d: Math.hypot(dx, dy), ax: dx * PULL, ay: dy * PULL }; });
+function away(fig) {
+  let k = 0; const svg = el('svg', { viewBox: `0 0 ${SKY + 20} 290`, role: 'img', 'aria-label': 'Galaxies, each with an arrow for its speed away from the one with the yellow ring', style: 'width:100%;height:auto;background:#10131c;border-radius:8px;display:block;margin-bottom:8px' }),
+    plot = el('svg', { viewBox: '0 0 640 180', role: 'img', 'aria-label': 'Speed against distance: the galaxies lie on a straight line through the corner', style: 'width:100%;height:auto;background:#10131c;border-radius:8px;display:block' }), out = h('p', { 'aria-live': 'polite', style: 'margin:10px 0 6px;min-height:3.2em' });
+  const go = (i) => { k = i; draw(); };
+  function draw() {
+    const S = seenFrom(k), g = [];
+    for (const { i, d, ax, ay } of S) { const [x, y] = PLACES[i];
+      if (i !== k) { const L = Math.hypot(ax, ay), u = [ax / L, ay / L], x2 = x + ax, y2 = y + ay; g.push(el('path', { d: `M${x} ${y}L${x2.toFixed(1)} ${y2.toFixed(1)}M${(x2 - 8 * u[0] + 4 * u[1]).toFixed(1)} ${(y2 - 8 * u[1] - 4 * u[0]).toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${(x2 - 8 * u[0] - 4 * u[1]).toFixed(1)} ${(y2 - 8 * u[1] + 4 * u[0]).toFixed(1)}`, stroke: '#ff9d8c', 'stroke-width': 2.5, fill: 'none' })); } }
+    for (const { i } of S) { const [x, y] = PLACES[i], hit = el('circle', { cx: x, cy: y, r: 20, fill: 'transparent', style: 'cursor:pointer', 'data-g': i }); hit.addEventListener('click', () => go(i));
+      g.push(el('ellipse', { cx: x, cy: y, rx: 9, ry: 5, transform: `rotate(${(i * 47) % 180} ${x} ${y})`, fill: i ? '#c9dafb' : '#ffe7ad' })); if (i === k) g.push(el('circle', { cx: x, cy: y, r: 15, fill: 'none', stroke: '#ffcf5a', 'stroke-width': 3 })); if (!i) g.push(txt(x, y + 30, 'our galaxy', { 'text-anchor': 'middle', 'font-size': 13, style: 'paint-order:stroke;stroke:#10131c;stroke-width:5px' })); g.push(hit); }
+    svg.replaceChildren(...g);
+    const far = Math.max(...S.map((s) => s.d)); plot.replaceChildren(el('path', { d: 'M60 12V150H620', stroke: '#8fb2e8', 'stroke-width': 2, fill: 'none' }), el('line', { x1: GX(0), y1: GY(0), x2: GX(far + 20), y2: GY(far + 20), stroke: '#ffcf5a', 'stroke-width': 2, 'stroke-dasharray': '6 6' }), ...S.filter((s) => s.i !== k).map((s) => el('circle', { cx: GX(s.d), cy: GY(s.d), r: 5.5, fill: s.i ? '#c9dafb' : '#ffe7ad' })), txt(340, 172, 'distance from you', { 'text-anchor': 'middle' }), txt(42, 80, 'speed', { transform: 'rotate(-90 42 80)', 'text-anchor': 'middle' }));
+    out.textContent = k ? 'You watch from another galaxy now. The yellow dot in the graph is our own galaxy, seen from there.' : 'You watch from our galaxy. Each dot in the graph is one of the others.'; }
+  const other = btn('Watch from another galaxy', () => go([7, 11, 4, 9, 1][Math.max(0, [7, 11, 4, 9, 1].indexOf(k) + 1) % 5])), home = btn('Back to our galaxy', () => go(0));
+  fig.replaceChildren(svg, plot, out, h('div', {}, other, home)); draw();
+}
+
 if (typeof document !== 'undefined') {
   document.head.append(h('style', {}, '.s2c-btn{font:inherit;font-weight:600;padding:7px 13px;margin:0 8px 8px 0;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}.s2c-btn[aria-pressed=true]{background:#1d3a63;color:#fff}.s2c-btn[hidden]{display:none}'));
-  for (const f of document.querySelectorAll('[data-s2cos]')) ({ lightclock, squeeze, radio, redshift, hubble })[f.dataset.s2cos]?.(f);
+  for (const f of document.querySelectorAll('[data-s2cos]')) ({ lightclock, squeeze, radio, redshift, hubble, away })[f.dataset.s2cos]?.(f);
 }

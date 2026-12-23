@@ -89,6 +89,12 @@ def sims_of(n): return list(dict.fromkeys(s for c in chapters_of(n) for s in c['
 # astro-labs planetarium/AUDIT-2026-12-22-labs.md). The others are marked optional. Seth's to change: class -> lab id.
 MAIN = {2: 'polaris-latitude', 4: 'months', 8: 'eclipse-timing', 9: 'half-moon', 10: 'obliquity', 11: 'retrograde', 13: 'elongation', 14: 'kepler-mars', 20: 'mars-parallax'}
 EXTRA_LABS = getattr(_SCH, 'EXTRA_LABS', set())      # class days whose planetarium activities are extras, listed at the end of the page
+# What only the draft semester says on its class pages (empty for the first semester, whose pages stay as they are):
+KICKOFFS = getattr(_SCH, 'KICKOFFS', {})             # class -> 'open 2:30 to 2:45 p.m.', a line under "Before class"
+NO_PLANETARIUM = getattr(_SCH, 'NO_PLANETARIUM', set())      # class days that do not use the planetarium: no link without a word
+SIM_AFTER = getattr(_SCH, 'SIM_AFTER', {})           # class -> what to say about its sims after class, in place of the list before it
+GO = getattr(_SCH, 'GO', {})                         # class -> the guide of its activity, for a button on the activity's box
+ALSO = getattr(_SCH, 'ALSO', ': look at your observation page.')
 if S.SID != 's1': from schedule import MAIN       # (the draft semester keeps its own in schedule_s2.py)
 LONG = {'kepler-earth', 'kepler-orbit', 'venus-transit-1769'}      # 90 minutes and more: longer than any class
 def main_first(n, il): m = MAIN.get(n); return ([m] + [l for l in il if l != m]) if m in il else il
@@ -125,7 +131,7 @@ def class_pages():
         mins = MINUTES_FOR.get(n, MINUTES)
         o += '<div class="sec" id="before"><h2>Before class</h2><ul class="plain">'
         o += (f'<li><a href="../bridge/{S.SID}-{n - 1:02d}.html">Bridge {n - 1}</a> is due at the start of class.</li>' if n > 1 else '<li>Nothing: this is the first class.</li>')
-        o += ''.join(f'<li><b>Bring:</b> {esc(b)}</li>' for b in bring) + '</ul></div>'
+        o += ''.join(f'<li><b>Bring:</b> {esc(b)}</li>' for b in bring) + (f'<li><b>Kickoff {n}</b> is in Moodle, {esc(KICKOFFS[n])}</li>' if n in KICKOFFS else '') + '</ul></div>'
         whole = is_test(n) or not proj and not steps and n == N
         # part 1: Today's ideas
         if ideas:
@@ -137,8 +143,8 @@ def class_pages():
             il = [l for l in labs if l not in PROJ_LABS]
             act_here = not any(k == 'lab' for k, _, _ in proj) or whole
             if il and act_here and n not in EXTRA_LABS: o += f'<h3>{ACT_H(il)}</h3>' + lab_list(n, il)
-            if sims: o += '<h3>Sims</h3><ul class="links">' + ''.join(f'<li><a href="{esc(S.sim_url(s))}" target="_blank" rel="noopener">{esc(SIMS.get(s, s))} ↗</a></li>' for s in sims) + '</ul>'
-            o += f'<h3>The planetarium</h3><ul class="links"><li><a href="{esc(S.planetarium())}" target="_blank" rel="noopener">Open the planetarium ↗</a></li></ul>'
+            if sims and n not in SIM_AFTER: o += '<h3>Sims</h3><ul class="links">' + ''.join(f'<li><a href="{esc(S.sim_url(s))}" target="_blank" rel="noopener">{esc(SIMS.get(s, s))} ↗</a></li>' for s in sims) + '</ul>'
+            if n not in NO_PLANETARIUM: o += f'<h3>The planetarium</h3><ul class="links"><li><a href="{esc(S.planetarium())}" target="_blank" rel="noopener">Open the planetarium ↗</a></li></ul>'
             if chs: o += '<h3>Background reading</h3><ul class="links">' + ''.join(f'<li><a href="../book/{c["id"]}.html">{esc(c["title"])}</a> (the book)</li>' for c in chs) + '</ul>'
             o += '</div>'
         # part 2: Project time
@@ -150,7 +156,7 @@ def class_pages():
             chip = lambda p, st: f'<a class="pchip p{PCOL[p["id"]]} {p["kind"]}" href="../project/{S.PROJ_PREFIX}{p["id"]}.html">{esc(p["short"])} · {esc(st[1])} →</a>'
             for i, (k, t, note) in enumerate(proj):
                 ps = by_blk.get(k0 + i)
-                o += blk(k, t, note, chip(*ps) if ps else '')
+                o += blk(k, t, note, chip(*ps) if ps else f'<a class="pchip" style="background:#1d3a63;color:#fff" href="../activity/{GO[n]}.html">Open the guide →</a>' if n in GO and k in ('lab', 'rev', 'act') else '')
             shown = {p['id'] for p, st in steps}
             for p, st in steps:
                 if st[3] is None:
@@ -170,7 +176,7 @@ def class_pages():
             also = [p for p in running(n) if p['id'] not in shown]
             if also:
                 o += '<h3>Also running</h3><ul class="links running">' + ''.join(
-                    f'<li><a href="../project/{S.PROJ_PREFIX}{p["id"]}.html">{esc(p["title"])}</a>' + (': look at your observation page.' if p['kind'] == 'scope' else '') + '</li>' for p in also) + '</ul>'
+                    f'<li><a href="../project/{S.PROJ_PREFIX}{p["id"]}.html">{esc(p["title"])}</a>' + (ALSO if p['kind'] == 'scope' else '') + '</li>' for p in also) + '</ul>'
             o += '</div>'
         # the marked place for what Seth adds: the sections of pages/class/s1-NN.html (the editor writes that file), or an
         # empty one saying so. They are the only <section>s of the page, which is what the editor replaces while editing.
@@ -187,6 +193,7 @@ def class_pages():
         if n < N: o += (f'<li><a href="../bridge/{S.SID}-{n:02d}.html">Bridge {n}</a>, due at the start of class {n + 1} ({S.day(D[n])})'
                         + ('' if bridge_written(n) else ' <span class="nyw">not written yet</span>') + '.</li>')
         else: o += f'<li>{esc(FINAL)}.</li>'
+        if n in SIM_AFTER: o += ''.join(f'<li><a href="{esc(S.sim_url(s))}" target="_blank" rel="noopener">{esc(SIMS.get(s, s))} ↗</a>: {esc(SIM_AFTER[n])}</li>' for s in sims)
         o += '</ul></div>'
         nav = ((f'<a href="{S.SID}-{n - 1:02d}.html">‹ Class {n - 1}</a>' if n > 1 else '<span></span>') + f'<a href="../{S.INDEX["calendar"]}#c{n}">Calendar</a>'
                + (f'<a href="{S.SID}-{n + 1:02d}.html">Class {n + 1} ›</a>' if n < N else '<span></span>'))
