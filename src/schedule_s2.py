@@ -100,6 +100,12 @@ FINAL = 'Final exam in exam week (May 8, 10 or 11; the day and time are set by t
 BRING = {'lab': 'A laptop: the planetarium runs in the browser.', 'sky': 'A laptop, and your Skynet login.',
          'out': 'Clothes for outside.', 'test': 'A pencil and a calculator.', 'act': 'A laptop.'}
 BRING_FOR = {     # in place of BRING, for classes that need more
+  28: ['Your slides are already with your teacher. A pencil, for a question to each group.'],
+  27: ['A laptop, a calculator, and the two things that you find hardest.'],
+  26: ['A laptop, a calculator, and your table of supernovae from class 22.'],
+  25: ['A laptop, your Skynet login, a ruler and a calculator.'],
+  24: ['A laptop and a calculator, and your group’s log.'],
+  23: ['A laptop, a ruler and a calculator, and your group’s log.'],
   11: ['A laptop and a calculator.'],
   12: ['A laptop (the planetarium runs in the browser) and a calculator. Each pair needs two laptops.'],
   13: ['A laptop and a calculator.'],
