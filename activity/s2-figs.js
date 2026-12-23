@@ -82,6 +82,18 @@ export const hT = (x) => Math.exp(mix(LT[0], LT[1], (x - BX[0]) / (BX[1] - BX[0]
 const round2 = (v) => { const p = 10 ** (Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; };
 export const sayT = (T) => (Math.round(T / (T < 10000 ? 50 : 200)) * (T < 10000 ? 50 : 200)).toLocaleString('en-US') + ' K';
 export const sayL = (L) => (L >= 10 ? Math.round(round2(L)).toLocaleString('en-US') : String(+round2(L).toFixed(6))) + (round2(L) === 1 ? ' Sun' : ' Suns');
+/** Places for the names beside their dots: stars = [{x, y, name, size, first: [dx, dy, anchor]}] in order of drawing, dots = every dot [x, y, r],
+    boxes = what stands there already. Each name takes the first place (its own `first`, then around the dot, then farther out) where it covers nothing. */
+export function namePlaces(stars, dots, boxes, [x0, x1, y0, y1]) {
+  const taken = [...boxes], over = (a, b) => Math.max(0, Math.min(a[1], b[1]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[2], b[2]));
+  const round = [[9, 5, 'start'], [-9, 5, 'end'], [0, -10, 'middle'], [0, 20, 'middle'], [8, -7, 'start'], [-8, -7, 'end'], [8, 16, 'start'], [-8, 16, 'end']], far = [16, 26, 38, 54, 72].flatMap((d) => [[d, -d, 'start'], [-d, -d, 'end'], [d, d + 8, 'start'], [-d, d + 8, 'end'], [0, -d - 6, 'middle'], [0, d + 16, 'middle']]);
+  return stars.map((s) => {
+    const w = 0.57 * s.size * s.name.length, box = ([dx, dy, a]) => { const x = s.x + dx - (a === 'end' ? w : a === 'middle' ? w / 2 : 0); return [x, x + w, s.y + dy - 0.8 * s.size, s.y + dy + 0.22 * s.size]; };
+    const cost = (c) => { const b = box(c); return taken.reduce((n, q) => n + over(b, q), 0) + dots.reduce((n, [x, y, r]) => n + over(b, [x - r, x + r, y - r, y + r]), 0) + (b[0] < x0 || b[1] > x1 || b[2] < y0 || b[3] > y1 ? 400 : 0); };
+    let best = null, least = Infinity; for (const c of [...(s.first ? [s.first] : []), ...round, ...far]) { const k = cost(c); if (k < least) { best = c; least = k; } if (!k) break; }
+    taken.push(box(best)); return { at: best, box: box(best), clear: least === 0 };
+  });
+}
 function hrplot(fig) {
   const KEY = 'a2-hrplot'; let S = { team: 0, put: {}, all: false }; try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* a private window */ }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* ditto */ } };
@@ -91,15 +103,16 @@ function hrplot(fig) {
   const out = h('p', { 'aria-live': 'polite', style: 'min-height:3em;margin:10px 0 6px' }), team = h('select', { 'aria-label': 'Your team', style: 'font:inherit;padding:6px;margin:0 10px 8px 0' }, ...TEAMS.map((_, k) => h('option', { value: k }, `Team ${k + 1}`)));
   const stars = h('div', {}), ok = h('button', { type: 'button', class: 's2f-btn' }, 'Put it here'), all = h('button', { type: 'button', class: 's2f-btn' }, 'Show the other teams’ stars'), wipe = h('button', { type: 'button', class: 's2f-btn' }, 'Start again');
   const SIDE = { Regulus: [-9, 5, 'end'], 'Groombridge 1618': [-9, 14, 'end'], 'Lalande 21185': [-9, 8, 'end'], 'σ Ori': [-4, -11, 'middle'], Mirzam: [6, -9, 'start'], Capella: [-9, 5, 'end'], Vega: [8, -8, 'start'], Sirius: [-9, 14, 'end'], Castor: [10, 8, 'start'], Tabit: [-9, 12, 'end'], Procyon: [-9, 0, 'end'] };
-  const lab = (n, T, L, c, z) => { const [dx, dy, a] = SIDE[n] || [9, 5, 'start']; return txt(hx(T) + dx, hy(L) + dy, n, a, c, z); };
   const near4 = () => TEAMS[S.team].every((n) => S.put[n]);
   function draw() {
     const g = []; for (const T of [30000, 20000, 10000, 7000, 5000, 4000, 3000]) g.push(el('line', { x1: hx(T), x2: hx(T), y1: BY[0], y2: BY[1], stroke: '#262d40' }), txt(hx(T), 443, T.toLocaleString('en-US')));
     for (const [L, t] of [[1e6, '1,000,000'], [1e4, '10,000'], [100, '100'], [1, '1 (Sun)'], [0.01, '0.01'], [0.0001, '0.0001']]) g.push(el('line', { x1: BX[0], x2: BX[1], y1: hy(L), y2: hy(L), stroke: '#262d40' }), txt(BX[0] - 7, hy(L) + 5, t, 'end'));
     g.push(txt(360, 468, 'surface temperature (K): hot on the left'), el('g', { transform: 'rotate(-90 12 220)' }, txt(12, 224, 'luminosity (Suns)')));
     g.push(el('circle', { cx: hx(5800), cy: hy(1), r: 7, fill: '#ffd84d' }), txt(hx(5800) + 11, hy(1) + 16, 'Sun', 'start', '#ffd84d'));
-    if (S.all && near4()) for (const [n, [T, L]] of Object.entries(STAR)) if (!TEAMS[S.team].includes(n)) g.push(el('circle', { cx: hx(T), cy: hy(L), r: 5, fill: '#8fb2e8' }), lab(n, T, L, '#8fb2e8', 12));
-    for (const n of TEAMS[S.team]) if (S.put[n] && n !== cur) { const [T, L] = S.put[n]; g.push(el('circle', { cx: hx(T), cy: hy(L), r: 6, fill: '#ff9d5c' }), lab(n, T, L, '#ffc49a', 13)); }
+    const mine = TEAMS[S.team].filter((n) => S.put[n] && n !== cur).map((n) => ({ name: n, at: S.put[n], size: 13, r: 6, dot: '#ff9d5c', c: '#ffc49a' }));
+    const show = [...mine, ...(S.all && near4() ? Object.entries(STAR).filter(([n]) => !TEAMS[S.team].includes(n)).map(([name, at]) => ({ name, at, size: 12, r: 5, dot: '#8fb2e8', c: '#8fb2e8' })) : [])].map((s) => ({ ...s, x: hx(s.at[0]), y: hy(s.at[1]), first: SIDE[s.name] }));
+    const sun = [hx(5800), hy(1)], place = namePlaces(show, [...show.map((s) => [s.x, s.y, s.r]), [...sun, 7]], [[sun[0] + 11, sun[0] + 36, sun[1] + 5, sun[1] + 19]], [BX[0], BX[1], BY[0], BY[1]]);
+    show.forEach((s, k) => { const [dx, dy, a] = place[k].at; if (Math.abs(dy) > 21) g.push(el('line', { x1: s.x, y1: s.y, x2: s.x + dx, y2: s.y + dy - (dy > 0 ? 10 : -2), stroke: s.dot, opacity: 0.6 })); g.push(el('circle', { cx: s.x, cy: s.y, r: s.r, fill: s.dot }), txt(s.x + dx, s.y + dy, s.name, a, s.c, s.size)); });
     if (cur) g.push(el('path', { d: `M${pos[0]} ${pos[1]}V${BY[1]}M${pos[0]} ${pos[1]}H${BX[0]}`, stroke: '#fff', 'stroke-dasharray': '3 5', opacity: 0.6 }), el('circle', { cx: pos[0], cy: pos[1], r: 9, fill: '#ff9d5c', stroke: '#fff', 'stroke-width': 2 }));
     svg.replaceChildren(...g);
     stars.replaceChildren(...TEAMS[S.team].map((n) => h('button', { type: 'button', class: 's2f-btn', 'aria-pressed': String(n === cur), style: n === cur ? 'background:#ff9d5c;color:#10131c' : '', onclick: () => { cur = n; pos = S.put[n] ? [hx(S.put[n][0]), hy(S.put[n][1])] : [360, 220]; draw(); } }, (S.put[n] ? '✓ ' : '') + n)));
@@ -157,7 +170,7 @@ async function supernovae(fig) {
     for (const [d, m] of SN[k].days) g.push(el('circle', { cx: nx(d).toFixed(1), cy: ny(m).toFixed(1), r: 4, fill: '#ffd27a' }));
     const P = SN[0].days.map(([d, m]) => [nx(d + dd), ny(m + dm)]); g.push(el('polyline', { points: P.map((q) => q.map((v) => v.toFixed(1)).join()).join(' '), fill: 'none', stroke: '#7be0a0', 'stroke-width': 2 }), ...P.map((q) => el('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 3.5, fill: '#10131c', stroke: '#7be0a0', 'stroke-width': 2 })));
     svg.replaceChildren(...g); btn.forEach((q, i) => { q.style.background = i === k - 1 ? '#1a5fb4' : ''; q.style.color = i === k - 1 ? '#fff' : ''; q.setAttribute('aria-pressed', i === k - 1); });
-    out.replaceChildren('Yellow: ', h('b', {}, SN[k].name), '. Green: SN 2003du, moved ', h('b', {}, `${Math.abs(dm).toFixed(2)} magnitudes ${dm < 0 ? 'up' : 'down'}`), `, and ${Math.abs(dd).toFixed(0)} days to the ${dd < 0 ? 'left' : 'right'}.`);
+    out.replaceChildren('Yellow: ', h('b', {}, SN[k].name), '. Green: SN 2003du, moved ', h('b', {}, `${Math.abs(dm).toFixed(2)} magnitudes ${dm < 0 ? 'up' : 'down'}`), `, and ${Math.abs(dd).toFixed(0)} ${Math.abs(dd).toFixed(0) === '1' ? 'day' : 'days'} to the ${dd < 0 ? 'left' : 'right'}.`);
   }
   const move = (a, b) => { dd = Math.max(-15, Math.min(25, a)); dm = Math.max(-1, Math.min(6, b)); draw(); };
   svg.addEventListener('pointerdown', (ev) => { from = [ev.clientX, ev.clientY, dd, dm]; svg.setPointerCapture(ev.pointerId); });

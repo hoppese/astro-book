@@ -17,7 +17,7 @@ other draft pages. To publish it as the current course: DRAFT = '' and new INDEX
 """
 import glob, importlib, os, re, shutil, sys
 import common as S
-import schedule_s2
+import schedule_s2, book_s2
 
 CALENDAR = 's2-draft.html'
 NAMES = dict(SID='s2', COURSE=schedule_s2.TUTH['course'], COURSE_NAME=schedule_s2.TUTH['course_name'], PROJ_PREFIX='s2-',
@@ -29,7 +29,11 @@ NAMES = dict(SID='s2', COURSE=schedule_s2.TUTH['course'], COURSE_NAME=schedule_s
 # Units 6 and 7: site.css has colors for five units, all that semester 1 needs. Blue-green for 6, wine red for 7, light and dark.
 DARK = '--u5:#7fd0d8;--u5bg:#0c2428;--u6:#ee9fc4;--u6bg:#2c1222'
 UNIT_COLORS = ('<style>:root{--u5:#1d6a73;--u5bg:#e9f4f5;--u6:#8e2f5f;--u6bg:#faedf3}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){' + DARK + '}}'
-               ':root[data-theme="dark"]{' + DARK + '}.u5{--u:var(--u5);--ubg:var(--u5bg)}.u6{--u:var(--u6);--ubg:var(--u6bg)}</style>')
+               ':root[data-theme="dark"]{' + DARK + '}.u5{--u:var(--u5);--ubg:var(--u5bg)}.u6{--u:var(--u6);--ubg:var(--u6bg)}'
+               # a step's button names stay in their sentence (guide.css puts a leading <b> on its own line); a "What did you see?" card keeps the left edge of the others
+               'ol.steps>li>b:first-child{display:inline;margin:0}ol li.rc-li{margin-left:0}'
+               # a phone: the links at the end of a page stand clear of the round calculator button, wherever one has scrolled to
+               '@media(max-width:640px){.pc-has .bnav,.pc-has .daynav{padding-right:62px;flex-wrap:wrap}}</style>')
 MODS = ('bridge_build', 'course_build', 'plan_build')
 
 def modules():
@@ -70,7 +74,6 @@ OWN = {
   'href="/astro-labs/planetarium/guide/skynet-alpha-cen.html"': 'href="../activity/s2-alpha-cen.html"',
   'href="/astro-labs/planetarium/guide/parallax.html"': 'href="../activity/s2-parallax-outdoors.html"',
   'In the planetarium and in archive telescope images, a nearby star': 'In three pictures made for the activity from real star positions, a nearby star',
-  'You will weigh it in class. Nearly every': 'You will weigh it in class 24, from the orbit of one star. Nearly every',
   '>Milky Way</span>’s own rotation, and weigh it and Andromeda, with a radio telescope in the projects.': '>Milky Way</span>’s own rotation in class 25, in radio signals that a program drew at speeds astronomers have measured, and weigh it.',
   '<li><a href="/astro-labs/planetarium/guide/skynet-milky-way-rotation.html">The Milky Way’s rotation, from your own radio spectra</a></li>': '<li><a href="../activity/s2-galaxy.html">Two galaxies: M83, and our own (its radio signals are drawn by a program, at measured speeds)</a></li>',
   '<li><a href="/astro-labs/planetarium/guide/skynet-spiral-galaxies.html">Your spiral galaxies: how big, and what color where?</a></li>': '',
@@ -105,6 +108,7 @@ def book_copy():
                 t = once(r'<p class="sketch-note">This chapter belongs to the second semester.*?</p>', f'<h3>Classes</h3><ul class="bk-days">{li}</ul>', t, f)
         for k, new in OWN.items():
             if k in t: seen[k] += 1; t = t.replace(k, new)
+        if sem.get(cid) == 's2': t = book_s2.chapter(cid, t)      # level, promises and "Memorize me" of this course
         open(os.path.join(out, f), 'w', encoding='utf8').write(t); n += 1
     assert all(seen.values()), ('book_copy: words of the book that are no longer there', seen)
     shutil.copyfile(os.path.join(src, 'search.json'), os.path.join(out, 'search.json'))
