@@ -1,16 +1,16 @@
 """Still figures of the chapter 'Newton's gravity and orbits' (tools/guide/book/gravity.html). Run by the build.
-cannonball: Newton's mountain. Balls fired sideways from the top at four speeds: two fall back to the ground, one falls all
-            the way round (an orbit), one escapes. The paths are real Kepler paths (ellipses and a hyperbola) for the drawn
-            sizes; the mountain is drawn far too tall (said in the note)."""
+mountain: Newton's mountain. Balls thrown sideways from the top at four speeds: two fall back to the ground, one falls all
+          the way round (an orbit), one escapes. The paths are real Kepler paths (ellipses and a hyperbola) for the drawn
+          sizes; the mountain is drawn far too tall (said in the note)."""
 import math
 from bookfig import Figs, B
 
 F = Figs('gravity')
 f = B.f
 
-# ---------------------------------------------------------------- Newton's cannonball
+# ---------------------------------------------------------------- Newton's mountain
 W, H = 600, 440
-k = F.kit('cannonball')
+k = F.kit('mountain')
 cx, cy, R, r0 = 310, 250, 118, 152            # the Earth's center and radius; the mountain top's distance from the center
 
 
@@ -21,7 +21,7 @@ def P(r, phi):
 
 
 def path(q2, stop):
-    """The path of a ball fired sideways (to the right) from the mountain top at q2 = (speed / circular speed) squared.
+    """The path of a ball thrown sideways (to the right) from the mountain top at q2 = (speed / circular speed) squared.
     q2 < 1: an ellipse with its far point at the top; q2 > 1: periapsis at the top. stop(r, x, y) ends it."""
     pts = []
     for i in range(0, 3600):
@@ -60,7 +60,7 @@ s = [k.earth(cx, cy, R, lat=25, lon=-20),
      k.path(d(E), 'ink', end=(*E[-1], end_angle(E))),
      f'<circle cx="{cx}" cy="{f(cy - r0)}" r="4" fill="#2a323d" style="fill:var(--f-ink,#2a323d)"/>',
      k.arrow(cx + 6, cy - r0 - 16, cx + 52, cy - r0 - 16, 'key'),
-     k.label(cx - 8, cy - r0 - 11, 'fired sideways', size='md', weight=400, anchor='end')]
+     k.label(cx + 60, cy - r0 - 11, 'thrown sideways', size='md', weight=400)]
 # number tags at the end of each path, and a key in the empty top-left corner
 ax, ay = A[-1]; bx, by = Bp[-1]; ex, ey = E[-1]
 def tag(x, y, n): return k.label(x, y, n, size=16, anchor='middle', weight=700)
@@ -71,8 +71,8 @@ for i, (n, t) in enumerate([('1', 'slow: lands nearby'), ('2', 'faster: lands fa
     if n: s.append(tag(17, y, n))
     s.append(k.label(30, y, t, size=15.5, weight=400, color='ink'))
 s.append(k.note(W, H, 'the mountain is drawn hundreds of times too tall · not to scale'))
-F.save('cannonball', k, W, H, 'Newton’s cannonball',
-       'The Earth with a very tall mountain on top. A cannon on the summit fires balls sideways at four speeds. Ball 1, slow, '
+F.save('mountain', k, W, H, 'Newton’s mountain',
+       'The Earth with a very tall mountain on top. Balls are thrown sideways from the summit at four speeds. Ball 1, slow, '
        'curves down and lands nearby. Ball 2, faster, lands farther round the Earth. Ball 3, fast enough, falls toward the Earth '
        'all the time but the ground curves away beneath it just as fast, so it goes all the way round and comes back to the '
        'mountain: an orbit. Ball 4, faster still, curves a little and escapes into space. The mountain is drawn far too tall.', s)
