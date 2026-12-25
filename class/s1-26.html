@@ -1,9 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Class 26: Noon project wrap-up: tilt and latitude; Observing project: work time · PHYS 115</title><meta name="description" content="Thursday, April 29: Noon project wrap-up: tilt and latitude; Observing project: work time."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../guide.css?v=dbeb8c86"><link rel="stylesheet" href="../site.css?v=931a62a2"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Class 26: Noon project wrap-up: tilt and latitude; Observing project: work time · PHYS 115</title><meta name="description" content="Thursday, April 29: Noon project wrap-up: tilt and latitude; Observing project: work time."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../guide.css?v=26ca3648"><link rel="stylesheet" href="../site.css?v=0708aa09"><style>
 .term { cursor: help; border-bottom: 1.5px dotted var(--link, #2a5db0); }
 .term:hover, .term[aria-expanded="true"] { color: var(--link, #2a5db0); } .term:focus-visible { outline: 2px solid var(--link, #2a5db0); outline-offset: 2px; }
 b > .term { font-weight: 700; }
 .term-pop { position: absolute; z-index: 50; width: min(320px, calc(100vw - 16px)); box-sizing: border-box; padding: 10px 13px; font-family: inherit; font-size: 15px; line-height: 1.45; font-weight: 400; color: var(--ink, #222); background: var(--paper, #fff); border: 1px solid var(--link, #2a5db0); border-radius: 10px; box-shadow: 0 6px 22px rgba(0,0,0,.18); }
 .term-pop b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--link, #2a5db0); margin-bottom: 3px; }
+.term-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media print { .term { border-bottom: 0; } }
 </style></head><body class="classpage u4"><nav class="band topnav" aria-label="Course"><div class="in"><a class="brand" href="../">PHYS 115</a><span class="sp"></span><a href="../" aria-current="page">Calendar</a><a href="../bridge/index.html">Bridges</a><a href="../project/index.html">Projects</a><a href="../book/index.html">Book</a><a href="../sprints/index.html">Sprints</a><a href="/astro-labs/planetarium/">Planetarium</a></div></nav><div class="wrap one"><header class="lab"><div class="eyebrow">Class 26 of 28 · Thursday, April 29 · 2:30 to 3:50 p.m.</div><h1>Noon project wrap-up: tilt and latitude; Observing project: work time</h1><p class="unitline"><span class="unit-dot"></span>The solar system and the observing project</p></header><main><div class="sec" id="before"><h2>Before class</h2><ul class="plain"><li><a href="../bridge/s1-25.html">Bridge 25</a> is due at the start of class.</li><li><b>Bring:</b> A laptop or tablet, if you have one.</li></ul></div><div class="part proj" id="project"><p class="part-k"><span class="part-n">All class</span><b>Project time</b><span>the whole class</span></p><ol class="blocks"><li class="blk k-act"><span class="blk-k">Activity</span><b>Noon project wrap-up: tilt and <span class="term" role="button" tabindex="0" data-term="latitude" data-def="How far north or south of the equator you are, as an angle: 0° at the equator, 90° N at the North Pole, 90° S at the South Pole. Richmond is at about 40° N." aria-expanded="false">latitude</span></b><a class="pchip p3 day" href="../project/noon.html">Noon project · Wrap up →</a></li><li class="blk k-act"><span class="blk-k">Activity</span><b>Observing project: work time</b><span class="blk-n">Put the presentation together</span><a class="pchip p7 scope" href="../project/observing.html">Observing project · Work time →</a></li></ol><h3>Project guides</h3><ul class="links"><li><a href="/astro-labs/planetarium/guide/day-sun-climb.html">The noon project, part 2: the Sun’s climb and the tilt of the Earth</a></li><li><a href="/astro-labs/planetarium/guide/day-latitude.html">The noon project, part 3: your latitude two ways</a></li><li><a href="/astro-labs/planetarium/guide/day-noon.html">The noon project, part 1: local noon and true north</a></li><li><a href="/astro-labs/planetarium/guide/skynet-observing-project.html">The observing project</a></li></ul></div><section class="morelinks empty" id="more">
   <h2>More for this class</h2>
@@ -11,26 +12,37 @@ b > .term { font-weight: 700; }
 </section>
 <div class="sec" id="after"><h2>After class</h2><ul class="plain"><li><a href="../bridge/s1-26.html">Bridge 26</a>, due at the start of class 27 (Tuesday, May 4).</li></ul></div><p class="daynav"><a href="s1-25.html">‹ Class 25</a><a href="../index.html#c26">Calendar</a><a href="s1-27.html">Class 27 ›</a></p></main></div><script>
 // A glossary word: a click shows its definition in a small card under the word; a click anywhere else, or Esc, closes it.
+// Esc puts the keyboard back on the word.
 (function () {
-  var pop = null, from = null;
-  function close() { if (pop) { pop.remove(); pop = null; from.setAttribute('aria-expanded', 'false'); from = null; } }
+  var pop = null, from = null, timer = 0;
+  // the definition is also spoken: a hidden live line, on the page from the start, gets the words
+  function line(root) {
+    var r = root.querySelector(':scope > .term-say');
+    if (!r) { r = document.createElement('div'); r.className = 'term-say'; r.setAttribute('role', 'status'); root.appendChild(r); }
+    return r;
+  }
+  function say(root, words) { var r = line(root); clearTimeout(timer); r.textContent = ''; timer = setTimeout(function () { r.textContent = words; }, 60); }
+  function hush() { clearTimeout(timer); document.querySelectorAll('.term-say').forEach(function (r) { r.textContent = ''; }); }
+  line(document.body);
+  function close() { if (pop) { pop.remove(); pop = null; from.setAttribute('aria-expanded', 'false'); from.removeAttribute('aria-controls'); from = null; hush(); } }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('.term');
     if (!t) { if (!e.target.closest('.term-pop')) close(); return; }
     e.preventDefault();
     var same = t === from; close(); if (same) return;
     from = t; t.setAttribute('aria-expanded', 'true');
-    pop = document.createElement('div'); pop.className = 'term-pop'; pop.setAttribute('role', 'note');
+    pop = document.createElement('div'); pop.className = 'term-pop'; pop.id = 'term-pop'; pop.setAttribute('role', 'note'); t.setAttribute('aria-controls', 'term-pop');
     var b = document.createElement('b'); b.textContent = t.dataset.term; pop.appendChild(b);
     pop.appendChild(document.createTextNode(t.dataset.def));
     document.body.appendChild(pop);
+    say(document.body, t.dataset.term + ': ' + t.dataset.def);
     var r = t.getBoundingClientRect(), w = pop.offsetWidth, vw = document.documentElement.clientWidth;
     var x = Math.max(8, Math.min(r.left, vw - w - 8)), y = r.bottom + 6;
     if (y + pop.offsetHeight > window.innerHeight - 8 && r.top > pop.offsetHeight + 14) y = r.top - pop.offsetHeight - 6;
     pop.style.left = (x + window.scrollX) + 'px'; pop.style.top = (y + window.scrollY) + 'px';
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape') { if (pop) { var back = from; e.preventDefault(); close(); back.focus({ preventScroll: true }); } }
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('term')) { e.preventDefault(); e.target.click(); }
   });
 })();

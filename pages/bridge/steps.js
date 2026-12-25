@@ -124,7 +124,7 @@
       solvers.set(id, solve);
       opts.forEach((b, k) => b.addEventListener('click', () => {
         if (done || b.disabled) return;
-        if (k === ok) { solve('student'); paint(); return; }
+        if (k === ok) { const had = doc.activeElement === b; solve('student'); paint(); if (had) { fb.setAttribute('tabindex', '-1'); fb.focus({ preventScroll: true }); } return; }   // (the button is gray now: the keyboard goes on from what it says)
         b.classList.add('rc-no'); b.disabled = true; b.setAttribute('aria-pressed', 'false');
         fb.className = 'rc-fb bad';
         fb.innerHTML = '<b>Not quite.</b> ' + (why(k) || (tryit ? 'Look again, then pick another.' : 'Read the sentence again, then pick another.'));
@@ -215,10 +215,11 @@
       cur = k;
       steps.forEach((st, i) => st.classList.toggle('st-cur', i === k));
       paint();
+      // (named before it takes the focus, so the new step's name is what a screen reader says)
+      steps[k].setAttribute('role', 'group'); steps[k].setAttribute('aria-label', `Step ${k + 1} of ${S}: ${title(k)}`);
       if (!focus) return;
       nav.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
       try { steps[k].focus({ preventScroll: true }); } catch (e) { /* old browser */ }
-      steps[k].setAttribute('aria-label', `Step ${k + 1} of ${S}: ${title(k)}`);
     }
     doc.body.classList.add('st-on');
     // a link to a place on the page (#ahead, #st-3, a term) opens its step if that step is open already; if not, a line

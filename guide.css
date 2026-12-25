@@ -1,7 +1,7 @@
 /* guide/guide.css: the lab guides (one page per planetarium lab). Light for reading and printing; dark when the computer asks for it.
    Type and accent follow the planetarium (Source Sans 3, Source Serif 4, JetBrains Mono, the gold of its buttons). */
 :root {
-  --bg: #f7f5f0; --paper: #fffdf8; --ink: #1d232b; --muted: #5d6874; --rule: #e2ddd2; --accent: #9a6b1c; --accent-soft: #f3e6cc;
+  --bg: #f7f5f0; --paper: #fffdf8; --ink: #1d232b; --muted: #5d6874; --rule: #e2ddd2; --accent: #80570f; --accent-soft: #f3e6cc;
   --sky: #0b1422; --link: #1f5fa8; --note: #eef3f9; --note-line: #c9d8ea; --warn: #fbf0e6; --warn-line: #ecc9a3;
   /* figures */
   --f-ink: #2a323d; --f-muted: #66717d; --f-sun: #f4c64e; --f-sun-line: #d89b18; --f-earth: #3f78c4; --f-moon: #d9d4c8; --f-moon-line: #8e8778;
@@ -395,7 +395,7 @@ details.instr ul { padding-left: 20px; margin: 8px 0 4px; }
    lose their labels). The same tokens as :root above, with the selectors of the dark theme so they win. */
 @media print {
   :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
-    --bg: #f7f5f0; --paper: #fffdf8; --ink: #1d232b; --muted: #5d6874; --rule: #e2ddd2; --accent: #9a6b1c; --accent-soft: #f3e6cc;
+    --bg: #f7f5f0; --paper: #fffdf8; --ink: #1d232b; --muted: #5d6874; --rule: #e2ddd2; --accent: #80570f; --accent-soft: #f3e6cc;
     --sky: #0b1422; --link: #1f5fa8; --note: #eef3f9; --note-line: #c9d8ea; --warn: #fbf0e6; --warn-line: #ecc9a3;
     /* figures */
     --f-ink: #2a323d; --f-muted: #66717d; --f-sun: #f4c64e; --f-sun-line: #d89b18; --f-earth: #3f78c4; --f-moon: #d9d4c8; --f-moon-line: #8e8778;

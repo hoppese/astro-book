@@ -12,7 +12,7 @@ from book_data import SIMS
 import common as S
 
 OPENSTAX = 'https://openstax.org/books/astronomy-2e/pages/1-introduction'
-MATHJAX = ('<script>window.MathJax={tex:{inlineMath:[[\'\\\\(\',\'\\\\)\']]}};</script>'
+MATHJAX = ('<script>window.MathJax={tex:{inlineMath:[[\'\\\\(\',\'\\\\)\']]},options:{menuOptions:{settings:{inTabOrder:false}}}};</script>'
            '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>')      # equations written as LaTeX: \\( ... \\) in a line, \\[ ... \\] on their own
 esc = html.escape
 _TOC = None

@@ -138,6 +138,7 @@ function mount(fig) {
       const p = stacked && spec.panes[i];
       for (const h of sv.querySelectorAll('[data-h]')) {
         h.setAttribute('class', (h.getAttribute('class') || '') + ' ix-h');
+        h.setAttribute('role', 'application');   // (a screen reader hands the arrow keys to the picture)
         h.setAttribute('aria-label', h.dataset.label || 'drag me; arrow keys move it');
         let shows = true;
         if (p) { const b = h.getBBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; shows = x >= p[0] && x <= p[0] + p[2] && y >= p[1] && y <= p[1] + p[3]; }
