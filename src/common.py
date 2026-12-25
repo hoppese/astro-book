@@ -72,7 +72,7 @@ def fix_links(body):
 # ------------------------------------------------------------------ the page head and the top bar
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">')
-MATHJAX = ('<script>window.MathJax={tex:{inlineMath:[[\'\\\\(\',\'\\\\)\']]},options:{menuOptions:{settings:{inTabOrder:false}}}};</script>'
+MATHJAX = ('<script>window.MathJax={tex:{inlineMath:[[\'\\\\(\',\'\\\\)\']]},options:{menuOptions:{settings:{inTabOrder:false}}},startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){if(!window.ResizeObserver)return;var o=new ResizeObserver(function(l){l.forEach(function(e){var c=e.target;if(c.scrollWidth>c.clientWidth+1)c.setAttribute(\'tabindex\',\'0\');else c.removeAttribute(\'tabindex\')})});document.querySelectorAll(\'mjx-container[display="true"],mjx-container.m-wide\').forEach(function(c){o.observe(c)})})}}};</script>'
            '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>')
 
 def ver(rel):

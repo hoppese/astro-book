@@ -49,7 +49,7 @@ header.lab { grid-column: 1 / -1; padding: 40px 0 8px; max-width: 760px; }
 .eyebrow { font: 600 12.5px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 h1 { font: 600 clamp(28px, 4.2vw, 40px)/1.15 var(--serif); margin: 8px 0 10px; text-wrap: balance; }
 .who { color: var(--muted); margin: 0 0 18px; }
-.go { display: inline-flex; gap: 8px; align-items: center; background: var(--accent); color: #1a1408; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 8px; }
+.go { display: inline-flex; gap: 8px; align-items: center; background: var(--accent); color: var(--paper); font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 8px; }
 .go:hover { filter: brightness(1.06); }
 .lost { color: var(--muted); font-size: 14.5px; margin: 8px 0 0; }
 .lede { font-size: 19px; max-width: 68ch; }
@@ -409,6 +409,8 @@ details.instr ul { padding-left: 20px; margin: 8px 0 4px; }
 
 /* A formula wider than the screen scrolls inside its own box; the page never scrolls sideways. */
 mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+/* (the copy for screen readers must not make the box wider than its formula; a formula that does scroll is a stop for the Tab key: see build) */
+body mjx-container mjx-assistive-mml { width: 1px !important; }
 ul.knowlist > li { min-width: 0; }
 main li { min-width: 0; }
 

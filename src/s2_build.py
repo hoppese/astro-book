@@ -114,7 +114,7 @@ def book_copy():
     shutil.copyfile(os.path.join(src, 'search.json'), os.path.join(out, 'search.json'))
     return n
 
-FILL = ('<style>.menu{border-collapse:collapse;width:100%}.menu th,.menu td{text-align:left;border-bottom:1px solid #d9d4c6;padding:7px 12px}.menu th[colspan]{padding-top:18px}.menu-m{font-weight:400}@media(max-width:640px){.menu th,.menu td{padding:6px 5px;font-size:15px}}.fill{border-collapse:collapse;margin:14px 0}.fill th,.fill td{border:1px solid #c9c4b6;padding:6px 14px;text-align:left}.fill td{background:#fff}@media(max-width:640px){.fill{display:block;overflow-x:auto;max-width:100%}.fill th,.fill td{padding:6px 9px}}.digd{margin:14px 0}.digd summary{cursor:pointer;font-weight:600}</style>')
+FILL = ('<style>.menu{border-collapse:collapse;width:100%}.menu th,.menu td{text-align:left;border-bottom:1px solid #d9d4c6;padding:7px 12px}.menu th[colspan]{padding-top:18px}.menu-m{font-weight:400}@media(max-width:640px){.menu th,.menu td{padding:6px 5px;font-size:15px}}.fill{border-collapse:collapse;margin:14px 0}.fill th,.fill td{border:1px solid #c9c4b6;padding:6px 14px;text-align:left}.fill td{background:var(--paper,#fff)}@media(max-width:640px){.fill{display:block;overflow-x:auto;max-width:100%}.fill th,.fill td{padding:6px 9px}}.digd{margin:14px 0}.digd summary{cursor:pointer;font-weight:600}</style>')
 
 def activities():
     """pages/activity/s2-<id>.html -> activity/s2-<id>.html: this semester's own student guides (the planetarium activities'
