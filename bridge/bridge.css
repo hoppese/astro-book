@@ -229,3 +229,19 @@ table.mini { border-collapse: collapse; margin: 8px 0 2px; font-size: 0.95em; }
 table.mini th { text-align: left; font-weight: 600; padding: 3px 10px 3px 0; }
 table.mini td { text-align: right; padding: 3px 8px; border-left: 1px solid rgba(128,128,128,0.3); font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) { table.mini { font-size: 0.85em; } table.mini td { padding: 3px 5px; } }
+
+/* The calculator button has a bar of its own along the bottom where there is no side margin for it (a phone, a tablet), so it
+   never lies over a sim's sliders and numbers. (calc.css puts it at the bottom right.) */
+@media (max-width: 1179px) {
+  body.bridge.pc-has { padding-bottom: 58px; }
+  body.bridge.pc-has::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 46px; z-index: 29; background: var(--bg); border-top: 1px solid var(--rule); pointer-events: none; }
+  body.bridge .pc-btn { right: 8px; bottom: 4px; width: 38px; height: 38px; box-shadow: none; }
+  html:has(body.bridge.pc-has) { scroll-padding-bottom: 58px; }
+  body.bridge.pc-open { padding-bottom: 430px; }
+}
+@media (max-width: 560px) { body.bridge.pc-open { padding-bottom: 62vh; } }
+@media print { body.bridge.pc-has::after { display: none; } }
+/* A formula too wide for a phone (bridge_build.py fitMaths): it scrolls in its own box, the page does not. */
+.bridge mjx-container.m-wide { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 3px 0 7px; margin: 4px 0; }
+.bridge mjx-container mjx-assistive-mml { width: 1px !important; }
+.m-cue { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--accent); text-align: right; }

@@ -227,6 +227,26 @@ if ('IntersectionObserver' in window) {
   }), { rootMargin: '500px 0px' });
   document.querySelectorAll('figure.card.simf').forEach((f) => io.observe(f));
 }
+// a formula wider than the text (a phone) is set a little smaller, down to 80%; if it is still too wide it scrolls in a box
+// of its own, and says so, so the page itself never slides sideways. Measured again when a step opens or the phone turns.
+function fitMaths() {
+  document.querySelectorAll('main mjx-container').forEach((c) => {
+    let p = c.parentElement; while (p && getComputedStyle(p).display === 'inline') p = p.parentElement;
+    const cs = p && getComputedStyle(p), room = p ? p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) : 0, m = c.querySelector('mjx-math');
+    if (!m || room <= 0) return;      // in a step that is not open
+    const own = c.dataset.pct || (c.dataset.pct = parseFloat(c.style.fontSize) || 100), width = () => m.getBoundingClientRect().width;
+    c.style.fontSize = own + '%';
+    if (width() > room + 0.5) c.style.fontSize = Math.round(own * Math.max(0.8, room / width() * 0.99)) + '%';
+    const wide = width() > room + 0.5, cue = c.nextElementSibling && c.nextElementSibling.classList.contains('m-cue') ? c.nextElementSibling : null;
+    c.classList.toggle('m-wide', wide);
+    if (wide && !cue) { const s = document.createElement('span'); s.className = 'm-cue'; s.setAttribute('aria-hidden', 'true'); s.textContent = 'swipe the formula for the rest ↔'; c.after(s); }
+    else if (!wide && cue) cue.remove();
+  });
+}
+addEventListener('load', () => {
+  const ready = window.MathJax && MathJax.startup && MathJax.startup.promise; if (!ready) return;
+  ready.then(() => { let t = 0; fitMaths(); try { new ResizeObserver(() => { clearTimeout(t); t = setTimeout(fitMaths, 60); }).observe(document.querySelector('main')); } catch (e) {} });
+});
 </script>'''
 
 SPRINT_JS = r'''<script>

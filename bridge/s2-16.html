@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bridge 16 · Astronomy 2</title><meta name="description" content="After Weighing the stars: binaries; Weighing a double star, before How stars are born and live; A cloud where stars are born."><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../guide.css?v=dbeb8c86"><link rel="stylesheet" href="../bridge/bridge.css?v=d558b063"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script><link rel="stylesheet" href="../calc.css?v=ff194079"><script defer src="../calc.js?v=4d0e709f" data-mount></script><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bridge 16 · Astronomy 2</title><meta name="description" content="After Weighing the stars: binaries; Weighing a double star, before How stars are born and live; A cloud where stars are born."><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../guide.css?v=dbeb8c86"><link rel="stylesheet" href="../bridge/bridge.css?v=e6b9f4dd"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script><link rel="stylesheet" href="../calc.css?v=ff194079"><script defer src="../calc.js?v=ad69308f" data-mount></script><style>
 .term { cursor: help; border-bottom: 1.5px dotted var(--link, #2a5db0); }
 .term:hover, .term[aria-expanded="true"] { color: var(--link, #2a5db0); } .term:focus-visible { outline: 2px solid var(--link, #2a5db0); outline-offset: 2px; }
 b > .term { font-weight: 700; }
@@ -107,6 +107,26 @@ if ('IntersectionObserver' in window) {
   }), { rootMargin: '500px 0px' });
   document.querySelectorAll('figure.card.simf').forEach((f) => io.observe(f));
 }
+// a formula wider than the text (a phone) is set a little smaller, down to 80%; if it is still too wide it scrolls in a box
+// of its own, and says so, so the page itself never slides sideways. Measured again when a step opens or the phone turns.
+function fitMaths() {
+  document.querySelectorAll('main mjx-container').forEach((c) => {
+    let p = c.parentElement; while (p && getComputedStyle(p).display === 'inline') p = p.parentElement;
+    const cs = p && getComputedStyle(p), room = p ? p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) : 0, m = c.querySelector('mjx-math');
+    if (!m || room <= 0) return;      // in a step that is not open
+    const own = c.dataset.pct || (c.dataset.pct = parseFloat(c.style.fontSize) || 100), width = () => m.getBoundingClientRect().width;
+    c.style.fontSize = own + '%';
+    if (width() > room + 0.5) c.style.fontSize = Math.round(own * Math.max(0.8, room / width() * 0.99)) + '%';
+    const wide = width() > room + 0.5, cue = c.nextElementSibling && c.nextElementSibling.classList.contains('m-cue') ? c.nextElementSibling : null;
+    c.classList.toggle('m-wide', wide);
+    if (wide && !cue) { const s = document.createElement('span'); s.className = 'm-cue'; s.setAttribute('aria-hidden', 'true'); s.textContent = 'swipe the formula for the rest ↔'; c.after(s); }
+    else if (!wide && cue) cue.remove();
+  });
+}
+addEventListener('load', () => {
+  const ready = window.MathJax && MathJax.startup && MathJax.startup.promise; if (!ready) return;
+  ready.then(() => { let t = 0; fitMaths(); try { new ResizeObserver(() => { clearTimeout(t); t = setTimeout(fitMaths, 60); }).observe(document.querySelector('main')); } catch (e) {} });
+});
 </script><script>
 (function () {
   var B = "https://board.sethhopper.com", PLAY = {"scaling": "https://hoppese.github.io/Intro-physics-sims/drills/scaling/?course=astro", "graphs": "https://hoppese.github.io/Intro-physics-sims/drills/graphs/?course=astro", "moonphases": "https://hoppese.github.io/Intro-physics-sims/drills/moonphases/?course=astro", "skymotion": "https://hoppese.github.io/Intro-physics-sims/drills/skymotion/?course=astro", "astroformulas": "https://hoppese.github.io/Intro-physics-sims/drills/astroformulas/?course=astro", "constellations": "https://hoppese.github.io/Intro-physics-sims/drills/constellations/?course=astro", "brightstars": "https://hoppese.github.io/Intro-physics-sims/drills/brightstars/?course=astro", "starhop": "https://hoppese.github.io/Intro-physics-sims/drills/starhop/?course=astro", "skyangles": "https://hoppese.github.io/Intro-physics-sims/drills/skyangles/?course=astro", "sunpath": "https://hoppese.github.io/Intro-physics-sims/drills/sunpath/?course=astro", "planets": "https://hoppese.github.io/Intro-physics-sims/drills/planets/?course=astro", "ladder": "https://hoppese.github.io/Intro-physics-sims/drills/ladder/?course=astro", "powersoften": "https://hoppese.github.io/Intro-physics-sims/drills/powersoften/?course=astro", "astroratios": "https://hoppese.github.io/Intro-physics-sims/drills/astroratios/?course=astro"}, COURSE = "astro";
