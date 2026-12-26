@@ -103,7 +103,7 @@ SEMESTERS = [
     ('A', 'Lab: The colors of the stars and their temperatures, in your own images', ['17.2'], [], ['star-colors', 'skynet-star-colors'], 'Telescope: measure the same stars through two filters; the planetarium lab is the practice run'),
     ('L', 'Spectroscopy: atoms and spectral lines', ['5.3-5.5'], ['Spectroscopy'], [], 'atomic-spectra sim'),
     ('L', 'The Doppler effect, and telescopes', ['5.6', '6.1-6.5'], ['Spectroscopy', 'FamousTelescopes'], [], 'Cut most of the telescopes lecture (Ideas.txt). The only telescopes day from Spring 2028: the old Quiz 1 day is gone'),
-    ('A', 'Lab: Star spectra: sorting the stars', ['17.3', '17.4'], [], ['star-spectra'], 'Telescope: teams request two open clusters and one globular through two filters (used in classes 19 and 27): M67 and M41 with the globular NGC 2808 from Chile, or M67 and M35 with M3 from North America; the darkest nights are around the new Moon of Feb 25'),
+    ('A', 'Lab: Star spectra: sorting the stars', ['17.3', '17.4'], [], ['star-spectra'], 'Telescope: teams request two open clusters and one globular through two filters (used in classes 19 and 27): M67 and M41 with the globular NGC 6397 from Chile, or M67 and M35 with M3 from North America; the darkest nights are around the new Moon of Feb 25'),
     ('L', 'The Sun’s surface', ['15.1-15.3'], ['SolarSurface'], [], 'No quiz: practice questions on light, blackbodies and spectra open the class'),
     ('L', 'Inside the Sun: pressure and balance', ['16.1-16.2'], ['SolarInterior', 'Gases'], [], ''),
     ('L', 'What powers the Sun: fusion and neutrinos', ['16.1', '16.3-16.4'], ['SolarInterior', 'Neutrinos'], [], ''),
