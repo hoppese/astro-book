@@ -262,6 +262,6 @@ def videos(body, cid, wanted):
         if vid != 'todo': return tags.video(vid, title)
         wanted.append(f'{cid}: {title}')
         return f'<p class="vid-soon">Video to come: {esc(re.sub(r"\s*[(]Seth.*?[)]$", "", title))}</p>'
-    return re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', one, body)
+    return re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', one, tags.on_youtube(body))
 
 def title_of(blocks): return '; '.join(b[1] for b in blocks if b[0] != 'flex')

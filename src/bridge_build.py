@@ -313,6 +313,7 @@ def build(here, moodle=None):
                           lambda m: '<div class="sim-pair">' + m.group(1) + '<div class="sim-steps"><b class="dig-k">Try this</b>' + m.group(2).replace('<ol class="steps">', '<ol>', 1) + '</div></div>', body, flags=re.S)
             body = re.sub(r'<!--OPENSTAX:([\d.]+)-->', lambda m: openstax(here, m.group(1)), body)
             body = re.sub(r'<!--BOOK:([\w-]+)-->', lambda m: book(m.group(1)), body)
+            body = tags.on_youtube(body)
             for vid, vt in re.findall(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', body):
                 if vid == 'todo': wanted.append(f'Bridge {k}: {vt}')
             body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: video_todo(m.group(2)) if m.group(1) == 'todo' else video(m.group(1), m.group(2)), body)

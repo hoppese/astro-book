@@ -59,6 +59,16 @@ def os_embed(here, sec, part, lead='Read it in the textbook', after='The full te
             f'Access for free at <a href="{OPENSTAX}" target="_blank" rel="noopener">openstax.org</a>. {after}</p>'
             '</div></details>')
 
+# the videos that are on YouTube: {"title": {"yt": id}}, written by the recording studio (intro-physics-ii/videos/studio), never by hand
+_V = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'videos.json')
+VIDEOS = json.load(open(_V, encoding='utf8')) if os.path.exists(_V) else {}
+def on_youtube(body):
+    """A video space still marked 'todo' whose title is in videos.json gets its YouTube id. The page's source stays as it is."""
+    def one(m):
+        t = re.sub(r'\s*[(]Seth[^)]*[)]\s*$', '', m.group(1)); v = (VIDEOS.get(html.unescape(t)) or {}).get('yt')
+        return f'<!--VIDEO:{v}|{t}-->' if v else m.group(0)
+    return re.sub(r'<!--VIDEO:todo\|([^>]*?)-->', one, body)
+
 def video(vid, title):
     return (f'<figure class="sim vid" data-video="{esc(vid)}"><div class="sim-head"><b>▶ {esc(title)}</b><span class="sp"></span>'
             f'<a href="https://www.youtube.com/watch?v={esc(vid)}" target="_blank" rel="noopener">YouTube ↗</a></div>'
