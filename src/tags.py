@@ -10,6 +10,7 @@ planetarium/tools/guide/tags.py (2026-12-15); sims are reached in astro-labs by 
 import html, json, os, re
 from book_data import SIMS
 import common as S
+import videospaces
 
 OPENSTAX = 'https://openstax.org/books/astronomy-2e/pages/1-introduction'
 MATHJAX = ('<script>window.MathJax={tex:{inlineMath:[[\'\\\\(\',\'\\\\)\']]},options:{menuOptions:{settings:{inTabOrder:false}}},startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){if(!window.ResizeObserver)return;var o=new ResizeObserver(function(l){l.forEach(function(e){var c=e.target;if(c.scrollWidth>c.clientWidth+1)c.setAttribute(\'tabindex\',\'0\');else c.removeAttribute(\'tabindex\')})});document.querySelectorAll(\'mjx-container[display="true"],mjx-container.m-wide\').forEach(function(c){o.observe(c)})})}}};</script>'
@@ -62,12 +63,22 @@ def os_embed(here, sec, part, lead='Read it in the textbook', after='The full te
 # the videos that are on YouTube: {"title": {"yt": id}}, written by the recording studio (intro-physics-ii/videos/studio), never by hand
 _V = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'videos.json')
 VIDEOS = json.load(open(_V, encoding='utf8')) if os.path.exists(_V) else {}
-def on_youtube(body):
-    """A video space still marked 'todo' whose title is in videos.json gets its YouTube id. The page's source stays as it is."""
-    def one(m):
-        t = re.sub(r'\s*[(]Seth[^)]*[)]\s*$', '', m.group(1)); v = (VIDEOS.get(html.unescape(t)) or {}).get('yt')
-        return f'<!--VIDEO:{v}|{t}-->' if v else m.group(0)
-    return re.sub(r'<!--VIDEO:todo\|([^>]*?)-->', one, body)
+SPACES = None
+def spaces():
+    """The lasting id of every video place (videospaces.py), and which have their video: read once a build, written again if a title was reworded."""
+    global SPACES
+    if SPACES is None:
+        SPACES = videospaces.Spaces(os.path.dirname(_V), 'a', write=True)
+        for t in SPACES.said: print('  video places: ' + t)
+    return SPACES
+def video_place(page, title, todo, card):
+    """A place marked 'todo': the page itself asks for its video when it opens (video-list.json, video-list.js), so publishing one needs no new page."""
+    t = videospaces.clean(title); old = (VIDEOS.get(t) or {}).get('yt'); v = spaces().video(page, title) or old and {'yt': old}
+    return videospaces.wrap(spaces().id(page, title), t, todo, lambda y: card(y, t), v and {'yt': v['yt']})
+def watch(o, up='../'):
+    """The script that asks, on a page that has such a place."""
+    from common import ver
+    return o.replace('</head>', f'<script defer src="{up}video-list.js?v={ver("video-list.js")}"></script></head>', 1) if 'class="vspace"' in o else o
 
 def video(vid, title):
     return (f'<figure class="sim vid" data-video="{esc(vid)}"><div class="sim-head"><b>▶ {esc(title)}</b><span class="sp"></span>'

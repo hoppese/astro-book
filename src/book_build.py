@@ -229,7 +229,7 @@ def build(here):
               f'<p class="lede">{esc(c["lede"])}</p>' + (f'<p class="bk-q"><b>The big question</b> {esc(q)}</p>' if q else '') + '</header>')
         o += '<nav class="toc" aria-label="On this page"><b>On this page</b><ol>' + ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc) + '</ol></nav>'
         o += f'<main>{body}<p class="daynav">{nav}</p></main></div>{js}</body></html>\n'
-        pages.append((c['id'] + '.html', S.glossary(o, 'book ' + c['id'])))
+        pages.append((c['id'] + '.html', S.glossary(tags.watch(o), 'book ' + c['id'])))
 
     for ch, (name, o) in zip(book.chs, pages):
         open(os.path.join(out, name), 'w', encoding='utf8').write(o.replace('</head>', FIND, 1).replace('<!--BF-->', book.bar(ch), 1))
@@ -261,7 +261,7 @@ def videos(body, cid, wanted):
         vid, title = m.group(1), m.group(2)
         if vid != 'todo': return tags.video(vid, title)
         wanted.append(f'{cid}: {title}')
-        return f'<p class="vid-soon">Video to come: {esc(re.sub(r"\s*[(]Seth.*?[)]$", "", title))}</p>'
-    return re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', one, tags.on_youtube(body))
+        return tags.video_place('book/' + cid, title, f'<p class="vid-soon">Video to come: {esc(re.sub(r"\s*[(]Seth.*?[)]$", "", title))}</p>', tags.video)
+    return re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', one, body)
 
 def title_of(blocks): return '; '.join(b[1] for b in blocks if b[0] != 'flex')

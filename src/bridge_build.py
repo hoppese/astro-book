@@ -313,10 +313,9 @@ def build(here, moodle=None):
                           lambda m: '<div class="sim-pair">' + m.group(1) + '<div class="sim-steps"><b class="dig-k">Try this</b>' + m.group(2).replace('<ol class="steps">', '<ol>', 1) + '</div></div>', body, flags=re.S)
             body = re.sub(r'<!--OPENSTAX:([\d.]+)-->', lambda m: openstax(here, m.group(1)), body)
             body = re.sub(r'<!--BOOK:([\w-]+)-->', lambda m: book(m.group(1)), body)
-            body = tags.on_youtube(body)
             for vid, vt in re.findall(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', body):
                 if vid == 'todo': wanted.append(f'Bridge {k}: {vt}')
-            body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: video_todo(m.group(2)) if m.group(1) == 'todo' else video(m.group(1), m.group(2)), body)
+            body = re.sub(r'<!--VIDEO:([\w-]+)\|([^>]*?)-->', lambda m: tags.video_place(f'{S.SID}-{k:02d}', m.group(2), video_todo(m.group(2)), video) if m.group(1) == 'todo' else video(m.group(1), m.group(2)), body)
             if 'class="dig"' in body: body = dig_layout(body, f'bridge {k}')
             toc = re.findall(r'<section id="([^"]+)">\s*<h2>(.*?)</h2>', body)
             body = zones(body, {'back': f'what we did in class {k}, {day(d)}', 'ahead': f'for class {k + 1}, {day(nd)}', 'memorize': 'know these by heart'})
@@ -354,7 +353,7 @@ def build(here, moodle=None):
         o += (f'<main class="in"{f" data-steps=\"{S.SID}-{k:02d}\"" if stepped else ""}><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else ''))
         o += body + f'<p class="bnav">{prev_}<a href="{S.INDEX["bridges"].split("/")[-1]}">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}'
         o += (f'<script src="steps.js?v={S.ver("bridge/steps.js")}"></script>' if stepped else '') + (feedback.script(S.ver('bridge/feedback.js')) if fb else '') + '</body></html>\n'
-        S.write(f'bridge/{S.SID}-{k:02d}.html', S.glossary(o, f'Bridge {k}'))
+        S.write(f'bridge/{S.SID}-{k:02d}.html', S.glossary(tags.watch(o), f'Bridge {k}'))
     # the list of Bridges
     o = page_head(f'Bridges · {S.COURSE}', f'{S.COURSE} Bridges, one between each pair of classes.') + band
     o += ('<header class="btop"><div class="in"><div class="eyebrow">' + S.COURSE + ' · ' + esc(TUTH['term']) + '</div><h1>Bridges</h1>'
