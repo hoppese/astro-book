@@ -93,6 +93,8 @@ EXTRA_LABS = getattr(_SCH, 'EXTRA_LABS', set())      # class days whose planetar
 KICKOFFS = getattr(_SCH, 'KICKOFFS', {})             # class -> 'open 2:30 to 2:45 p.m.', a line under "Before class"
 NO_PLANETARIUM = getattr(_SCH, 'NO_PLANETARIUM', set())      # class days that do not use the planetarium: no link without a word
 SIM_AFTER = getattr(_SCH, 'SIM_AFTER', {})           # class -> what to say about its sims after class, in place of the list before it
+HANDIN = getattr(_SCH, 'HANDIN', {})                 # project -> its points and the class it is due at (first semester)
+OBS_HANDIN = getattr(_SCH, 'OBSERVING_HANDIN', [])
 GO = getattr(_SCH, 'GO', {})                         # class -> the guide of its activity, for a button on the activity's box
 ALSO = getattr(_SCH, 'ALSO', ': look at your observation page.')
 if S.SID != 's1': from schedule import MAIN       # (the draft semester keeps its own in schedule_s2.py)
@@ -131,6 +133,10 @@ def class_pages():
         mins = MINUTES_FOR.get(n, MINUTES)
         o += '<div class="sec" id="before"><h2>Before class</h2><ul class="plain">'
         o += (f'<li><a href="../bridge/{S.SID}-{n - 1:02d}.html">Bridge {n - 1}</a> is due at the start of class.</li>' if n > 1 else '<li>Nothing: this is the first class.</li>')
+        o += ''.join(f'<li><b>Due at the start of class:</b> <a href="../project/{p["id"]}.html#handin">your write-up of {esc(PHRASE.get(p["id"], p["title"]))}</a>, {HANDIN[p["id"]]["points"]} points, uploaded in Moodle.</li>'
+                     for p in PROJECTS if HANDIN.get(p['id'], {}).get('due') == n)
+        o += ''.join(f'<li><b>{"Due at the start of class" if i == 0 else "Today"}:</b> <a href="../project/observing.html#handin">the observing project: {esc(t[0].lower() + t[1:])}</a>, {pts} points.</li>'
+                     for i, (t, pts, c, _, _) in enumerate(OBS_HANDIN) if c == n)
         o += ''.join(f'<li><b>Bring:</b> {esc(b)}</li>' for b in bring) + (f'<li><b>Kickoff {n}</b> is in Moodle, {esc(KICKOFFS[n])}</li>' if n in KICKOFFS else '') + '</ul></div>'
         whole = is_test(n) or not proj and not steps and n == N
         # part 1: Today's ideas
@@ -341,6 +347,22 @@ def sprints_page():
     o += '</ul></main></div>' + bridge_build.SPRINT_JS + '</body></html>\n'
     S.write('sprints/index.html', o)
 
+PHRASE = {'first-images': 'your first telescope images', 'moon': 'the Moon project', 'venus': 'the Venus project', 'noon': 'the noon project',
+          'eratosthenes': 'spring-break Eratosthenes', 'jupiter-moons': 'Jupiter’s moons', 'asteroid': 'the asteroid project'}
+def handin_box(p):
+    """What to hand in, the points and the due date (schedule.py HANDIN); the list itself is the hand-in sheet at the end of the guide."""
+    if p['id'] == 'observing' and OBS_HANDIN:
+        g = S.lab_guide('skynet-observing-project')
+        return ('<div class="sec" id="handin"><h2>What to hand in</h2><ul class="plain">' + ''.join(
+            f'<li><b>{esc(t)}: {pts} points, {"due" if i == 0 else "given"} {S.day(D[c - 1])}{", at the start of class (2:30 p.m.)" if i == 0 else ""}.</b> {esc(what)} <a href="{esc(g)}#{a}">What it must have</a></li>'
+            for i, (t, pts, c, what, a) in enumerate(OBS_HANDIN)) + '</ul></div>')
+    h = HANDIN.get(p['id'])
+    if not h: return ''
+    gs = [l for l in h.get('guides') or proj_guides(p) if S.lab_guide(l)]
+    links = ' and '.join(f'<a href="{esc(S.lab_guide(l))}#handin">{"part %d" % (i + 2) if len(gs) > 1 else "the guide"}</a>' for i, l in enumerate(gs))
+    return (f'<div class="sec" id="handin"><h2>What to hand in</h2><p><b>{h["points"]} points. Due {S.day(D[h["due"] - 1])}, at the start of class (2:30 p.m.).</b></p>'
+            f'<p>Upload the hand-in sheet{"s" if len(gs) > 1 else ""} at the end of {links} to Moodle, as a PDF. Each of you hands in your own.</p></div>')
+
 def project_pages():
     os.makedirs(os.path.join(S.ROOT, 'project'), exist_ok=True)
     for p in PROJECTS:
@@ -353,6 +375,7 @@ def project_pages():
             o += (f'<li><a href="../class/{S.SID}-{n:02d}.html"><span class="ptl-d">{S.short(D[n - 1])} · Class {n}</span></a>'
                   f'<span class="ptl-m">{esc(mark)}</span><span class="ptl-t">{esc(text)}</span></li>')
         o += '</ol><p class="small">Each step is done in Project time, the second part of that class.</p></div>'
+        o += handin_box(p)
         gs = [l for l in proj_guides(p) if S.lab_guide(l)] if not p.get('own') else []
         if gs or p.get('own'): o += '<div class="sec"><h2>Guides</h2><ul class="links">' + own_items(p.get('own', [])) + ''.join(lab_item(l) for l in gs) + '</ul></div>'
         o += '<p class="daynav"><span></span><a href="' + IDX["projects"] + '">All projects</a><a href="../' + S.INDEX["calendar"] + '">Calendar</a></p></main></div></body></html>\n'

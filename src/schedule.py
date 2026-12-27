@@ -122,6 +122,24 @@ FINAL = 'Final exam in exam week (May 10 to 13; the day and time are set by the 
 # source (pages/class/s1-NN.html) can say more
 BRING = {'lab': 'A laptop: the planetarium runs in the browser.', 'sky': 'A laptop, and your Skynet login.',
          'out': 'Clothes for outside.', 'test': 'A pencil.', 'act': 'A laptop or tablet, if you have one.'}
+# What a class needs beyond its kind of block, and its own minutes (the class pages read these, as for the draft semester)
+BRING_FOR = {14: ['A charged laptop: the planetarium runs in the browser.', 'Your spring-break noon numbers, with the photo of your sheet.',
+                  'Paper, a ruler and a protractor, to draw your Sun triangle and read its angle.']}
+MINUTES_FOR = {14: ('about 40 minutes', 'about 40 minutes')}
+# Class days whose planetarium activities are extras: Kepler's triangulation of Mars is not required work (Seth, 2026-12-21)
+EXTRA_LABS = {14}
+
+# What each project hands in, its points and the class at whose start it is due: the project pages and the class pages show
+# them, and intro-astronomy/moodle/make_course.py stops if its uploads say otherwise. `guides`: whose hand-in sheet to upload.
+HANDIN = {
+  'first-images': dict(points=40, due=4), 'moon': dict(points=40, due=20), 'venus': dict(points=40, due=14),
+  'noon': dict(points=40, due=27, guides=['day-sun-climb', 'day-latitude']), 'eratosthenes': dict(points=40, due=15),
+  'jupiter-moons': dict(points=40, due=19), 'asteroid': dict(points=40, due=21),
+}
+OBSERVING_HANDIN = [
+  ('The proposal', 20, 19, 'One page for the group, uploaded by one of you: what you will observe, and why the class has not observed it yet.', 'proposal'),
+  ('The slides and the talk', 150, 27, 'Your group’s slides, uploaded by Monday, May 3, 8:00 p.m. All three of you speak in class.', 'talk'),
+]
 assert UNITS[0][0] == 1 and UNITS[-1][1] == len(TUTH['classes']) and all(a[1] + 1 == b[0] for a, b in zip(UNITS, UNITS[1:]))
 
 # Labs the old plan had that are NOT part of Spring 2027 (Seth, 2026-12-15): the color pictures from red, green and blue
