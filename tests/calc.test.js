@@ -64,7 +64,6 @@ test('readings as the planetarium writes them: angles, clock times, dates', () =
   assert.equal(a('42 h 28 m 40 s'), '≈ 42.4778 hours, which is 42 h 28 min 40 s');
   assert.equal(a('2035-09-15 - 2020-10-13'), '= 5,450 days');
   assert.throws(() => C.work('2027-02-30'), /no date/);
-  assert.throws(() => C.work('log(3)'), /No logs/);
   assert.equal(a('cos 84°'), '≈ 0.1045');           // a bare number of degrees answers as before
 });
 test('degrees, arcminutes and arcseconds convert both ways', () => {
@@ -73,4 +72,25 @@ test('degrees, arcminutes and arcseconds convert both ways', () => {
   q = C.readConvert('40.4514 degrees to dms');
   assert.equal(C.convert(q.x, q.from, q.to).text, '40.4514 degrees = 40° 27′ 05″');
   q = C.readConvert('12 arcminutes'); assert.equal(q.x, 12);      // one unit alone stays that unit
+});
+
+test('sines and logs wait behind Advanced; everything the course asks for does not', () => {
+  const plain = { adv: false };
+  for (const e of ['cos 60', 'sin(30)', 'tan 45', 'log(3)', 'ln 2', '2 e', '5!']) assert.throws(() => C.evaluate(e, 0, undefined, plain), /Advanced|power of ten/, e);
+  for (const [e, v] of [['√(49)', 7], ['∛(27)', 3], ['2^0.5', Math.SQRT2], ['2π', 2 * Math.PI], ['3.2e8/2', 1.6e8], ['150 million / 3', 5e7], ['40° 30′ / 0° 30′', 81], ['ans + 1', 1]]) near(C.evaluate(e, 0, undefined, plain), v, 1e-12, e);
+  near(C.evaluate('log 1000'), 3); near(C.evaluate('ln(e)'), 1); near(C.evaluate('sin⁻¹(0.5)'), 30); near(C.evaluate('sin^-1(0.5)'), 30); near(C.evaluate('sin(π/2)', 0, undefined, { deg: false }), 1); near(C.evaluate('5!'), 120); near(C.evaluate('5⁻¹'), 0.2);
+  assert.throws(() => C.evaluate('tan 90'), /no value/);
+});
+test('powers of ten: the ×10ˣ key makes one number, also after ÷', () => {
+  const T = C.TEN;
+  near(C.evaluate(`6 ÷ 3${T}8`), 2e-8); near(C.evaluate(`1.9${T}−27 × 2`), 3.8e-27); near(C.evaluate(`(6${T}8)^2`), 3.6e17); near(C.evaluate(`2${T}3²`), 4e6); near(C.evaluate('1.9 × 10²⁷'), 1.9e27); near(C.evaluate('3 × 10⁻⁴'), 3e-4); near(C.evaluate('5² million'), 25e6);
+  near(C.evaluate('6 ÷ 3 × 10^8'), 2e8); assert.match(C.warn('6 ÷ 3 × 10^8'), /×10ˣ key/); assert.match(C.warn('6 / 3 × 10⁸'), /×10ˣ key/); assert.equal(C.warn(`6 ÷ 3${T}8`), ''); assert.equal(C.warn('6 ÷ 3 × 5'), '');
+  assert.throws(() => C.evaluate(`3${T}`), /Finish/);
+  for (const x of [0.7, 1.98841e30, -4.2e-9, 149597870.7, 1 / 3, 1e12, 123456789012]) near(C.evaluate('2 × ' + C.typed(x)), 2 * x, 1e-11, C.typed(x));
+  assert.equal(C.answer(C.work('0.7 × 149597870.7'), 6, true), '≈ 1.04719 × 10⁸'); assert.equal(C.answer(C.work('2 × 3'), 6, true), '= 6 × 10⁰');
+});
+test('it can stand anywhere in the window, up to every edge, and never outside', () => {
+  const { inside, beside } = C;
+  assert.deepEqual(inside(5000, 5000, 340, 500, 1366, 700), { x: 1366 - 342, y: 198 }); assert.deepEqual(inside(-50, -50, 340, 500, 1366, 700), { x: 2, y: 2 }); assert.deepEqual(inside(900, 100, 340, 500, 390, 700), { x: 48, y: 100 }); assert.deepEqual(inside(0, 0, 340, 900, 1366, 700), { x: 2, y: 2 });
+  assert.equal(beside(1200, 1366, 700, 500), null); assert.equal(beside(900, 1366, 700, 500).x, 910);
 });
