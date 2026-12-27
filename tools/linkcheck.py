@@ -8,7 +8,7 @@ Every href, src, data-src and data-sim that points inside this site (relative, o
 Links to other sites are not fetched. The sources (pages/, src/, edit/, tools/) are not pages and are not checked.
 Exit status 1 if anything is broken.
 """
-import html, os, re, sys
+import html, json, os, re, sys
 from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,6 +23,9 @@ def ids(path):
     if path not in _ids:
         t = open(path, encoding='utf8', errors='replace').read()
         _ids[path] = set(re.findall(r'\bid="([^"]+)"', t)) | set(re.findall(r'\bname="([^"]+)"', t))
+        for m in re.findall(r'\bdata-(?:old|moved)="([^"]*)"', t):      # a stepped guide: section addresses its script still understands
+            try: _ids[path] |= set(json.loads(html.unescape(m)))
+            except ValueError: pass
     return _ids[path]
 
 def pages(base, sub=''):

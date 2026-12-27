@@ -6,7 +6,7 @@ Read `s1-03.html` or `s1-05.html` as worked examples.
 ## Where plans live
 
 - Source: `pages/plan/s1-NN.html`, an HTML fragment of `<section id="...">` blocks (the convention of the old 50-minute
-  plans in astro-labs `planetarium/tools/guide/course/`). A leading `<!-- ... -->` comment says what it was regrouped from.
+  plans, now in the private course repository, archive/old-mwf-plan). A leading `<!-- ... -->` comment says what it was regrouped from.
 - Built: `plan/s1-NN.html` by `src/plan_build.py` (run `python3 build.py`), and `plan/index.html` listing all 28.
 - For the instructor, public, and **not linked from any student page**. The master calendar (`tools/master.py`) links
   each written plan and flips "80-minute plan not written" by itself when the source appears.

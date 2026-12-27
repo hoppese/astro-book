@@ -8,7 +8,7 @@ planetarium/tools/guide/bridge_build.py on 2026-12-15 (its history is there, up 
                             the ovals "↑ Previous class" and "Next class ↓" between them; then "Memorize me".
   bridge/index.html         every Bridge of the term.
 Pilot (2026-12-15): Bridges 1 to 3 are written; the rest are outlines from the schedule. The old MWF homework pages
-(astro-labs planetarium/guide/homework/) stay there, unlinked: they are the source for Bridges 4 to 27.
+are in the private course repository, archive/old-mwf-plan: they are the source for Bridges 4 to 27.
 
 Source: pages/bridge/s1-NN.html, sections back, ahead, memorize (each opening with an <h2>; "Practice: topic",
 "Prep: topic", "Memorize me"). House style (Seth): concise, never more than 2 sentences in a row before a list, a figure, a

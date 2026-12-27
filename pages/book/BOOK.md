@@ -56,7 +56,7 @@ labs and guides, telescope labs, sims, OpenStax sections). Do not repeat those.
   precision; say "about". If you are not sure of a number, leave it out or put it in words ("tens of thousands of years").
 - Units as the course uses them: km, au (lower case), light-years, parsecs, K; arcseconds ″, arcminutes ′, degrees °.
   US spelling (center, meter). A derived quantity in a worked example never comes out exactly 1.
-- **No lab answers.** Check astro-labs `planetarium/LABS.md` and the lesson plans (astro-labs `planetarium/tools/guide/course/<sem>-<nn>.html`) for what
+- **No lab answers.** Check `LABS.md` (private course repository, planetarium-keys) and the old lesson plans (private course repository, archive/old-mwf-plan) for what
   the students measure or work out in class (for example: 61 Cygni's, Barnard's, Proxima's and Alpha Centauri's
   parallaxes and distances; the Sun's rotation period; the sidereal and synodic months; the AU in km; Jupiter's mass;
   H0). A chapter may explain the method and give general textbook facts, but not the value a lab or class activity
@@ -133,7 +133,7 @@ canvas, no libraries). Keep labels `sm` or larger.
 2. Look at it in your own headless Chrome at 1440 and 390 wide, light and dark, folds closed and open: no sideways
    scroll at 390, no console errors, every figure legible. Drag, touch and key the interactive.
 3. Read the main column aloud once: cut every sentence a student would not miss.
-4. Re-check every number against your own knowledge and against `LABS.md` and the lesson plans (no lab answers).
+4. Re-check every number against your own knowledge and against `LABS.md` and the lesson plans (both private) (no lab answers).
 
 ## 7. Videos: always the full video
 

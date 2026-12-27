@@ -3,8 +3,8 @@
   plan/s1-NN.html     the lesson plan of class NN, built from pages/plan/s1-NN.html when that source exists
   plan/index.html     the list of the 28 classes and which have a plan
 
-A plan source is an HTML fragment of <section id="..."> blocks (the same convention as the old 50-minute plans in
-astro-labs planetarium/tools/guide/course/), with the run of the class in one <table class="plan-flow">. The template and
+A plan source is an HTML fragment of <section id="..."> blocks (the same convention as the old 50-minute plans,
+now in the private course repository, archive/old-mwf-plan), with the run of the class in one <table class="plan-flow">. The template and
 its conventions are in pages/plan/PLAN-TEMPLATE.md; tools/check_tuth.py checks every written plan (clock times from 2:30 to
 3:50 with no gap, both parts, a Kickoff, an exit ticket, mini-lectures of 10 minutes or less, the four labels in every
 segment). The builder adds what comes from the schedule (src/schedule.py), so it cannot drift: the date, the title, the

@@ -5,7 +5,7 @@
 The same Tuesday/Thursday schedule as the public calendar (src/schedule.py), with what is behind it: for each class its
 two blocks (flex blocks marked), the old Monday/Wednesday/Friday classes it draws on with their lesson plans and notes,
 its 80-minute lesson plan when written (pages/plan/), its lab guides and their hand-in sections, and the Bridge after it with the old homework pages it draws on. Everything it
-shows is public (the schedule, the lesson plans and homework pages on astro-labs); only the page itself is kept private.
+shows is public, except the old lesson plans and homework pages: they are beside it, in ../archive/old-mwf-plan (since 2026-12-26).
 Links point at the published sites (https://hoppese.github.io/); set SITE=http://localhost:8112 to use the local preview.
 """
 import html, os, re, sys
@@ -20,7 +20,7 @@ SITE = os.environ.get('SITE', 'https://hoppese.github.io').rstrip('/')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, '..', 'intro-astronomy', 'schedule', 'master.html')
 OLD = SEMESTERS[0]['days']
 GUIDES = os.path.join(S.LABS_DIR, 'planetarium', 'guide')
-TOOLS = os.path.join(S.LABS_DIR, 'planetarium', 'tools', 'guide')
+OLDPLAN = os.path.join(ROOT, '..', 'intro-astronomy', 'archive', 'old-mwf-plan')      # private; linked relative to schedule/master.html
 C, D, N = TUTH['classes'], TUTH['dates'], len(TUTH['classes'])
 labs = lambda p: f'{SITE}/astro-labs/{p}'
 book = lambda p: f'{SITE}/astro-book/{p}'
@@ -29,8 +29,8 @@ KIND = dict(CB.KIND, flex='FLEX')
 def plan(n):
     """An old MWF class n: its title, whether its lesson plan / homework page was written, and their links."""
     t = OLD[n - 1]
-    lp = os.path.exists(os.path.join(TOOLS, 'course', f's1-{n:02d}.html'))
-    hw = os.path.exists(os.path.join(TOOLS, 'homework', f's1-{n:02d}.html'))
+    lp = os.path.exists(os.path.join(OLDPLAN, 'source', 'course', f's1-{n:02d}.html'))
+    hw = os.path.exists(os.path.join(OLDPLAN, 'source', 'homework', f's1-{n:02d}.html'))
     return t, lp, hw
 
 def handin(lid):
@@ -53,9 +53,9 @@ for n in range(1, N + 1):
     for x in srcs:
         if isinstance(x, int):
             (typ, title, rd, decks, lb, note), lp, hw = plan(x)
-            draws += (f'<div class="src"><a href="{labs(f"planetarium/guide/course/s1-{x:02d}.html")}">MWF {x}: {esc(title)}</a>'
+            draws += (f'<div class="src"><a href="{f"../archive/old-mwf-plan/pages/course/s1-{x:02d}.html"}">MWF {x}: {esc(title)}</a>'
                       f' <span class="tag{"" if lp else " no"}">{"plan" if lp else "no plan"}</span>'
-                      + (f' <a class="tag" href="{labs(f"planetarium/guide/homework/s1-{x:02d}.html")}">homework{"" if hw else " (outline)"}</a>' if x < len(OLD) else '')
+                      + (f' <a class="tag" href="{f"../archive/old-mwf-plan/pages/homework/s1-{x:02d}.html"}">homework{"" if hw else " (outline)"}</a>' if x < len(OLD) else '')
                       + (f'<br><small>Readings {", ".join(rd)}{" · decks " + ", ".join(decks) if decks else ""}</small>' if rd or decks else '')
                       + (f'<br><small class="nt">{esc(note)}</small>' if note else '') + '</div>')
         else:

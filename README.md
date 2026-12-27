@@ -78,7 +78,7 @@ must stay the same in both; after changing a lab-guide figure in astro-labs that
 Split out of astro-labs on 2026-12-15 (astro-labs commit 3e1e8be and before: `planetarium/tools/guide/bridge_build.py`,
 `book_build.py`, `book_data.py`, `tags.py`, `course_data.py`, `bridge/`, `book/`, `edit/`). The full history of those
 files is in astro-labs; they were copied here, not moved with their history. The old MWF class pages, lesson plans and
-homework pages stay in astro-labs, unlinked, at their old addresses (they are the source for Bridges 4 to 27).
+homework pages are in the private course repository, archive/old-mwf-plan (they are the source for Bridges 4 to 27).
 
 ## Public
 

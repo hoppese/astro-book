@@ -1,6 +1,6 @@
 """THE OLD PLAN, kept as a source (frozen): PHYS 115 on Monday/Wednesday/Friday, both semesters, as drawn before the
 Spring 2027 class turned out to meet Tuesday and Thursday. Copied from astro-labs planetarium/tools/guide/course_data.py
-(2026-12-15), where it still builds the old class and homework pages. The live schedule is schedule.py (TUTH): each of
+(2026-12-15). The old lesson plans and homework pages are in the private course repository, archive/old-mwf-plan. The live schedule is schedule.py (TUTH): each of
 its classes names the MWF classes here that it draws on (their readings, labs and lesson plans).
 
 A day:  (type, title, readings, decks, labs, note)

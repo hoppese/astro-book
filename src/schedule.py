@@ -10,8 +10,7 @@ import datetime as _D
 # it was drawn that day as two blocks per class from the 41 MWF lesson plans (mwf_plan.py). Flex blocks: before the midterm
 # and before the final (and three more in the solar-system weeks, as drawn). Everything students see for Spring 2027 is
 # built from it (calendar, class pages, Bridges, projects; the astro-labs project guides carry its dates). The 41 old MWF
-# lesson plans and 40 homework pages stay in astro-labs as source material only, each marked with the Tue/Thu class that
-# draws on it; no 80-minute lesson plans are written yet (intro-astronomy/schedule/TUTH-AUDIT.md, 2026-12-20).
+# lesson plans and 40 homework pages are source material only (private course repository, archive/old-mwf-plan); no 80-minute lesson plans are written yet (intro-astronomy/schedule/TUTH-AUDIT.md, 2026-12-20).
 # tools/check_tuth.py checks this map and the built pages.
 # 2026-12-15 (Seth): the observing project stays. Groups observe something the class has not observed, and present
 # their image, how they edited it, what they measured in it, and its history and the people involved; it needs
