@@ -77,6 +77,9 @@ MATHJAX = ('<script>window.MathJax={tex:{inlineMath:[[\'\\\\(\',\'\\\\)\']]},opt
 # equations not yet set are small gray bars, never raw code (mathwait.js, the same file as in physics1-book)
 MATHJAX = '<script>' + re.sub(r'^/\*.*?\*/\n', '', open(os.path.join(SRC, 'mathwait.js'), encoding='utf8').read(), flags=re.S) + '</script>' + MATHJAX
 
+# a number and its unit stay on one line (unitjoin.js, the same file as in physics1-book)
+UNITJOIN = '<script>' + re.sub(r'^/\*.*?\*/\n', '', open(os.path.join(SRC, 'unitjoin.js'), encoding='utf8').read(), flags=re.S) + '</script>'
+
 def ver(rel):
     """A short version of a file of the site, put on its URL so a cached copy never hides an edit."""
     return hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:8]
@@ -87,7 +90,7 @@ def head(title, desc, depth=1, css=(), body_class='', math=False):
     up = '../' * depth
     links = f'<link rel="stylesheet" href="{up}guide.css?v={ver("guide.css")}">' + ''.join(f'<link rel="stylesheet" href="{up}{c}?v={ver(c)}">' for c in css)
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{ROBOTS if DRAFT else ""}{FONTS}{links}{MATHJAX if math else ""}</head>'
+            f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{ROBOTS if DRAFT else ""}{FONTS}{links}{MATHJAX if math else ""}{UNITJOIN}</head>'
             f'<body{f" class={chr(34)}{body_class}{chr(34)}" if body_class else ""}>')
 
 NAV = [('calendar', 'Calendar', ''), ('bridges', 'Bridges', 'bridge/index.html'), ('projects', 'Projects', 'project/index.html'),
