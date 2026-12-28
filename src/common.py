@@ -74,6 +74,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">')
 MATHJAX = ('<script>window.MathJax={tex:{inlineMath:[[\'\\\\(\',\'\\\\)\']]},options:{menuOptions:{settings:{inTabOrder:false}}},startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){if(!window.ResizeObserver)return;var o=new ResizeObserver(function(l){l.forEach(function(e){var c=e.target;if(c.scrollWidth>c.clientWidth+1)c.setAttribute(\'tabindex\',\'0\');else c.removeAttribute(\'tabindex\')})});document.querySelectorAll(\'mjx-container[display="true"],mjx-container.m-wide\').forEach(function(c){o.observe(c)})})}}};</script>'
            '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>')
+# equations not yet set are small gray bars, never raw code (mathwait.js, the same file as in physics1-book)
+MATHJAX = '<script>' + re.sub(r'^/\*.*?\*/\n', '', open(os.path.join(SRC, 'mathwait.js'), encoding='utf8').read(), flags=re.S) + '</script>' + MATHJAX
 
 def ver(rel):
     """A short version of a file of the site, put on its URL so a cached copy never hides an edit."""
