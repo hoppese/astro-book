@@ -74,7 +74,7 @@ def spaces():
 def video_place(page, title, todo, card):
     """A place marked 'todo': the page itself asks for its video when it opens (video-list.json, video-list.js), so publishing one needs no new page."""
     t = videospaces.clean(title); old = (VIDEOS.get(t) or {}).get('yt'); v = spaces().video(page, title) or old and {'yt': old}
-    return videospaces.wrap(spaces().id(page, title), t, todo, lambda y: card(y, t), v and {'yt': v['yt']})
+    return videospaces.wrap(spaces().id(page, title), t, todo, lambda y: card(y, t), v and {'yt': v.get('book') or v['yt']})
 def watch(o, up='../'):
     """The script that asks, on a page that has such a place."""
     from common import ver
