@@ -230,8 +230,9 @@ if ('IntersectionObserver' in window) {
 // a formula wider than the text (a phone) is set a little smaller, down to 80%; if it is still too wide it scrolls in a box
 // of its own, and says so, so the page itself never slides sideways. Measured again when a step opens or the phone turns.
 function fitMaths() {
+  if (window.mjwOpen) mjwOpen();      // out of the gray loading bars first: a bar is narrow, and is not the room there is
   document.querySelectorAll('main mjx-container').forEach((c) => {
-    let p = c.parentElement; while (p && getComputedStyle(p).display === 'inline') p = p.parentElement;
+    let p = c.parentElement; while (p && /^inline/.test(getComputedStyle(p).display)) p = p.parentElement;
     const cs = p && getComputedStyle(p), room = p ? p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) : 0, m = c.querySelector('mjx-math');
     if (!m || room <= 0) return;      // in a step that is not open
     const own = c.dataset.pct || (c.dataset.pct = parseFloat(c.style.fontSize) || 100), width = () => m.getBoundingClientRect().width;
@@ -245,7 +246,7 @@ function fitMaths() {
 }
 addEventListener('load', () => {
   const ready = window.MathJax && MathJax.startup && MathJax.startup.promise; if (!ready) return;
-  ready.then(() => { let t = 0; fitMaths(); try { new ResizeObserver(() => { clearTimeout(t); t = setTimeout(fitMaths, 60); }).observe(document.querySelector('main')); } catch (e) {} });
+  ready.then(() => { let t = 0; fitMaths(); try { new ResizeObserver(() => { clearTimeout(t); t = setTimeout(fitMaths, 60); }).observe(document.querySelector('main')); document.fonts.addEventListener('loadingdone', fitMaths); } catch (e) {} });
 });
 </script>'''
 
