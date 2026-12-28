@@ -19,13 +19,13 @@ SLOT = 'YT0YT0YT0YT'                                                      # wher
 def clean(title): return SETH.sub('', html.unescape(re.sub(r'<[^>]+>', '', title))).strip()
 
 def sources(book):
-    """[(page name, path)]: pages/NN.html of the physics books; pages/bridge/s1-NN.html and pages/book/*.html of the astronomy book."""
+    """[(page name, path)]: pages/NN.html of the physics books, and their optional pages (pages/optional-*.html); pages/bridge/s1-NN.html and pages/book/*.html of the astronomy book."""
     p = os.path.join(book, 'pages'); out = []
     ls = lambda d, pat: sorted(f for f in (os.listdir(d) if os.path.isdir(d) else []) if re.fullmatch(pat, f))
     if os.path.isdir(os.path.join(p, 'bridge')):
         out = [(f[:-5], os.path.join(p, 'bridge', f)) for f in ls(os.path.join(p, 'bridge'), r's\d-\d\d\.html')]
         return out + [('book/' + f[:-5], os.path.join(p, 'book', f)) for f in ls(os.path.join(p, 'book'), r'[\w-]+\.html')]
-    return [(f[:-5], os.path.join(p, f)) for f in ls(p, r'\d\d[b-z]?\.html')]      # (29b.html: a class put in between 29 and 30)
+    return [(f[:-5], os.path.join(p, f)) for f in ls(p, r'\d\d[b-z]?\.html|optional-[\w-]+\.html')]      # (29b.html: a class put in between 29 and 30)
 
 def reconcile(was, now, course):
     """was: {id: {page, title, gone?}}; now: [(page, title)] in page order. -> (the new {id: ...}, what happened, in words). Pure."""
