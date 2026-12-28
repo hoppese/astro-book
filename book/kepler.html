@@ -85,9 +85,10 @@ b > .term { font-weight: 700; }
 
 <section id="harmonic">
   <h2>Law 3: wider orbits take longer</h2>
-  <p><b>Kepler’s third law</b> ties a planet’s period \(P\) to the size of its orbit, its <span class="term" role="button" tabindex="0" data-term="semi-major axis" data-def="Half of the longest width of an ellipse: a planet’s average distance from the Sun." aria-expanded="false">semimajor axis</span> \(a\). With \(P\) in years and \(a\) in <span class="term" role="button" tabindex="0" data-term="astronomical unit" data-def="The average distance from the Earth to the Sun: about 150 million km. Written au." aria-expanded="false">au</span>,</p>
-  <p>\[ P^2 = a^3 \]</p>
-  <p>The Earth checks it: 1 year and 1 au, and \(1^2 = 1^3\). Some other examples:</p>
+  <p><b>Kepler’s third law</b> ties a planet’s period \(P\) to the size of its orbit, its <span class="term" role="button" tabindex="0" data-term="semi-major axis" data-def="Half of the longest width of an ellipse: a planet’s average distance from the Sun." aria-expanded="false">semimajor axis</span> \(a\). With \(P\) in Earth years and \(a\) in <span class="term" role="button" tabindex="0" data-term="astronomical unit" data-def="The average distance from the Earth to the Sun: about 150 million km. Written au." aria-expanded="false">au</span>,</p>
+  <p>\[ M P^2 = a^3 \]</p>
+  <p>Here \(M\) is the <span class="term" role="button" tabindex="0" data-term="mass" data-def="How much matter something has. It is the same everywhere; weight is the pull of gravity on that mass." aria-expanded="false">mass</span> of whatever is being orbited, measured in Suns. For anything orbiting the Sun, \(M = 1\).</p>
+  <p>The Earth checks it: 1 year and 1 au, and \(1 \times 1^2 = 1^3\). Some other examples, all orbiting the Sun (\(M = 1\)):</p>
   <table class="rec">
     <tr><th>Orbit</th><th>\(a\) (au)</th><th>\(a^3\)</th><th>\(P\) (years)</th></tr>
     <tr><td>an <span class="term" role="button" tabindex="0" data-term="asteroid" data-def="A small rocky or metal body orbiting the Sun. Most are in the asteroid belt." aria-expanded="false">asteroid</span></td><td>4</td><td>64</td><td>8</td></tr>
@@ -95,11 +96,12 @@ b > .term { font-weight: 700; }
     <tr><td>Halley’s <span class="term" role="button" tabindex="0" data-term="comet" data-def="A small icy body that grows a glowing cloud and tails when it comes near the Sun." aria-expanded="false">comet</span></td><td>about 18</td><td>about 5,800</td><td>about 76</td></tr>
   </table>
   <div class="dig-pair"><details class="dig"><summary><span class="dig-k">Dig deeper</span> <span class="dig-t">The ratio method, step by step</span></summary><div class="dig-body">
-    <p>For two bodies going round the same Sun,</p>
+    <p>For two bodies going round the same Sun, \(M\) is the same and cancels:</p>
     <p>\[ \left(\dfrac{P_1}{P_2}\right)^2 = \left(\dfrac{a_1}{a_2}\right)^3 \]</p>
     <p>so any units cut out, as long as both periods use the same unit and both distances the same unit. Going from periods to distances, cube root the square: an orbit with a period 8 times longer is \(\sqrt[3]{8^2} = \sqrt[3]{64} = 4\) times wider.</p>
   </div></details><details class="dig"><summary><span class="dig-k">Dig deeper</span> <span class="dig-t">Why the laws hold</span></summary><div class="dig-body">
-    <p>Kepler found his laws in the data but could not say why they hold. Newton could: all three follow from his law of gravity, and the third, in Newton’s form, lets you weigh the Sun and the planets (<a href="gravity.html">Newton’s gravity and orbits</a>).</p>
+    <p>Kepler found his laws in the data but could not say why they hold. Newton could: all three follow from his law of gravity. Newton also put the \(M\) in the third law. Kepler had only things that orbit the Sun, so he never saw it. With it, orbits weigh the Sun and the planets (<a href="gravity.html">Newton’s gravity and orbits</a>).</p>
+    <p>Strictly, \(M\) is the two masses added together. A planet’s share is so small that we leave it out: even Jupiter is only a thousandth of the Sun.</p>
     <p>Kepler published the first two laws in 1609, in <i>Astronomia Nova</i> (“The New Astronomy”), and the third in 1619.</p>
   </div></details><p>The law also works as a <span class="term" role="button" tabindex="0" data-term="ratio" data-def="One value divided by another, to answer “how many times?” The units cancel, so a ratio has no units." aria-expanded="false">ratio</span>, which is how you will use it most. Make an orbit 4 times wider and its period grows by \(\sqrt{4^3} = \sqrt{64} = 8\) times. Farther planets have longer years for two reasons: they have farther to go, and they move more slowly. The three laws hold for everything that goes around the Sun: planets, asteroids and comets.</p></div>
 </section>
@@ -120,7 +122,7 @@ b > .term { font-weight: 700; }
   <ul>
     <li>Law 1: planets move on <span class="term" role="button" tabindex="0" data-term="ellipse" data-def="A stretched circle: the shape of every orbit. It has two special points inside called foci, and the Sun sits at one of them." aria-expanded="false">ellipses</span> with the Sun at one focus.</li>
     <li>Law 2: equal areas in equal times: fastest at <span class="term" role="button" tabindex="0" data-term="perihelion" data-def="The point of an orbit that is closest to the Sun." aria-expanded="false">perihelion</span>, slowest at <span class="term" role="button" tabindex="0" data-term="aphelion" data-def="The point of an orbit that is farthest from the Sun." aria-expanded="false">aphelion</span>.</li>
-    <li>Law 3: \(P^2 = a^3\), with \(P\) in years and \(a\) in <span class="term" role="button" tabindex="0" data-term="astronomical unit" data-def="The average distance from the Earth to the Sun: about 150 million km. Written au." aria-expanded="false">au</span>.</li>
+    <li>Law 3: \(M P^2 = a^3\), with \(M\) in Suns, \(P\) in Earth years and \(a\) in <span class="term" role="button" tabindex="0" data-term="astronomical unit" data-def="The average distance from the Earth to the Sun: about 150 million km. Written au." aria-expanded="false">au</span>. For anything orbiting the Sun, \(M = 1\).</li>
     <li><span class="term" role="button" tabindex="0" data-term="eccentricity" data-def="How stretched an ellipse is, from 0 (a circle) up to almost 1 (very long and thin)." aria-expanded="false">Eccentricity</span>: 0 for a circle; the planets’ orbits are nearly circles.</li>
     <li>Tycho Brahe measured; Kepler found the laws (1609 and 1619); Newton explained them.</li>
   </ul>

@@ -50,9 +50,10 @@ sources: written for PHYS 115 from standard astronomy, following the lesson plan
 
 <section id="harmonic">
   <h2>Law 3: wider orbits take longer</h2>
-  <p><b>Kepler’s third law</b> ties a planet’s period \(P\) to the size of its orbit, its semimajor axis \(a\). With \(P\) in years and \(a\) in au,</p>
-  <p>\[ P^2 = a^3 \]</p>
-  <p>The Earth checks it: 1 year and 1 au, and \(1^2 = 1^3\). Some other examples:</p>
+  <p><b>Kepler’s third law</b> ties a planet’s period \(P\) to the size of its orbit, its semimajor axis \(a\). With \(P\) in Earth years and \(a\) in au,</p>
+  <p>\[ M P^2 = a^3 \]</p>
+  <p>Here \(M\) is the mass of whatever is being orbited, measured in Suns. For anything orbiting the Sun, \(M = 1\).</p>
+  <p>The Earth checks it: 1 year and 1 au, and \(1 \times 1^2 = 1^3\). Some other examples, all orbiting the Sun (\(M = 1\)):</p>
   <table class="rec">
     <tr><th>Orbit</th><th>\(a\) (au)</th><th>\(a^3\)</th><th>\(P\) (years)</th></tr>
     <tr><td>an asteroid</td><td>4</td><td>64</td><td>8</td></tr>
@@ -61,12 +62,13 @@ sources: written for PHYS 115 from standard astronomy, following the lesson plan
   </table>
   <p>The law also works as a ratio, which is how you will use it most. Make an orbit 4 times wider and its period grows by \(\sqrt{4^3} = \sqrt{64} = 8\) times. Farther planets have longer years for two reasons: they have farther to go, and they move more slowly. The three laws hold for everything that goes around the Sun: planets, asteroids and comets.</p>
   <aside class="dig" data-title="The ratio method, step by step">
-    <p>For two bodies going round the same Sun,</p>
+    <p>For two bodies going round the same Sun, \(M\) is the same and cancels:</p>
     <p>\[ \left(\dfrac{P_1}{P_2}\right)^2 = \left(\dfrac{a_1}{a_2}\right)^3 \]</p>
     <p>so any units cut out, as long as both periods use the same unit and both distances the same unit. Going from periods to distances, cube root the square: an orbit with a period 8 times longer is \(\sqrt[3]{8^2} = \sqrt[3]{64} = 4\) times wider.</p>
   </aside>
   <aside class="dig" data-title="Why the laws hold">
-    <p>Kepler found his laws in the data but could not say why they hold. Newton could: all three follow from his law of gravity, and the third, in Newton’s form, lets you weigh the Sun and the planets (<a href="gravity.html">Newton’s gravity and orbits</a>).</p>
+    <p>Kepler found his laws in the data but could not say why they hold. Newton could: all three follow from his law of gravity. Newton also put the \(M\) in the third law. Kepler had only things that orbit the Sun, so he never saw it. With it, orbits weigh the Sun and the planets (<a href="gravity.html">Newton’s gravity and orbits</a>).</p>
+    <p>Strictly, \(M\) is the two masses added together. A planet’s share is so small that we leave it out: even Jupiter is only a thousandth of the Sun.</p>
     <p>Kepler published the first two laws in 1609, in <i>Astronomia Nova</i> (“The New Astronomy”), and the third in 1619.</p>
   </aside>
 </section>
@@ -87,7 +89,7 @@ sources: written for PHYS 115 from standard astronomy, following the lesson plan
   <ul>
     <li>Law 1: planets move on ellipses with the Sun at one focus.</li>
     <li>Law 2: equal areas in equal times: fastest at perihelion, slowest at aphelion.</li>
-    <li>Law 3: \(P^2 = a^3\), with \(P\) in years and \(a\) in au.</li>
+    <li>Law 3: \(M P^2 = a^3\), with \(M\) in Suns, \(P\) in Earth years and \(a\) in au. For anything orbiting the Sun, \(M = 1\).</li>
     <li>Eccentricity: 0 for a circle; the planets’ orbits are nearly circles.</li>
     <li>Tycho Brahe measured; Kepler found the laws (1609 and 1619); Newton explained them.</li>
   </ul>
