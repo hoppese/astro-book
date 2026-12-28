@@ -63,6 +63,7 @@ test('readings as the planetarium writes them: angles, clock times, dates', () =
   assert.equal(a('15:11:20 − 09:41:51'), '≈ 5.49139 hours, which is 5 h 29 min 29 s');
   assert.equal(a('42 h 28 m 40 s'), '≈ 42.4778 hours, which is 42 h 28 min 40 s');
   assert.equal(a('2035-09-15 - 2020-10-13'), '= 5,450 days');
+  assert.equal(a('2025-08-04 05:25:38 UTC + 73 * 42 h 28 m 40 s'), a('2025-08-04 05:25:38 + 73 * 42 h 28 m 40 s'));
   assert.throws(() => C.work('2027-02-30'), /no date/);
   assert.equal(a('cos 84°'), '≈ 0.1045');           // a bare number of degrees answers as before
 });
