@@ -14,6 +14,9 @@ Source: pages/bridge/s1-NN.html, sections back, ahead, memorize (each opening wi
 "Prep: topic", "Memorize me"). House style (Seth): concise, never more than 2 sentences in a row before a list, a figure, a
 sim or an equation (the build warns); extras in Dig deeper. Tags:
   <!--QUESTION:…-->            the big question, shown at the top
+  <!--INSTEAD:on--> … <!--/INSTEAD-->   right after a VIDEO tag: a passage in place of that video; off brings the video's box back
+                                (bridge_steps.passages; STEPS.md)
+  <figure class="ix" data-ix="name">    an interactive figure: a book chapter's (book/ix/) or a Bridge's own (pages/bridge/ix.js)
   <!--SIM:folder?query-->       an astro-labs sim (the folder at the root of astro-labs, common.LABS). It loads by itself as the reader scrolls
                                 to it, and its frame takes the sim's own height (same site), so nothing is cut off. The sims
                                 carry their own name, so the frame has no title bar. An <ol class="steps"> right after it
@@ -35,7 +38,7 @@ Links to the planetarium and its lab guides are written as their public paths, "
 The look: guide.css (the astronomy pages' colors, fonts and dark theme) plus bridge/bridge.css (the Bridge layout; its
 source is pages/bridge/bridge.css).
 """
-import html, json, os, re, shutil
+import hashlib, html, json, os, re, shutil
 import tags, common as S
 import bridge_steps, feedback
 from schedule import TUTH
@@ -275,18 +278,35 @@ SPRINT_JS = r'''<script>
 })();
 </script>''' % (json.dumps(BOARD), json.dumps(ASTRO_SPRINTS), json.dumps(SPRINT_COURSE))
 
+def ix_scripts(page, k):
+    """The interactive figures of a Bridge (<figure class="ix" data-ix="name">): the module that defines each name, a chapter's of
+    the book (book/ix/) or the Bridges' own (pages/bridge/ix.js, copied to bridge/ix.js; names 'bridge-...'), loaded on that page only."""
+    names = set(re.findall(r'data-ix="([\w-]+)"', page))
+    if not names: return page
+    mods = {'../book/ix/' + f: os.path.join(S.ROOT, 'book', 'ix', f) for f in sorted(os.listdir(os.path.join(S.ROOT, 'book', 'ix'))) if f != 'kit.js'}
+    mods['ix.js'] = os.path.join(S.PAGES, 'bridge', 'ix.js')
+    need = []
+    for n in sorted(names):
+        hit = [u for u, p in mods.items() if re.search(r"define\(\s*'" + re.escape(n) + "'", open(p, encoding='utf8').read())]
+        if len(hit) != 1: raise SystemExit(f'bridge {k}: the interactive figure "{n}" is defined in {len(hit)} modules (needs 1)')
+        if hit[0] not in need: need.append(hit[0])
+    v = lambda p: hashlib.md5(open(os.path.join(S.ROOT, p), 'rb').read()).hexdigest()[:8]
+    imap = json.dumps({'imports': {f'../{p}': f'../{p}?v={v(p)}' for p in ('guide.js', 'bodies.js', 'book/ix/kit.js')}})
+    tags_ = ''.join(f'<script type="module" src="{u}?v={hashlib.md5(open(mods[u], "rb").read()).hexdigest()[:8]}"></script>' for u in need)
+    return page.replace('</head>', f'<script type="importmap">{imap}</script></head>', 1).replace('</body>', tags_ + '</body>', 1)
+
 def build(here, moodle=None):
     """here: the folder of the tags' data (src/). Sources: pages/bridge/; output: bridge/."""
     src_dir, out = os.path.join(S.PAGES, 'bridge'), os.path.join(S.ROOT, 'bridge')
     os.makedirs(out, exist_ok=True)
     moodle = moodle or {}
     shutil.copy(os.path.join(src_dir, 'bridge.css'), os.path.join(out, 'bridge.css'))
-    for f in ('steps.js', 'feedback.js'): shutil.copy(os.path.join(src_dir, f), os.path.join(out, f))
+    for f in ('steps.js', 'feedback.js', 'ix.js'): shutil.copy(os.path.join(src_dir, f), os.path.join(out, f))
     dig_layout = S.dig_layout
     def page_head(t, d): return S.head(t, d, 1, css=('bridge/bridge.css',), body_class='bridge', math=True).replace('</head>', S.calculator(), 1)
     band = S.topbar(1, 'bridges')
     C, D = TUTH['classes'], TUTH['dates']
-    n_br, written, warns, wanted, step_report = len(C) - 1, 0, [], [], []
+    n_br, written, warns, wanted, later, step_report = len(C) - 1, 0, [], [], [], []
     old = SEMESTERS[TUTH.get('plan', 0)]['days']
     for i in range(n_br):
         k = i + 1
@@ -298,6 +318,7 @@ def build(here, moodle=None):
             qm = re.search(r'<!--QUESTION:(.*?)-->', body, re.S); question = qm.group(1).strip() if qm else ''
             body = re.sub(r'<!--QUESTION:.*?-->', '', body, flags=re.S)
             if body.lstrip().startswith('<!--') and not re.match(r'\s*<!--\s*(SIM|VIDEO|OPENSTAX|BOOK|WRITTEN)', body): body = body[body.index('-->') + 3:]
+            body, cut = bridge_steps.passages(body, k); later.extend(f'Bridge {k}: {t}' for t in cut)
             body, checks = bridge_steps.parse_checks(body, k)
             warns.extend(lint(k, body))
             if checks:   # a stepped Bridge (pages/bridge/STEPS.md): the checks into the text, then the steps
@@ -354,7 +375,7 @@ def build(here, moodle=None):
         o += (f'<main class="in"{f" data-steps=\"{S.SID}-{k:02d}\"" if stepped else ""}><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else ''))
         o += body + f'<p class="bnav">{prev_}<a href="{S.INDEX["bridges"].split("/")[-1]}">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}'
         o += (f'<script src="steps.js?v={S.ver("bridge/steps.js")}"></script>' if stepped else '') + (feedback.script(S.ver('bridge/feedback.js')) if fb else '') + '</body></html>\n'
-        S.write(f'bridge/{S.SID}-{k:02d}.html', S.glossary(tags.watch(o), f'Bridge {k}'))
+        S.write(f'bridge/{S.SID}-{k:02d}.html', S.glossary(tags.watch(ix_scripts(o, k)), f'Bridge {k}'))
     # the list of Bridges
     o = page_head(f'Bridges · {S.COURSE}', f'{S.COURSE} Bridges, one between each pair of classes.') + band
     o += ('<header class="btop"><div class="in"><div class="eyebrow">' + S.COURSE + ' · ' + esc(TUTH['term']) + '</div><h1>Bridges</h1>'
@@ -367,5 +388,6 @@ def build(here, moodle=None):
     S.write(S.INDEX['bridges'], o)
     if step_report: print('  stepped Bridges (pages/bridge/STEPS.md):\n    ' + '\n    '.join(step_report))
     if wanted: print('  bridge videos wanted:\n    ' + '\n    '.join(wanted))
+    if later: print('  videos kept for later, a passage in their place (<!--INSTEAD:on-->):\n    ' + '\n    '.join(later))
     if warns: print('  BRIDGE STYLE:\n' + '\n'.join(warns))
     return n_br, written

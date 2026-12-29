@@ -79,7 +79,7 @@
   new MutationObserver(function (l) { l.forEach(function (m) { if (m.type === 'characterData') text(m.target); else m.addedNodes.forEach(function (n) { if (n.isConnected) look(n); }); }); }).observe(d.documentElement, { childList: true, subtree: true, characterData: true });
   d.addEventListener('DOMContentLoaded', function () { if (d.body) look(d.body); });          // once more: a number and its unit can come in two pieces
 })();
-</script><link rel="stylesheet" href="../calc.css?v=453f12cb"><script defer src="../calc.js?v=bc903d77" data-mount></script><script defer src="../video-list.js?v=39ebd80d"></script><style>
+</script><link rel="stylesheet" href="../calc.css?v=453f12cb"><script defer src="../calc.js?v=bc903d77" data-mount></script><script type="importmap">{"imports": {"../guide.js": "../guide.js?v=20e3817b", "../bodies.js": "../bodies.js?v=c308b09f", "../book/ix/kit.js": "../book/ix/kit.js?v=6e0fa6bb"}}</script><script defer src="../video-list.js?v=39ebd80d"></script><style>
 .term { cursor: help; border-bottom: 1.5px dotted var(--link, #2a5db0); }
 .term:hover, .term[aria-expanded="true"] { color: var(--link, #2a5db0); } .term:focus-visible { outline: 2px solid var(--link, #2a5db0); outline-offset: 2px; }
 b > .term { font-weight: 700; }
@@ -97,8 +97,18 @@ b > .term { font-weight: 700; }
     <li><b><span class="term" role="button" tabindex="0" data-term="precession" data-def="The slow wobble of the Earth’s axis, once around in about 26,000 years. It slowly changes which star is the pole star." aria-expanded="false">Precession</span>:</b> the Earth’s axis keeps its tilt but slowly swings around a circle, like a wobbling top, once in about <span class="rc-ans" data-rc="precession"><b>26,000 years</b></span>.<span class="rc" data-rc="precession" data-v="e573e169" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">365 days</button><button type="button" class="rc-opt" data-k="1">26,000 years</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="0" hidden>365 days is one orbit around the Sun. The axis swings around very slowly.</span></span></li>
     <li>So the pole star changes: Polaris now, another star when the pyramids were built. The seasons do not change, because the tilt stays the same.</li>
   </ul>
-  <div class="vspace" style="display:contents" data-space="a-s1-06-1" data-title="Eclipses in one drawing"><figure class="card vidf vid-todo"><div class="card-head"><b>▶ Eclipses in one drawing (Seth, 3 minutes or less)</b></div><div class="slot"><span>Video to come</span></div></figure><template class="vs-card"><figure class="card vidf" data-src="https://www.youtube-nocookie.com/embed/YT0YT0YT0YT" data-title="Eclipses in one drawing"><div class="card-head"><b>▶ Eclipses in one drawing</b><span class="sp"></span><a href="https://www.youtube.com/watch?v=YT0YT0YT0YT" target="_blank" rel="noopener">YouTube ↗</a></div><div class="slot"><button type="button" class="load">Play the video here</button></div></figure></template></div>
-  </div><div class="st-step" id="st-2" data-title="Practice: in the planetarium">
+  </div><div class="st-step" id="st-2" data-title="Practice: the eclipse seasons">
+  <p>The Moon’s tilted orbit crosses the Earth’s orbit at two <b>nodes</b>, on opposite sides. The line through them keeps nearly the same direction in space all year:</p>
+  <figure class="ix" data-ix="eclipses-nodes">
+    <p class="ix-ask"><b>Try it:</b> drag the Earth once around the Sun. Stop where the read-out says “<span class="term" role="button" tabindex="0" data-term="eclipse season" data-def="A stretch of about five weeks, twice a year, when the Sun is near a node of the Moon’s orbit and eclipses can happen." aria-expanded="false">Eclipse season</span>”.</p>
+    <div class="ix-fallback">This figure needs JavaScript. In words: only when the line through the nodes points at the Sun do the new and full Moons fall in line with the Sun and the Earth. That happens twice in one trip around the Sun.</div>
+  </figure>
+  <p>So the line of nodes points at the Sun <span class="rc-ans" data-rc="twice"><b>twice</b></span> a year, once for each node. Each time, eclipses are possible for about a month: that is an <b>eclipse season</b>.<span class="rc" data-rc="twice" data-v="08bad544" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">twelve times</button><button type="button" class="rc-opt" data-k="1">twice</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="0" hidden>Follow the line in the figure once around the Sun. How often does it point at the Sun?</span></span></p>
+  <ul class="knowlist">
+    <li>A new Moon in the season makes an eclipse of the Sun.</li>
+    <li>A full Moon in the season makes an eclipse of the Moon, about two weeks before or after it.</li>
+  </ul>
+  </div><div class="st-step" id="st-3" data-title="Practice: in the planetarium">
   <div class="dig-pair"><details class="dig"><summary><span class="dig-k">Dig deeper</span> <span class="dig-t">The wandering pole in the planetarium</span></summary><div class="dig-body">
     <p><a href="/astro-labs/planetarium/" target="_blank" rel="noopener">Open the planetarium</a>, search for Polaris in the box at the top and click it. Click the date and press <b>+100 yr</b> a few times: its <span class="term" role="button" tabindex="0" data-term="declination" data-def="A star’s angle north (+) or south (−) of the celestial equator: a latitude on the sky. It runs from +90° at the north celestial pole to −90° at the south one, and a star keeps its declination all night." aria-expanded="false">declination</span> “of date” changes; the J2000 one does not.</p>
   </div></details><div class="hw-try"><b>Try it in the planetarium (not graded)</b>
@@ -113,7 +123,7 @@ b > .term { font-weight: 700; }
   <p class="moodle-note">In Moodle, the <b>Practice questions</b> are on eclipses (when, where and why red) and on what precession changes and what it does not.</p>
 </div></section>
 
-<section id="ahead"><p class="zone-k"><b>Look ahead: Prepare</b> <span>for class 7, Tuesday, February 16</span></p><h2>The ancient ladder, and how big is the Earth?</h2><div class="st-step" id="st-3" data-title="Prep: the ancient ladder, and how big is the Earth?">
+<section id="ahead"><p class="zone-k"><b>Look ahead: Prepare</b> <span>for class 7, Tuesday, February 16</span></p><h2>The ancient ladder, and how big is the Earth?</h2><div class="st-step" id="st-4" data-title="Prep: the ancient ladder, and how big is the Earth?">
   <p>On Tuesday you are in Alexandria in 240 BC, with no telescope. What can you find out about the Earth, the Moon and the Sun?</p>
   <ul class="knowlist">
     <li><b>What shape is the Earth?</b> New stars come into view as you travel south. The edge of its shadow on the Moon is a second clue.</li>
@@ -123,7 +133,7 @@ b > .term { font-weight: 700; }
     <li>The difference in the noon Sun’s <span class="term" role="button" tabindex="0" data-term="altitude" data-def="Height above the horizon, as an angle: 0° on the horizon, 90° straight overhead." aria-expanded="false">altitude</span> equals the angle between the two cities at the Earth’s center. Then one proportion, with the angle and the distance between the two cities: \[\dfrac{\text{angle}}{360^\circ} = \dfrac{\text{distance}}{\text{circumference}}\]</li>
   </ul>
   <div class="vspace" style="display:contents" data-space="a-s1-06-2" data-title="Two shadows, one Earth: Eratosthenes’s proportion"><figure class="card vidf vid-todo"><div class="card-head"><b>▶ Two shadows, one Earth: Eratosthenes’s proportion (Seth, 3 minutes or less)</b></div><div class="slot"><span>Video to come</span></div></figure><template class="vs-card"><figure class="card vidf" data-src="https://www.youtube-nocookie.com/embed/YT0YT0YT0YT" data-title="Two shadows, one Earth: Eratosthenes’s proportion"><div class="card-head"><b>▶ Two shadows, one Earth: Eratosthenes’s proportion</b><span class="sp"></span><a href="https://www.youtube.com/watch?v=YT0YT0YT0YT" target="_blank" rel="noopener">YouTube ↗</a></div><div class="slot"><button type="button" class="load">Play the video here</button></div></figure></template></div>
-  </div><div class="st-step" id="st-4" data-title="Prep: finding noon">
+  </div><div class="st-step" id="st-5" data-title="Prep: finding noon">
   <div class="hw-try"><b>Practice finding noon (not graded)</b>
     <ol class="hw-steps">
       <li>Open <a href="/astro-labs/planetarium/?t=2027-02-15T17:46:00Z&amp;lat=39.83&amp;lon=-84.89&amp;place=Richmond&amp;tz=America/Indiana/Indianapolis&amp;target=Sun&amp;track=1&amp;fov=40&amp;on=meridian,azGrid&amp;off=atmosphere&amp;play=1&amp;rate=20&amp;task=Press%20pause%20when%20the%20Sun%20sits%20on%20the%20green%20line.%20Then%20read%20the%20clock%20time%20and%20the%20Sun%E2%80%99s%20altitude%2C%20the%20second%20number%20of%20Az%20%2F%20Alt." target="_blank" rel="noopener">Richmond a few minutes before noon by the Sun, on Monday, February 15</a>. The green line is the <span class="term" role="button" tabindex="0" data-term="meridian" data-def="The line across your sky from due north, through the zenith, to due south. A star is at its highest when it crosses the meridian." aria-expanded="false">meridian</span>. The clock runs fast: 20 seconds go by every second.</li>
@@ -139,7 +149,7 @@ b > .term { font-weight: 700; }
   <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on the evidence for a round Earth, the order of the rungs, and the proportion on a made-up planet.</p>
 </div></section>
 
-<section id="memorize"><p class="zone-k"><b>Memorize me</b> <span>know these by heart</span></p><h2 class="vh">Memorize me</h2><div class="st-step" id="st-5" data-title="Memorize me">
+<section id="memorize"><p class="zone-k"><b>Memorize me</b> <span>know these by heart</span></p><h2 class="vh">Memorize me</h2><div class="st-step" id="st-6" data-title="Memorize me">
   <ul>
     <li>Eclipse: a new or <span class="term" role="button" tabindex="0" data-term="full moon" data-def="The phase when the Moon is opposite the Sun in our sky and we see its whole lit side. It rises at sunset." aria-expanded="false">full Moon</span> at a <span class="term" role="button" tabindex="0" data-term="node" data-def="One of the two points where the Moon’s tilted orbit crosses the plane of the Earth’s orbit. Eclipses happen only when a new or full moon is near a node." aria-expanded="false">node</span>.</li>
     <li><span class="term" role="button" tabindex="0" data-term="precession" data-def="The slow wobble of the Earth’s axis, once around in about 26,000 years. It slowly changes which star is the pole star." aria-expanded="false">Precession</span>: the axis swings around once in about 26,000 years; it changes the pole star, not the seasons.</li>
@@ -235,7 +245,7 @@ addEventListener('load', () => {
     banner.hidden = false;
   }).catch(function () {});
 })();
-</script><script src="steps.js?v=2cc36135"></script><script>
+</script><script src="steps.js?v=2cc36135"></script><script type="module" src="../book/ix/eclipses.js?v=8e39357c"></script><script>
 // A glossary word: a click shows its definition in a small card under the word; a click anywhere else, or Esc, closes it.
 // Esc puts the keyboard back on the word.
 (function () {

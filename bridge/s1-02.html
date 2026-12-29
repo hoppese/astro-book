@@ -79,7 +79,7 @@
   new MutationObserver(function (l) { l.forEach(function (m) { if (m.type === 'characterData') text(m.target); else m.addedNodes.forEach(function (n) { if (n.isConnected) look(n); }); }); }).observe(d.documentElement, { childList: true, subtree: true, characterData: true });
   d.addEventListener('DOMContentLoaded', function () { if (d.body) look(d.body); });          // once more: a number and its unit can come in two pieces
 })();
-</script><link rel="stylesheet" href="../calc.css?v=453f12cb"><script defer src="../calc.js?v=bc903d77" data-mount></script><script defer src="../video-list.js?v=39ebd80d"></script><style>
+</script><link rel="stylesheet" href="../calc.css?v=453f12cb"><script defer src="../calc.js?v=bc903d77" data-mount></script><style>
 .term { cursor: help; border-bottom: 1.5px dotted var(--link, #2a5db0); }
 .term:hover, .term[aria-expanded="true"] { color: var(--link, #2a5db0); } .term:focus-visible { outline: 2px solid var(--link, #2a5db0); outline-offset: 2px; }
 b > .term { font-weight: 700; }
@@ -98,8 +98,92 @@ b > .term { font-weight: 700; }
     <li><b>The activity:</b> Polaris is not exactly at the pole, so it traces a small circle. Its greatest and least <span class="term" role="button" tabindex="0" data-term="altitude" data-def="Height above the horizon, as an angle: 0° on the horizon, 90° straight overhead." aria-expanded="false">altitude</span> in a day, averaged, give the height of the pole: your <span class="term" role="button" tabindex="0" data-term="latitude" data-def="How far north or south of the equator you are, as an angle: 0° at the equator, 90° N at the North Pole, 90° S at the South Pole. Richmond is at about 40° N." aria-expanded="false">latitude</span>.</li>
     <li>Near the <span class="term" role="button" tabindex="0" data-term="horizon" data-def="The line all around you where the sky meets the ground. Altitude is measured up from it." aria-expanded="false">horizon</span> the air bends starlight and lifts stars a little: <span class="rc-ans" data-rc="refraction"><b>refraction</b></span>.<span class="rc" data-rc="refraction" data-v="65a9cfa9" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">precession</button><button type="button" class="rc-opt" data-k="1">refraction</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="0" hidden><span class="term" role="button" tabindex="0" data-term="precession" data-def="The slow wobble of the Earth’s axis, once around in about 26,000 years. It slowly changes which star is the pole star." aria-expanded="false">Precession</span> is a slow swing of the Earth’s axis over thousands of years. The bending of light by air has its own name.</span></span></li>
   </ul>
-  </div><div class="st-step" id="st-2" data-title="Practice: in the planetarium">
-  <div class="vspace" style="display:contents" data-space="a-s1-02-1" data-title="Star tracks looking north, east, south and west"><figure class="card vidf vid-todo"><div class="card-head"><b>▶ Star tracks looking north, east, south and west (Seth, 3 minutes or less)</b></div><div class="slot"><span>Video to come</span></div></figure><template class="vs-card"><figure class="card vidf" data-src="https://www.youtube-nocookie.com/embed/YT0YT0YT0YT" data-title="Star tracks looking north, east, south and west"><div class="card-head"><b>▶ Star tracks looking north, east, south and west</b><span class="sp"></span><a href="https://www.youtube.com/watch?v=YT0YT0YT0YT" target="_blank" rel="noopener">YouTube ↗</a></div><div class="slot"><button type="button" class="load">Play the video here</button></div></figure></template></div>
+  </div><div class="st-step" id="st-2" data-title="Practice: north, south and west">
+  <p>Every star shares one turning, around the pole, but the tracks look different in each direction. Here are two hours of star tracks from Richmond:</p>
+  <figure><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px"><svg class="fig" viewBox="0 0 250 210" role="img" aria-labelledby="bridge-look-north-t bridge-look-north-d"><title id="bridge-look-north-t">Looking north</title><desc id="bridge-look-north-d">Two hours of star tracks, looking north from latitude 40 degrees north. The tracks are parts of circles around Polaris, which hardly moves.</desc>
+<defs><clipPath id="bridge-look-north-c1"><rect x="0" y="0" width="250" height="172" rx="6"/></clipPath></defs>
+<rect x="0" y="0" width="250" height="180" rx="6" fill="#0d1628"/><g clip-path="url(#bridge-look-north-c1)">
+<path d="M120,98.7 L119.6,98.9 L119.1,99.1 L118.7,99.3 L118.2,99.5 L117.8,99.8 L117.3,100.1 L116.9,100.3 L116.5,100.6 L116.1,100.9 L115.7,101.2 L115.3,101.6 L114.9,101.9 L114.6,102.3 L114.2,102.6 L113.9,103" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M111.4,117.3 L111.6,117.7 L111.8,118.2 L112,118.6 L112.3,119.1 L112.5,119.5 L112.8,120 L113,120.4 L113.3,120.8 L113.6,121.2 L114,121.6 L114.3,122 L114.6,122.3 L115,122.7 L115.4,123 L115.7,123.4" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M129.9,125.9 L130.4,125.7 L130.9,125.5 L131.3,125.3 L131.8,125 L132.2,124.8 L132.6,124.5 L133.1,124.3 L133.5,124 L133.9,123.7 L134.3,123.4 L134.6,123 L135,122.7 L135.4,122.3 L135.7,122 L136,121.6" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M138.6,107.4 L138.4,106.9 L138.2,106.4 L138,106 L137.8,105.5 L137.5,105.1 L137.3,104.7 L137,104.2 L136.7,103.8 L136.4,103.4 L136.1,103 L135.8,102.6 L135.4,102.3 L135.1,101.9 L134.7,101.6 L134.3,101.2" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M96.8,104.9 L96.6,105.8 L96.4,106.8 L96.2,107.8 L96.1,108.8 L96,109.9 L95.9,110.9 L95.9,111.9 L95.9,112.9 L95.9,113.9 L96,114.9 L96.1,115.9 L96.3,116.9 L96.5,117.9 L96.7,118.9 L96.9,119.9" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M117.5,140.3 L118.5,140.6 L119.5,140.8 L120.5,141 L121.5,141.1 L122.5,141.2 L123.5,141.3 L124.5,141.3 L125.5,141.3 L126.5,141.3 L127.5,141.2 L128.5,141.1 L129.5,141 L130.5,140.8 L131.5,140.6 L132.5,140.3" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M153.1,119.9 L153.3,118.9 L153.5,117.9 L153.7,116.9 L153.9,115.9 L154,114.9 L154.1,113.9 L154.1,112.9 L154.1,111.9 L154.1,110.9 L154,109.9 L153.9,108.8 L153.8,107.8 L153.6,106.8 L153.4,105.8 L153.2,104.9" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M132.6,84.1 L131.6,83.9 L130.6,83.7 L129.6,83.5 L128.6,83.3 L127.6,83.2 L126.5,83.2 L125.5,83.1 L124.5,83.1 L123.5,83.2 L122.4,83.2 L121.4,83.3 L120.4,83.5 L119.4,83.7 L118.4,83.9 L117.4,84.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M117.2,68.6 L115.7,68.9 L114.2,69.2 L112.7,69.6 L111.2,70.1 L109.7,70.6 L108.3,71.2 L106.9,71.8 L105.4,72.4 L104.1,73.1 L102.7,73.9 L101.4,74.7 L100.1,75.6 L98.8,76.5 L97.6,77.4 L96.4,78.4" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M81.5,120.2 L81.8,121.7 L82.2,123.2 L82.6,124.7 L83.1,126.1 L83.6,127.6 L84.1,129 L84.8,130.4 L85.4,131.8 L86.1,133.2 L86.9,134.5 L87.7,135.8 L88.5,137.1 L89.4,138.4 L90.4,139.6 L91.3,140.8" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M132.6,155.7 L134.1,155.4 L135.6,155 L137.1,154.6 L138.5,154.2 L140,153.7 L141.4,153.2 L142.8,152.6 L144.2,151.9 L145.6,151.2 L146.9,150.5 L148.3,149.7 L149.5,148.9 L150.8,148 L152,147.1 L153.2,146.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M168.6,104.8 L168.3,103.3 L168,101.8 L167.6,100.3 L167.2,98.8 L166.7,97.3 L166.1,95.9 L165.6,94.5 L164.9,93 L164.2,91.7 L163.5,90.3 L162.7,89 L161.9,87.7 L161,86.4 L160.1,85.1 L159.1,83.9" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M78.6,73.8 L77.3,75.4 L76,77.1 L74.8,78.9 L73.7,80.6 L72.6,82.5 L71.6,84.3 L70.7,86.2 L69.8,88.1 L69,90.1 L68.3,92.1 L67.6,94.1 L67.1,96.1 L66.5,98.1 L66.1,100.2 L65.7,102.2" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M86.8,158.3 L88.4,159.6 L90.1,160.8 L91.8,162 L93.5,163.1 L95.3,164.1 L97.1,165.1 L99,166.1 L100.8,166.9 L102.8,167.7 L104.7,168.5 L106.7,169.1 L108.6,169.7 L110.6,170.3 L112.7,170.7 L114.7,171.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M170.6,151 L172,149.4 L173.2,147.7 L174.4,146 L175.6,144.3 L176.7,142.5 L177.7,140.7 L178.7,138.9 L179.6,137 L180.4,135.1 L181.2,133.1 L181.9,131.2 L182.5,129.2 L183.1,127.2 L183.6,125.1 L184,123.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M164,66.2 L162.4,64.9 L160.7,63.6 L158.9,62.4 L157.2,61.2 L155.4,60.1 L153.5,59.1 L151.6,58.1 L149.7,57.2 L147.8,56.3 L145.8,55.6 L143.8,54.9 L141.8,54.2 L139.7,53.7 L137.6,53.2 L135.6,52.8" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="125" cy="112.3" r="2.6" fill="#ffd36b"/><text x="133" y="116.3" font-size="13" fill="#e8edf6" stroke="#0d1628" stroke-width="5" paint-order="stroke" font-family="var(--sans)">Polaris</text>
+</g>
+<rect x="0" y="172" width="250" height="38" fill="#3b4a38"/>
+<text x="8" y="196" text-anchor="start" font-size="15" font-weight="500" fill="#fff" font-family="var(--sans)">west</text>
+<text x="125" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="var(--sans)">north</text>
+<text x="242" y="196" text-anchor="end" font-size="15" font-weight="500" fill="#fff" font-family="var(--sans)">east</text>
+</svg><svg class="fig" viewBox="0 0 250 210" role="img" aria-labelledby="bridge-look-south-t bridge-look-south-d"><title id="bridge-look-south-t">Looking south</title><desc id="bridge-look-south-d">Two hours of star tracks, looking south from latitude 40 degrees north. The stars cross the sky in low arches from left, the east, to right, the west.</desc>
+<defs><clipPath id="bridge-look-south-c1"><rect x="0" y="0" width="250" height="172" rx="6"/></clipPath></defs>
+<rect x="0" y="0" width="250" height="180" rx="6" fill="#0d1628"/><g clip-path="url(#bridge-look-south-c1)">
+<path d="M53.1,71.1 L56.7,71.1 L60.1,71.1 L63.6,71.1 L67,71.1 L70.3,71.1 L73.6,71.1 L76.9,71.1 L80.1,71.1 L83.3,71.1 L86.5,71.1 L89.7,71.1 L92.8,71.1 L96,71.1 L99.1,71.1 L102.2,71.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M108.2,71.1L97.4,74.7L97.4,67.5Z" fill="#ffd36b"/>
+<path d="M132.6,71.1 L135.6,71.1 L138.7,71.1 L141.7,71.1 L144.8,71.1 L147.8,71.1 L150.9,71.1 L154,71.1 L157.2,71.1 L160.3,71.1 L163.5,71.1 L166.7,71.1 L169.9,71.1 L173.1,71.1 L176.4,71.1 L179.7,71.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M185.7,71.1L174.9,74.7L174.9,67.5Z" fill="#ffd36b"/>
+<path d="M87.2,93.7 L90.3,93.5 L93.4,93.3 L96.4,93.2 L99.5,93.1 L102.5,93 L105.5,92.9 L108.6,92.8 L111.6,92.7 L114.6,92.7 L117.5,92.7 L120.5,92.6 L123.5,92.6 L126.5,92.6 L129.5,92.6 L132.5,92.7" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M138.5,92.7L127.6,96.2L127.7,89Z" fill="#ffd36b"/>
+<path d="M167.5,93.9 L170.7,94.1 L173.9,94.4 L177.1,94.6 L180.4,94.8 L183.7,95.1 L187,95.4 L190.4,95.7 L193.8,96.1 L197.3,96.4 L200.8,96.8 L204.4,97.2 L208,97.6 L211.7,98.1 L215.4,98.6 L219.2,99.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M225.2,99.9L214,102L215,94.9Z" fill="#ffd36b"/>
+<path d="M47.3,125.9 L50.6,125 L53.9,124.2 L57.1,123.5 L60.3,122.8 L63.5,122.2 L66.6,121.5 L69.7,121 L72.8,120.4 L75.8,119.9 L78.8,119.5 L81.8,119 L84.8,118.6 L87.8,118.3 L90.7,117.9 L93.6,117.6" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M99.6,117L89.2,121.7L88.5,114.6Z" fill="#ffd36b"/>
+<path d="M110.8,116.4 L113.7,116.2 L116.5,116.2 L119.3,116.1 L122.2,116.1 L125,116 L127.8,116.1 L130.7,116.1 L133.5,116.2 L136.3,116.2 L139.2,116.4 L142,116.5 L144.9,116.7 L147.7,116.9 L150.6,117.1 L153.5,117.3" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M159.5,117.9L148.4,120.5L149,113.3Z" fill="#ffd36b"/>
+<path d="M171.2,119.5 L174.2,119.9 L177.2,120.4 L180.3,121 L183.4,121.5 L186.5,122.2 L189.7,122.8 L192.9,123.5 L196.1,124.2 L199.4,125 L202.7,125.9 L206,126.7 L209.4,127.7 L212.9,128.7 L216.4,129.7 L219.9,130.8" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M225.7,132.6L214.3,132.8L216.4,126Z" fill="#ffd36b"/>
+<path d="M86.1,143.2 L88.7,142.7 L91.4,142.2 L94,141.7 L96.6,141.3 L99.2,140.9 L101.8,140.6 L104.4,140.3 L107,140 L109.6,139.8 L112.2,139.6 L114.7,139.4 L117.3,139.3 L119.9,139.2 L122.4,139.1 L125,139.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M131,139.1L120.2,142.7L120.2,135.6Z" fill="#ffd36b"/>
+<path d="M135.3,139.4 L137.8,139.6 L140.4,139.8 L143,140 L145.6,140.3 L148.2,140.6 L150.8,140.9 L153.4,141.3 L156,141.7 L158.6,142.2 L161.3,142.7 L163.9,143.2 L166.6,143.8 L169.2,144.4 L171.9,145.1 L174.6,145.8" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M180.4,147.4L169.1,148.1L170.9,141.1Z" fill="#ffd36b"/>
+</g>
+<rect x="0" y="172" width="250" height="38" fill="#3b4a38"/>
+<text x="8" y="196" text-anchor="start" font-size="15" font-weight="500" fill="#fff" font-family="var(--sans)">east</text>
+<text x="125" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="var(--sans)">south</text>
+<text x="242" y="196" text-anchor="end" font-size="15" font-weight="500" fill="#fff" font-family="var(--sans)">west</text>
+</svg><svg class="fig" viewBox="0 0 250 210" role="img" aria-labelledby="bridge-look-west-t bridge-look-west-d"><title id="bridge-look-west-t">Looking west</title><desc id="bridge-look-west-d">Two hours of star tracks, looking west from latitude 40 degrees north. The stars go down at a slant toward the right, the north.</desc>
+<defs><clipPath id="bridge-look-west-c1"><rect x="0" y="0" width="250" height="172" rx="6"/></clipPath></defs>
+<rect x="0" y="0" width="250" height="180" rx="6" fill="#0d1628"/><g clip-path="url(#bridge-look-west-c1)">
+<path d="M130.4,106.7 L131.7,108.8 L133.1,111 L134.5,113.1 L135.9,115.2 L137.3,117.3 L138.8,119.3 L140.3,121.3 L141.9,123.3 L143.4,125.3 L145,127.3 L146.6,129.2 L148.3,131.2 L150,133.1 L151.7,135 L153.5,136.8" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M157.6,141.2L147.5,135.8L152.8,130.9Z" fill="#ffd36b"/>
+<path d="M111.4,63.6 L112.3,66.4 L113.1,69.1 L114,71.8 L115,74.5 L115.9,77.1 L116.9,79.6 L117.9,82.2 L119,84.7 L120.1,87.1 L121.2,89.5 L122.3,91.9 L123.5,94.3 L124.7,96.6 L125.9,98.9 L127.1,101.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M130,106.4L121.7,98.7L128,95.2Z" fill="#ffd36b"/>
+<path d="M118.5,125.6 L120.1,127.9 L121.7,130.1 L123.3,132.4 L125,134.6 L126.7,136.8 L128.4,139 L130.1,141.2 L131.9,143.3 L133.7,145.5 L135.5,147.6 L137.3,149.7 L139.2,151.8 L141.1,153.9 L143,156 L145,158.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M149.1,162.5L139.1,157.1L144.3,152.2Z" fill="#ffd36b"/>
+<path d="M94.1,83 L95.4,85.8 L96.7,88.5 L98.1,91.2 L99.4,93.9 L100.8,96.5 L102.2,99.1 L103.6,101.7 L105,104.2 L106.4,106.7 L107.8,109.1 L109.3,111.6 L110.8,114 L112.3,116.4 L113.8,118.7 L115.3,121" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M118.6,126L109.7,119L115.7,115Z" fill="#ffd36b"/>
+<path d="M96,134.2 L97.7,136.7 L99.4,139.1 L101.2,141.5 L102.9,143.9 L104.7,146.2 L106.4,148.6 L108.2,150.9 L110,153.3 L111.8,155.6 L113.6,158 L115.5,160.3 L117.3,162.7 L119.2,165 L121.1,167.3 L123,169.7" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M126.9,174.3L117.2,168.2L122.8,163.7Z" fill="#ffd36b"/>
+<path d="M62.5,80 L64.2,83.1 L65.9,86.1 L67.6,89.1 L69.3,92.1 L70.9,95 L72.6,97.8 L74.3,100.6 L75.9,103.4 L77.6,106.1 L79.3,108.8 L80.9,111.5 L82.6,114.1 L84.2,116.7 L85.9,119.3 L87.6,121.8" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M90.9,126.9L81.9,119.8L87.9,115.9Z" fill="#ffd36b"/>
+<path d="M60.4,121.4 L62.3,124 L64.2,126.6 L66,129.2 L67.8,131.7 L69.7,134.2 L71.5,136.7 L73.3,139.2 L75.1,141.7 L76.9,144.2 L78.7,146.6 L80.5,149.1 L82.3,151.5 L84.1,154 L85.9,156.4 L87.7,158.8" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M91.2,163.6L81.9,157.1L87.7,152.8Z" fill="#ffd36b"/>
+<path d="M25.2,70.8 L27.5,74.3 L29.8,77.6 L32.1,80.9 L34.3,84.1 L36.4,87.2 L38.6,90.3 L40.7,93.4 L42.8,96.4 L44.8,99.3 L46.8,102.2 L48.9,105 L50.8,107.9 L52.8,110.6 L54.7,113.4 L56.6,116.1" fill="none" stroke="#c9d6ee" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M60.1,121L50.9,114.2L56.8,110.1Z" fill="#ffd36b"/>
+</g>
+<rect x="0" y="172" width="250" height="38" fill="#3b4a38"/>
+<text x="8" y="196" text-anchor="start" font-size="15" font-weight="500" fill="#fff" font-family="var(--sans)">south</text>
+<text x="125" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="var(--sans)">west</text>
+<text x="242" y="196" text-anchor="end" font-size="15" font-weight="500" fill="#fff" font-family="var(--sans)">north</text>
+</svg></div>
+    <figcaption>North: parts of circles around Polaris. South: low arches. West: down at a slant.</figcaption></figure>
+  <ul class="knowlist">
+    <li><b>South:</b> the stars cross from east to <span class="rc-ans" data-rc="south"><b>west</b></span>, highest in the middle.<span class="rc" data-rc="south" data-v="88920979" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">east</button><button type="button" class="rc-opt" data-k="1">west</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="0" hidden>That is where they come from. Follow an arrow in the middle picture.</span></span></li>
+    <li><b>West:</b> they go down at a slant, not straight down, leaning toward the north.</li>
+    <li><b>North:</b> they circle. Which way around? Watch it in the planetarium, the next step.</li>
+    <li><b>East:</b> not drawn. It is the mirror picture of the west: the same stars came up there hours earlier.</li>
+  </ul>
+  </div><div class="st-step" id="st-3" data-title="Practice: in the planetarium">
   <div class="dig-pair"><details class="dig"><summary><span class="dig-k">Dig deeper</span> <span class="dig-t">A star you cannot see from Greece</span></summary><div class="dig-body">
     <p>The same idea, two thousand years ago: Canopus stands higher in Alexandria than in Rhodes, to the north. <a href="/astro-labs/planetarium/guide/canopus.html">The Canopus activity</a> measures the difference. Not graded.</p>
   </div></details><div class="hw-try"><b>Try it in the planetarium (not graded)</b>
@@ -114,7 +198,7 @@ b > .term { font-weight: 700; }
 </div></section>
 
 <section id="ahead"><p class="zone-k"><b>Look ahead: Prepare</b> <span>for class 3, Tuesday, February 2</span></p><h2>Races across the sky, and your first telescope images</h2>
-  <div class="st-step" id="st-3" data-title="Prep: races across the sky">
+  <div class="st-step" id="st-4" data-title="Prep: races across the sky">
   <p>Tuesday starts with two races to predict: a star against the Sun, and the Sun against the Moon. Then you measure your own first telescope images.</p>
   <ul class="knowlist">
     <li>The Earth does two things at once. It <b>spins</b> on its axis, and it <b>moves along its orbit</b>, all the way around the Sun (360°) in about <span class="rc-ans" data-rc="orbit">365 days</span>. So it moves a small step along its orbit every day.<span class="rc" data-rc="orbit" data-v="5f21e3e8" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">24 hours</button><button type="button" class="rc-opt" data-k="1">365 days</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="0" hidden>24 hours is the spin. Going all the way around the Sun takes a year.</span></span></li>
@@ -122,14 +206,39 @@ b > .term { font-weight: 700; }
     <li>A <b><span class="term" role="button" tabindex="0" data-term="solar day" data-def="The time from one local noon to the next: 24 hours on average. It is about 4 minutes longer than a sidereal day." aria-expanded="false">solar day</span></b> is noon to noon: the Sun back on the <span class="term" role="button" tabindex="0" data-term="meridian" data-def="The line across your sky from due north, through the zenith, to due south. A star is at its highest when it crosses the meridian." aria-expanded="false">meridian</span>. Our clocks keep it, <span class="rc-ans" data-rc="clockday">24 hours</span> on average.<span class="rc" data-rc="clockday" data-v="2fa20401" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">24 hours</button><button type="button" class="rc-opt" data-k="1">365 days</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="1" hidden>That is about a year, one trip around the Sun. A solar day is one turn, from noon to noon.</span></span></li>
     <li>A <b><span class="term" role="button" tabindex="0" data-term="sidereal day" data-def="The time for the stars to return to the same place in your sky: 23 hours 56 minutes, one true turn of the Earth." aria-expanded="false">sidereal day</span></b> (“star day”) is the time for a star to come back to the meridian. The two days are not the same length: bring a guess for which is longer.</li>
   </ul>
-  <div class="vspace" style="display:contents" data-space="a-s1-02-2" data-title="Spinning and orbiting at the same time"><figure class="card vidf vid-todo"><div class="card-head"><b>▶ Spinning and orbiting at the same time (Seth, 3 minutes or less)</b></div><div class="slot"><span>Video to come</span></div></figure><template class="vs-card"><figure class="card vidf" data-src="https://www.youtube-nocookie.com/embed/YT0YT0YT0YT" data-title="Spinning and orbiting at the same time"><div class="card-head"><b>▶ Spinning and orbiting at the same time</b><span class="sp"></span><a href="https://www.youtube.com/watch?v=YT0YT0YT0YT" target="_blank" rel="noopener">YouTube ↗</a></div><div class="slot"><button type="button" class="load">Play the video here</button></div></figure></template></div>
+  </div><div class="st-step" id="st-5" data-title="Prep: spinning and orbiting">
+  <p><b>How fast does a planet’s sky turn?</b> To find out, share the full turn, <span class="rc-ans" data-rc="share">360°</span>, out over the hours. Jupiter spins once in about 10 hours:<span class="rc" data-rc="share" data-v="26992b74" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">360°</button><button type="button" class="rc-opt" data-k="1">180°</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="1" hidden>That is half a turn, noon to midnight.</span></span></p>
+  <figure><div style="max-width:430px;margin:auto"><svg class="fig" viewBox="0 0 440 216" role="img" aria-labelledby="bridge-ten-slices-t bridge-ten-slices-d"><title id="bridge-ten-slices-t">One turn of Jupiter in ten slices</title><desc id="bridge-ten-slices-d">Jupiter seen from above its pole, cut like a pie into ten equal slices. One slice is colored: one hour of turning. All ten make one full turn, 360 degrees.</desc>
+<circle cx="150" cy="112" r="88" fill="#ecdcbc"/>
+<circle cx="150" cy="112" r="79.2" fill="none" stroke="#b98b62" stroke-opacity="0.45" stroke-width="5"/>
+<circle cx="150" cy="112" r="59.8" fill="none" stroke="#b98b62" stroke-opacity="0.45" stroke-width="9"/>
+<circle cx="150" cy="112" r="37" fill="none" stroke="#b98b62" stroke-opacity="0.45" stroke-width="5"/>
+<path d="M150,112 L150,24 L154.6,24.1 L159.2,24.5 L163.8,25.1 L168.3,25.9 L172.8,27 L177.2,28.3 L181.5,29.8 L185.8,31.6 L190,33.6 L194,35.8 L197.9,38.2 L201.7,40.8Z" fill="#d2691e" fill-opacity="0.45"/>
+<line x1="150" y1="112" x2="150" y2="24" stroke="#4a3520" stroke-width="1.2"/>
+<line x1="150" y1="112" x2="201.7" y2="40.8" stroke="#4a3520" stroke-width="1.2"/>
+<line x1="150" y1="112" x2="233.7" y2="84.8" stroke="#4a3520" stroke-width="1.2"/>
+<line x1="150" y1="112" x2="233.7" y2="139.2" stroke="#4a3520" stroke-width="1.2"/>
+<line x1="150" y1="112" x2="201.7" y2="183.2" stroke="#4a3520" stroke-width="1.2"/>
+<line x1="150" y1="112" x2="150" y2="200" stroke="#4a3520" stroke-width="1.2"/>
+<line x1="150" y1="112" x2="98.3" y2="183.2" stroke="#4a3520" stroke-width="1.2"/>
+<line x1="150" y1="112" x2="66.3" y2="139.2" stroke="#4a3520" stroke-width="1.2"/>
+<line x1="150" y1="112" x2="66.3" y2="84.8" stroke="#4a3520" stroke-width="1.2"/>
+<line x1="150" y1="112" x2="98.3" y2="40.8" stroke="#4a3520" stroke-width="1.2"/>
+<circle cx="150" cy="112" r="88" fill="none" stroke="#4a3520" stroke-width="1.4"/>
+<line x1="239" y1="24.6" x2="179" y2="22.6" fill="none" stroke="#66717d" style="stroke:var(--f-muted,#66717d)" stroke-width="0.9" stroke-linecap="round"/>
+<text x="245" y="28.6" font-family="Source Sans 3, system-ui, sans-serif" font-size="15" font-weight="600" fill="#d2691e" style="font-family:var(--sans,'Source Sans 3',system-ui,sans-serif);fill:#d2691e;paint-order:stroke;stroke:var(--paper,#fffdf8);stroke-width:3.5px;stroke-linejoin:round">1 hour: one slice</text>
+<text x="262" y="104" font-family="Source Sans 3, system-ui, sans-serif" font-size="15" font-weight="600" fill="#2a323d" style="font-family:var(--sans,'Source Sans 3',system-ui,sans-serif);fill:var(--f-ink,#2a323d);paint-order:stroke;stroke:var(--paper,#fffdf8);stroke-width:3.5px;stroke-linejoin:round">all 10 slices:</text><text x="262" y="124" font-family="Source Sans 3, system-ui, sans-serif" font-size="15" font-weight="600" fill="#2a323d" style="font-family:var(--sans,'Source Sans 3',system-ui,sans-serif);fill:var(--f-ink,#2a323d);paint-order:stroke;stroke:var(--paper,#fffdf8);stroke-width:3.5px;stroke-linejoin:round">one full turn, 360°</text>
+<text x="262" y="190" font-family="Source Sans 3, system-ui, sans-serif" font-size="13.5" font-weight="500" fill="#66717d" style="font-family:var(--sans,'Source Sans 3',system-ui,sans-serif);fill:var(--f-muted,#66717d);paint-order:stroke;stroke:var(--paper,#fffdf8);stroke-width:3.5px;stroke-linejoin:round">Jupiter from above its pole</text>
+</svg></div>
+    <figcaption>One turn of Jupiter in ten slices: \( \dfrac{360°}{10\ \text{h}} = 36° \) every hour.</figcaption></figure>
+  <p>The orbit works the same way, with days in place of hours, and it is far slower. Both happen at once, so try them together:</p>
   <div class="hw-try"><b>Try it (not graded)</b>
     <ol class="hw-steps">
       <li>Stand facing a lamp (the Sun): it is noon for you. Turn around once on the spot while taking one small step sideways around the lamp.</li>
       <li>After exactly one full turn, are you facing the lamp again? Which way do you still have to turn?</li>
     <li class="rc-li"><span class="rc rc-try" data-rc="try-lamp" data-v="ab0188a8" role="group" aria-label="What did you see? (not graded)" hidden><span class="rc-head"><span class="rc-k">What did you see?</span> <span class="rc-ng">not graded</span></span><span class="rc-ask">In this model, the small sideways step around the lamp stands for…</span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">the Earth spinning on its axis</button><button type="button" class="rc-opt" data-k="1">the Earth moving along its orbit</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="0" hidden>Turning on the spot is the spin. The step around the lamp is the other motion.</span></span></li></ol>
   </div>
-  </div><div class="st-step" id="st-4" data-title="Prep: your first telescope images">
+  </div><div class="st-step" id="st-6" data-title="Prep: your first telescope images">
   <p><b>Your first images:</b> check on Skynet that your Moon and Jupiter have come back. Bring a charged laptop and your Skynet sign-in.</p>
   <div class="dig-pair"><details class="dig"><summary><span class="dig-k">Dig deeper</span> <span class="dig-t">What you will do with the images</span></summary><div class="dig-body">
     <p>Part B of <a href="/astro-labs/planetarium/guide/skynet-first-images.html#scale">the first-images guide</a>: count pixels across Jupiter and the Moon, turn them into angles, and compare. Skim it before class.</p>
@@ -141,7 +250,7 @@ b > .term { font-weight: 700; }
   <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on the solar and the sidereal day, and how fast the sky turns.</p>
 </div></section>
 
-<section id="memorize"><p class="zone-k"><b>Memorize me</b> <span>know these by heart</span></p><h2 class="vh">Memorize me</h2><div class="st-step" id="st-5" data-title="Memorize me">
+<section id="memorize"><p class="zone-k"><b>Memorize me</b> <span>know these by heart</span></p><h2 class="vh">Memorize me</h2><div class="st-step" id="st-7" data-title="Memorize me">
   <ul>
     <li>A finger at arm’s length is about 1°; a fist about 10°.</li>
     <li>Looking north, the sky turns counterclockwise around the pole. <span class="term" role="button" tabindex="0" data-term="circumpolar" data-def="A star that circles the celestial pole without ever setting, as seen from your latitude." aria-expanded="false">Circumpolar</span> stars never set.</li>

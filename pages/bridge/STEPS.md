@@ -46,13 +46,34 @@ One block in the Bridge source, right after the `<!--QUESTION:...-->` line:
 - Ids are letters, digits and dashes, unique in the Bridge. Progress is saved by id, so renaming an id resets only
   that check; order does not matter.
 
+## A passage in place of a video
+
+Seth, 2026-12-29: this term most videos wait, and a short passage takes their place; the video can come back. The passage stands right
+after the video's tag, with its own step title and checks:
+
+    <!--VIDEO:todo|Title (Seth, 3 minutes or less)-->
+    <!--INSTEAD:on-->
+    <!--STEP:the passage's title-->
+    <!--CHECKS
+    id: back | words quoted from the passage | the blank
+      ...
+    -->
+    ... the passage: short, a figure or a small interactive where it helps ...
+    <!--/INSTEAD-->
+
+- `on` shows the passage and hides the video's box. `off` brings the box back and hides the passage with its checks. Nothing is deleted.
+- The passage teaches with its own example. It never gives the answer to a graded question of any Bridge.
+- What follows the passage up to the next `<!--STEP:-->` belongs to its step, or to the step before it when the switch is off.
+- Figures: a still (`<!--FIG:name-->`; the Bridges' own come from `figs/bridge.py`), or an interactive one,
+  `<figure class="ix" data-ix="name">`: a book chapter's by its name (`book/ix/`), or one of the Bridges' own (`ix.js`).
+
 ## Choosing steps
 
 - Each section is one step unless `<!--STEP:title-->` cuts it. Put a marker at the top level of a section (between
   boxes, never inside a list or a box). A marker right after the `<h2>` names the section's first step; otherwise the
   first step is titled with the section's topic. Titles get "Practice: " or "Prep: " in front.
 - Natural cuts: the reading, then a sim or a Try it box with what follows it; a second topic in the Prep ("the noon
-  project", "your first telescope images", "your project’s requests"). Bridges have 5 steps (Bridge 4 has 6).
+  project", "your first telescope images", "your project’s requests"). Most Bridges have 5 or 6 steps (7 where passages stand in for two videos).
 - Memorize me is always the last step, and has no checks. Every other step must have at least one check (the build
   stops otherwise): join a step with nothing to do to its neighbor.
 

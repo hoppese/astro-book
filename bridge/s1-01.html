@@ -79,7 +79,7 @@
   new MutationObserver(function (l) { l.forEach(function (m) { if (m.type === 'characterData') text(m.target); else m.addedNodes.forEach(function (n) { if (n.isConnected) look(n); }); }); }).observe(d.documentElement, { childList: true, subtree: true, characterData: true });
   d.addEventListener('DOMContentLoaded', function () { if (d.body) look(d.body); });          // once more: a number and its unit can come in two pieces
 })();
-</script><link rel="stylesheet" href="../calc.css?v=453f12cb"><script defer src="../calc.js?v=bc903d77" data-mount></script><script defer src="../video-list.js?v=39ebd80d"></script><style>
+</script><link rel="stylesheet" href="../calc.css?v=453f12cb"><script defer src="../calc.js?v=bc903d77" data-mount></script><script type="importmap">{"imports": {"../guide.js": "../guide.js?v=20e3817b", "../bodies.js": "../bodies.js?v=c308b09f", "../book/ix/kit.js": "../book/ix/kit.js?v=6e0fa6bb"}}</script><script defer src="../video-list.js?v=39ebd80d"></script><style>
 .term { cursor: help; border-bottom: 1.5px dotted var(--link, #2a5db0); }
 .term:hover, .term[aria-expanded="true"] { color: var(--link, #2a5db0); } .term:focus-visible { outline: 2px solid var(--link, #2a5db0); outline-offset: 2px; }
 b > .term { font-weight: 700; }
@@ -111,8 +111,22 @@ b > .term { font-weight: 700; }
     <li>A dimensional problem often needs a <b>constant of nature</b>. How long does light take from the Moon to us? You need the speed of light, 300,000 km every second: a little over one second.</li>
     <li>Until the midterm, each Moodle question with a number for an answer says which type it is. After the midterm, it asks you.</li>
   </ul></div>
-  <div class="vspace" style="display:contents" data-space="a-s1-01-1" data-title="The scale of space, and “how many times?”"><figure class="card vidf vid-todo"><div class="card-head"><b>▶ The scale of space, and “how many times?” (Seth, 3 minutes or less)</b></div><div class="slot"><span>Video to come</span></div></figure><template class="vs-card"><figure class="card vidf" data-src="https://www.youtube-nocookie.com/embed/YT0YT0YT0YT" data-title="The scale of space, and “how many times?”"><div class="card-head"><b>▶ The scale of space, and “how many times?”</b><span class="sp"></span><a href="https://www.youtube.com/watch?v=YT0YT0YT0YT" target="_blank" rel="noopener">YouTube ↗</a></div><div class="slot"><button type="button" class="load">Play the video here</button></div></figure></template></div>
-  </div><div class="st-step" id="st-2" data-title="Practice: in the planetarium">
+  </div><div class="st-step" id="st-2" data-title="Practice: a scale model, and light on its way">
+  <p><b>How many times wider than the Earth is the Sun?</b> The Sun is 1,390,000 km across and the Earth 12,700 km:</p>
+  <p>\[ \dfrac{1{,}390{,}000\ \text{km}}{12{,}700\ \text{km}} \approx 110 \]</p>
+  <p>That ratio is all you need for a <b>scale model</b>, where every distance and width is shrunk by <span class="rc-ans" data-rc="model">the same number</span>:<span class="rc" data-rc="model" data-v="59271c59" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">a different number</button><button type="button" class="rc-opt" data-k="1">the same number</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="0" hidden>Then the model would have the wrong shape. A scale model keeps every ratio.</span></span></p>
+  <ul class="knowlist">
+    <li>Let the Earth be a pea, 0.8 cm across.</li>
+    <li>The Sun is then 110 peas across: \( 110 \times 0.8\ \text{cm} = 88\ \text{cm} \), about as wide as a doorway.</li>
+  </ul>
+  <p><b>How long does light take?</b> Divide the distance by the speed of light, 300,000 km every second. For the Moon:</p>
+  <p>\[ \dfrac{384{,}000\ \text{km}}{300{,}000\ \text{km/s}} \approx 1.3\ \text{s} \]</p>
+  <figure class="ix" data-ix="bridge-moonlight">
+    <p class="ix-ask"><b>Try it.</b> Press Run to send a flash of light to the Moon, with sizes, distance and time all to scale.</p>
+    <div class="ix-fallback">This figure needs JavaScript. In words: at the true scale the Earth is a dot, the Moon a smaller dot 30 Earth-widths away, and a flash of light crosses the gap in about 1.3 seconds.</div>
+  </figure>
+  <p>So you never see anything as it is now. Moonlight left the Moon a little more than <span class="rc-ans" data-rc="delay"><b>one second</b></span> ago; light from farther away is older.<span class="rc" data-rc="delay" data-v="8c8c2b14" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">one second</button><button type="button" class="rc-opt" data-k="1">eight minutes</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="1" hidden>That is far too long for the Moon. Run the flash in the figure and time it.</span></span></p>
+  </div><div class="st-step" id="st-3" data-title="Practice: in the planetarium">
   <div class="dig-pair"><details class="dig"><summary><span class="dig-k">Dig deeper</span> <span class="dig-t">More practice: by what factor?</span></summary><div class="dig-body">
     <p>The streak drill <a href="https://hoppese.github.io/Intro-physics-sims/drills/scaling/" target="_blank" rel="noopener">By what factor?</a> trains “how many times” in a few minutes. Not graded.</p>
   </div></details><div class="hw-try"><b>Try it in the planetarium (not graded)</b>
@@ -127,7 +141,7 @@ b > .term { font-weight: 700; }
   <p class="moodle-note">In Moodle, the <b>Practice questions</b> are on this class: the scale model, <span class="term" role="button" tabindex="0" data-term="light travel time" data-def="How long light takes to cross a distance. Sunlight takes about 8 minutes to reach us, so we see the Sun as it was 8 minutes ago." aria-expanded="false">light travel time</span> and “how many times farther?”.</p>
 </div></section>
 
-<section id="ahead"><p class="zone-k"><b>Look ahead: Prepare</b> <span>for class 2, Thursday, January 28</span></p><h2>The celestial sphere, and your first activity</h2><div class="st-step" id="st-3" data-title="Prep: the celestial sphere, and your first activity">
+<section id="ahead"><p class="zone-k"><b>Look ahead: Prepare</b> <span>for class 2, Thursday, January 28</span></p><h2>The celestial sphere, and your first activity</h2><div class="st-step" id="st-4" data-title="Prep: the celestial sphere, and your first activity">
   <p>Thursday starts with the daily motion of the sky, then the first planetarium activity, <a href="/astro-labs/planetarium/guide/polaris-latitude.html">Where on Earth are you?</a> Bring a charged laptop.</p>
   <ul class="knowlist">
     <li>The sky looks like one big sphere turning around us once a day. Really the Earth turns, west to east, so stars rise in the <span class="rc-ans" data-rc="rise">east</span> and set in the west.<span class="rc" data-rc="rise" data-v="f45a32bf" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">west</button><button type="button" class="rc-opt" data-k="1">east</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="0" hidden>The Earth turns west to east, so the sky seems to turn the other way: stars come up on the east side.</span></span></li>
@@ -146,7 +160,7 @@ b > .term { font-weight: 700; }
     <li>A star’s <b><span class="term" role="button" tabindex="0" data-term="right ascension" data-def="A star’s position around the sky, measured eastward along the celestial equator: a longitude on the sky. It is counted in hours, from 0 h to 24 h." aria-expanded="false">right ascension</span></b> is the sky’s longitude, how far around the sky it is, measured eastward in hours. A star keeps both numbers as the sky turns.</li>
   </ul></div>
   <div class="vspace" style="display:contents" data-space="a-s1-01-2" data-title="The celestial sphere"><figure class="card vidf vid-todo"><div class="card-head"><b>▶ The <span class="term" role="button" tabindex="0" data-term="celestial sphere" data-def="The imaginary giant sphere, centered on you, that the stars seem to be painted on. It appears to turn once a day because the Earth turns." aria-expanded="false">celestial sphere</span> (Seth, 3 minutes or less)</b></div><div class="slot"><span>Video to come</span></div></figure><template class="vs-card"><figure class="card vidf" data-src="https://www.youtube-nocookie.com/embed/YT0YT0YT0YT" data-title="The celestial sphere"><div class="card-head"><b>▶ The celestial sphere</b><span class="sp"></span><a href="https://www.youtube.com/watch?v=YT0YT0YT0YT" target="_blank" rel="noopener">YouTube ↗</a></div><div class="slot"><button type="button" class="load">Play the video here</button></div></figure></template></div>
-  </div><div class="st-step" id="st-4" data-title="Prep: the Celestial Sphere sim">
+  </div><div class="st-step" id="st-5" data-title="Prep: the Celestial Sphere sim">
   <div class="sim-pair"><figure class="card simf" data-src="/astro-labs/celestial-sphere/?lat=50&amp;star=Betelgeuse" data-title="Celestial Sphere" style="--h:670px"><div class="slot"><button type="button" class="load">Load Celestial Sphere</button></div></figure><div class="sim-steps"><b class="dig-k">Try this</b><ol>
     <li>The sim opens at 50° N, about the latitude of Winnipeg, on the star Betelgeuse. Under <b>Show</b>, check <b>Pole altitude</b>, then drag <b><span class="term" role="button" tabindex="0" data-term="latitude" data-def="How far north or south of the equator you are, as an angle: 0° at the equator, 90° N at the North Pole, 90° S at the South Pole. Richmond is at about 40° N." aria-expanded="false">Your latitude</span></b> to a few places. How does the height of the <span class="term" role="button" tabindex="0" data-term="celestial pole" data-def="The point in the sky that everything appears to turn around once a day. It is straight above the Earth’s pole; in the north, Polaris sits close to it." aria-expanded="false">celestial pole</span> compare with your latitude?</li>
     <li>Now drag <b>Your latitude</b> to 40° N, close to Richmond’s. Pick <b>Dubhe</b> (in the Big Dipper) and press <b>▶ Turn the sky</b>. Does Dubhe ever set?</li>
@@ -158,7 +172,7 @@ b > .term { font-weight: 700; }
   <p class="moodle-note">In Moodle, the <b>Prep questions</b> are on latitude and longitude, the celestial sphere and the sim.</p>
 </div></section>
 
-<section id="memorize"><p class="zone-k"><b>Memorize me</b> <span>know these by heart</span></p><h2 class="vh">Memorize me</h2><div class="st-step" id="st-5" data-title="Memorize me">
+<section id="memorize"><p class="zone-k"><b>Memorize me</b> <span>know these by heart</span></p><h2 class="vh">Memorize me</h2><div class="st-step" id="st-6" data-title="Memorize me">
   <ul>
     <li>The Moon: about 30 Earth-diameters away. The Sun: 1 <span class="term" role="button" tabindex="0" data-term="astronomical unit" data-def="The average distance from the Earth to the Sun: about 150 million km. Written au." aria-expanded="false">au</span>, about 150 million km, about 400 times farther than the Moon.</li>
     <li>A <span class="term" role="button" tabindex="0" data-term="light-year" data-def="A distance, not a time: how far light travels in one year, about 9.5 trillion km." aria-expanded="false">light-year</span> is a distance.</li>
@@ -257,7 +271,7 @@ addEventListener('load', () => {
     banner.hidden = false;
   }).catch(function () {});
 })();
-</script><script src="steps.js?v=2cc36135"></script><script>
+</script><script src="steps.js?v=2cc36135"></script><script type="module" src="ix.js?v=e41f2bbe"></script><script>
 // A glossary word: a click shows its definition in a small card under the word; a click anywhere else, or Esc, closes it.
 // Esc puts the keyboard back on the word.
 (function () {

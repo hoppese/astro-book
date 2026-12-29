@@ -125,7 +125,7 @@ class TheBridges(unittest.TestCase):
         for f in sorted(os.listdir(root)):
             if not re.fullmatch(r's1-\d\d\.html', f): continue
             with open(os.path.join(root, f), encoding='utf8') as fh: src = fh.read()
-            body, checks = B.parse_checks(src, f)
+            body, checks = B.parse_checks(B.passages(src, f)[0], f)
             if not checks: continue
             n += 1
             self.assertTrue(all(len(c['choices']) in (2, 3) for c in checks))
@@ -136,6 +136,46 @@ class TheBridges(unittest.TestCase):
             rights = [[x[1] for x in c['choices']].index(True) for c in checks]
             self.assertTrue(0 in rights and 1 in rights, f'{f}: the right choice is always in the same place')
         self.assertGreaterEqual(n, 7)
+
+class VideoOrPassage(unittest.TestCase):
+    PAGE = '''<!--CHECKS
+a: back | first thing | first
+  + first
+  - other :: no
+-->
+<section id="back"><h2>Practice: x</h2><p>The first thing.</p>
+<!--VIDEO:todo|A title (Seth, 3 minutes or less)-->
+<!--INSTEAD:%s-->
+<!--STEP:the passage-->
+<!--CHECKS
+b: back | second thing | second
+  - other :: no
+  + second
+-->
+<p>The second thing.</p>
+<!--/INSTEAD-->
+</section>'''
+    def test_on(self):
+        body, cut = B.passages(self.PAGE % 'on', 1)
+        self.assertEqual(cut, ['A title (Seth, 3 minutes or less)']); self.assertNotIn('VIDEO:', body); self.assertIn('The second thing.', body)
+        self.assertEqual([c['id'] for c in B.parse_checks(body, 1)[1]], ['a', 'b'])
+    def test_off(self):
+        body, cut = B.passages(self.PAGE % 'off', 1)
+        self.assertEqual(cut, []); self.assertIn('VIDEO:todo', body); self.assertNotIn('second', body); self.assertNotIn('STEP', body)
+        self.assertEqual([c['id'] for c in B.parse_checks(body, 1)[1]], ['a'])
+    def test_mistakes_stop_the_build(self):
+        with self.assertRaises(SystemExit): B.passages(self.PAGE % 'maybe', 1)
+        with self.assertRaises(SystemExit): B.passages((self.PAGE % 'on').replace('<!--/INSTEAD-->', ''), 1)
+        with self.assertRaises(SystemExit): B.passages((self.PAGE % 'on').replace('<!--STEP:the passage-->', ''), 1)
+    def test_every_passage_can_be_switched_off(self):
+        root = os.path.join(HERE, '..', 'pages', 'bridge')
+        for f in sorted(os.listdir(root)):
+            if not re.fullmatch(r's1-\d\d\.html', f): continue
+            with open(os.path.join(root, f), encoding='utf8') as fh: src = fh.read()
+            if '<!--INSTEAD:' not in src: continue
+            for one in ('on', 'off'):
+                body, checks = B.parse_checks(B.passages(re.sub('INSTEAD:(on|off)', 'INSTEAD:' + one, src), f)[0], f)
+                B.make_steps(B.place_checks(body, checks, f), f)
 
 class TwoBlanks(unittest.TestCase):
     def test_panels_in_the_order_of_the_blanks_and_numbered(self):

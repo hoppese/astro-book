@@ -79,7 +79,7 @@
   new MutationObserver(function (l) { l.forEach(function (m) { if (m.type === 'characterData') text(m.target); else m.addedNodes.forEach(function (n) { if (n.isConnected) look(n); }); }); }).observe(d.documentElement, { childList: true, subtree: true, characterData: true });
   d.addEventListener('DOMContentLoaded', function () { if (d.body) look(d.body); });          // once more: a number and its unit can come in two pieces
 })();
-</script><link rel="stylesheet" href="../calc.css?v=453f12cb"><script defer src="../calc.js?v=bc903d77" data-mount></script><script defer src="../video-list.js?v=39ebd80d"></script><style>
+</script><link rel="stylesheet" href="../calc.css?v=453f12cb"><script defer src="../calc.js?v=bc903d77" data-mount></script><script type="importmap">{"imports": {"../guide.js": "../guide.js?v=20e3817b", "../bodies.js": "../bodies.js?v=c308b09f", "../book/ix/kit.js": "../book/ix/kit.js?v=6e0fa6bb"}}</script><script defer src="../video-list.js?v=39ebd80d"></script><style>
 .term { cursor: help; border-bottom: 1.5px dotted var(--link, #2a5db0); }
 .term:hover, .term[aria-expanded="true"] { color: var(--link, #2a5db0); } .term:focus-visible { outline: 2px solid var(--link, #2a5db0); outline-offset: 2px; }
 b > .term { font-weight: 700; }
@@ -99,8 +99,20 @@ b > .term { font-weight: 700; }
     <li>The Moon moves about <span class="rc-ans" data-rc="moonday"><b>13° a day</b></span> east against the stars, so it rises and sets later every day. Race 2, the Sun against the Moon: <b>the Sun sets first</b>.<span class="rc" data-rc="moonday" data-v="6b159b49" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">1° a day</button><button type="button" class="rc-opt" data-k="1">13° a day</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="0" hidden>1° a day is the Sun’s slide. The Moon goes around us in about a month, much faster.</span></span></li>
     <li><b>Your images:</b> pixels across, times the image scale, gives <span class="rc-ans" data-rc="looks">how big something looks</span>. The same angle can be a small thing near or a big thing far.<span class="rc" data-rc="looks" data-v="f06afdab" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">how big something looks</button><button type="button" class="rc-opt" data-k="1">how big something really is</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="1" hidden>An angle alone cannot tell: the same angle can be a small thing near or a big thing far.</span></span></li>
   </ul></div>
-  <div class="vspace" style="display:contents" data-space="a-s1-03-1" data-title="Who wins the race across the sky, and why"><figure class="card vidf vid-todo"><div class="card-head"><b>▶ Who wins the race across the sky, and why (Seth, 3 minutes or less)</b></div><div class="slot"><span>Video to come</span></div></figure><template class="vs-card"><figure class="card vidf" data-src="https://www.youtube-nocookie.com/embed/YT0YT0YT0YT" data-title="Who wins the race across the sky, and why"><div class="card-head"><b>▶ Who wins the race across the sky, and why</b><span class="sp"></span><a href="https://www.youtube.com/watch?v=YT0YT0YT0YT" target="_blank" rel="noopener">YouTube ↗</a></div><div class="slot"><button type="button" class="load">Play the video here</button></div></figure></template></div>
-  </div><div class="st-step" id="st-2" data-title="Practice: in the planetarium">
+  </div><div class="st-step" id="st-2" data-title="Practice: the same time, evening after evening">
+  <p>Look south at 9 p.m., night after night. Each evening the same stars stand 1° farther along:</p>
+  <figure class="ix" data-ix="bridge-same-time">
+    <p class="ix-ask"><b>Try it:</b> drag Orion, or the slider, to see the sky at 9 p.m. up to ten evenings later.</p>
+    <div class="ix-fallback">This figure needs JavaScript. In words: on February 8 at 9 p.m. Orion’s Belt is due south from Richmond. Five evenings later, at 9 p.m., it is already 5° past due south: it got there 20 minutes earlier.</div>
+  </figure>
+  <p><b>Why?</b> After one full turn of the Earth, a star is back where it was, but the Sun is not:</p>
+  <ul class="knowlist">
+    <li>The Earth has moved along its orbit, so the Sun has slid <span class="rc-ans" data-rc="ahead">1° east</span> by then.<span class="rc" data-rc="ahead" data-v="c929a5c5" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">1° west</button><button type="button" class="rc-opt" data-k="1">1° east</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="0" hidden>The Sun’s slide is toward the east, the same way the Earth goes around it.</span></span></li>
+    <li>The Earth turns that last 1° in 4 minutes. Only then is the Sun back.</li>
+    <li>Our clocks follow the Sun, so the stars run ahead of the clocks, 4 minutes a day.</li>
+  </ul>
+  <p>To race any two things in the sky, ask which one slides <b>east</b> faster. That one falls behind and sets later.</p>
+  </div><div class="st-step" id="st-3" data-title="Practice: in the planetarium">
   <div class="hw-try"><b>Try it in the planetarium (not graded)</b>
     <ol class="hw-steps">
       <li><a href="/astro-labs/planetarium/?t=2027-02-08T23:30:00Z&amp;lat=39.83&amp;lon=-84.89&amp;place=Richmond&amp;tz=America/Indiana/Indianapolis&amp;az=245&amp;alt=15&amp;fov=80&amp;mount=altaz&amp;on=ecliptic,conLines&amp;off=atmosphere&amp;task=Same%20time%2C%20next%20evening%3A%20press%20%2B1%20day%20a%20few%20times.%20How%20far%20does%20the%20Moon%20jump%20against%20the%20stars%20each%20evening%3F" target="_blank" rel="noopener">Open the evening of Monday, February 8</a>, looking west after sunset, with the Moon low down. It is a very thin <span class="term" role="button" tabindex="0" data-term="crescent" data-def="A phase with less than half of the Moon’s face lit." aria-expanded="false">crescent</span>, so faint that you find it by its name, <b>Moon</b>.</li>
@@ -113,7 +125,7 @@ b > .term { font-weight: 700; }
   <p class="moodle-note">In Moodle, the <b>Practice questions</b> are on the races (which sets first, and the 4 minutes a day) and on turning pixels into an angle, with made-up numbers.</p>
 </div></section>
 
-<section id="ahead"><p class="zone-k"><b>Look ahead: Prepare</b> <span>for class 4, Thursday, February 4</span></p><h2>Phases of the Moon, and two kinds of month</h2><div class="st-step" id="st-3" data-title="Prep: phases of the Moon, and two kinds of month">
+<section id="ahead"><p class="zone-k"><b>Look ahead: Prepare</b> <span>for class 4, Thursday, February 4</span></p><h2>Phases of the Moon, and two kinds of month</h2><div class="st-step" id="st-4" data-title="Prep: phases of the Moon, and two kinds of month">
   <p>Thursday is a drawing day, then 15 minutes in the planetarium on the Moon’s motion. One fact explains every <span class="term" role="button" tabindex="0" data-term="phase" data-def="How much of the lit half of the Moon (or a planet) we can see from Earth: new, crescent, quarter, gibbous or full." aria-expanded="false">phase</span>:</p>
   <ul class="knowlist">
     <li>The Sun always lights <span class="rc-ans" data-rc="half"><b>half</b></span> of the Moon. The phase is how much of that lit half faces us.<span class="rc" data-rc="half" data-v="d1a79c28" role="group" aria-label="Fill in the blank (not graded)" hidden><span class="rc-head"><span class="rc-k">Fill in the blank</span> <span class="rc-ng">not graded</span></span><span class="rc-opts"><button type="button" class="rc-opt" data-k="0">half</button><button type="button" class="rc-opt" data-k="1">all</button></span><span class="rc-fb" aria-live="polite"></span><span class="rc-why" data-k="1" hidden>The side facing away from the Sun is dark, always: that is why we see phases.</span></span></li>
@@ -123,7 +135,7 @@ b > .term { font-weight: 700; }
     <li>The <b><span class="term" role="button" tabindex="0" data-term="synodic month" data-def="The time from one new moon to the next: about 29.5 days." aria-expanded="false">synodic month</span></b> runs from phase to phase (full Moon to full Moon). The <b>sidereal month</b> runs from star to star: the Moon back at the same place among the stars.</li>
   </ul>
   <div class="vspace" style="display:contents" data-space="a-s1-03-2" data-title="Half lit, always: why the Moon has phases"><figure class="card vidf vid-todo"><div class="card-head"><b>▶ Half lit, always: why the Moon has phases (Seth, 3 minutes or less)</b></div><div class="slot"><span>Video to come</span></div></figure><template class="vs-card"><figure class="card vidf" data-src="https://www.youtube-nocookie.com/embed/YT0YT0YT0YT" data-title="Half lit, always: why the Moon has phases"><div class="card-head"><b>▶ Half lit, always: why the Moon has phases</b><span class="sp"></span><a href="https://www.youtube.com/watch?v=YT0YT0YT0YT" target="_blank" rel="noopener">YouTube ↗</a></div><div class="slot"><button type="button" class="load">Play the video here</button></div></figure></template></div>
-  </div><div class="st-step" id="st-4" data-title="Prep: the Moon Phases sim">
+  </div><div class="st-step" id="st-5" data-title="Prep: the Moon Phases sim">
   <div class="sim-pair"><figure class="card simf" data-src="/astro-labs/moon-phases/" data-title="Moon Phases" style="--h:760px"><div class="slot"><button type="button" class="load">Load Moon Phases</button></div></figure><div class="sim-steps"><b class="dig-k">Try this</b><ol>
     <li>Choose <b>View from above</b>. Drag <b>Days since new Moon</b> slowly and watch which half of the Moon is lit. Does it ever change?</li>
     <li>Click <b>New</b>, <b>First qtr</b>, <b>Full</b> and <b>Third qtr</b> in turn. Read <b><span class="term" role="button" tabindex="0" data-term="elongation" data-def="The angle on the sky between a planet and the Sun." aria-expanded="false">elongation</span> θ</b> (the angle from the Sun) and <b>moonrise</b> in the results each time.</li>
@@ -135,7 +147,7 @@ b > .term { font-weight: 700; }
   </div></details><p class="moodle-note">In Moodle, the <b>Prep questions</b> are on the phases, with the Moon Phases sim, and on the two kinds of month.</p></div>
 </div></section>
 
-<section id="memorize"><p class="zone-k"><b>Memorize me</b> <span>know these by heart</span></p><h2 class="vh">Memorize me</h2><div class="st-step" id="st-5" data-title="Memorize me">
+<section id="memorize"><p class="zone-k"><b>Memorize me</b> <span>know these by heart</span></p><h2 class="vh">Memorize me</h2><div class="st-step" id="st-6" data-title="Memorize me">
   <ul>
     <li>The sky turns 1° in 4 minutes. Stars rise about 4 minutes earlier each day.</li>
     <li>The Sun moves about 1° a day east against the stars; the Moon about 13°.</li>
@@ -232,7 +244,7 @@ addEventListener('load', () => {
     banner.hidden = false;
   }).catch(function () {});
 })();
-</script><script src="steps.js?v=2cc36135"></script><script>
+</script><script src="steps.js?v=2cc36135"></script><script type="module" src="ix.js?v=e41f2bbe"></script><script>
 // A glossary word: a click shows its definition in a small card under the word; a click anywhere else, or Esc, closes it.
 // Esc puts the keyboard back on the word.
 (function () {

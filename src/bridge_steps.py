@@ -33,6 +33,31 @@ def fnv(s):
 
 # ------------------------------------------------------------------ the CHECKS block
 HEAD = re.compile(r'^([\w-]+)\s*:\s*(back|ahead|memorize)\s*\|\s*(.*)$')
+def passages(body, k):
+    """The switch between a video and a passage (Seth, 2026-12-29: a cut video's place holds a short text with a figure; the
+    video can come back). In the source the passage stands right after its video's tag:
+
+        <!--VIDEO:todo|Title (Seth, 3 minutes or less)-->
+        <!--INSTEAD:on-->  the passage, with its own <!--CHECKS ... --> and <!--STEP:title-->  <!--/INSTEAD-->
+
+    on: the page shows the passage, and its checks join the Bridge's own. off: the page shows the video's box as before, and
+    the passage and its checks are left out. -> (body, [titles of the videos a passage stands in for])"""
+    cut, mine = [], []
+    def one(m):
+        if m.group(3) == 'off': return m.group(1)
+        inside = m.group(4)
+        mine.extend(re.findall(r'<!--CHECKS[^\n]*\n(.*?)-->', inside, re.S))
+        inside = re.sub(r'<!--CHECKS\b.*?-->\s*', '', inside, flags=re.S)
+        if not re.match(r'\s*<!--STEP:', inside): fail(k, f'the passage in place of "{m.group(2)}" must open with its <!--STEP:title-->')
+        cut.append(m.group(2)); return inside.strip()
+    body = re.sub(r'(<!--VIDEO:[\w-]+\|([^>]*?)-->)\s*<!--INSTEAD:(on|off)-->(.*?)<!--/INSTEAD-->', one, body, flags=re.S)
+    if 'INSTEAD' in body: fail(k, 'an <!--INSTEAD:on--> (or off) must follow its <!--VIDEO:...--> tag and end with <!--/INSTEAD-->')
+    if mine:
+        m = re.search(r'<!--CHECKS\b.*?(?=-->)', body, re.S)
+        if not m: fail(k, 'a passage has checks but the Bridge has no <!--CHECKS block')
+        body = body[:m.end()].rstrip('\n') + '\n' + '\n'.join(x.strip('\n') for x in mine) + '\n' + body[m.end():]
+    return body, cut
+
 def parse_checks(body, k):
     """-> (body without the block, [check], or None when the Bridge has no block). The block's format (STEPS.md):
 
