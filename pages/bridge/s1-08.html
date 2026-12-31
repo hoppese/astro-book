@@ -39,6 +39,30 @@ try-lit: ahead | try | Drag the Moon until it is exactly half lit
     <li>Today the Moon’s distance comes from timing laser light to mirrors on the Moon and back.</li>
   </ul>
   <!--VIDEO:todo|From four times to the size of the Moon (Seth, 3 minutes or less)-->
+  <!--INSTEAD:on-->
+  <!--STEP:from times to a size-->
+  <!--CHECKS
+steady: back | The moon’s speed is steady, so times work like distances | steady
+  + steady
+  - faster in the shadow :: The shadow does nothing to the moon’s motion. It only hides the sunlight.
+wider: back | the planet is one moon width wider than its shadow | wider
+  - narrower :: The shadow narrows behind the planet, so which of the two is wider?
+  + wider
+-->
+  <p>A made-up moon goes into its planet’s dark shadow. Follow the red dot, on the moon’s leading edge:</p>
+  <figure><div style="max-width:440px;margin:auto"><!--FIG:eclipse-times--></div>
+    <figcaption>The same moon at three moments. Made-up times.</figcaption></figure>
+  <ul class="knowlist">
+    <li><b>U1 to U2:</b> the dot moves one moon width, in 20 minutes.</li>
+    <li><b>U1 to U3:</b> the dot crosses the whole shadow, in 140 minutes.</li>
+    <li>The moon’s speed is steady, so times work like distances: \( \dfrac{140\ \text{minutes}}{20\ \text{minutes}} = 7 \). The shadow is 7 moons wide.</li>
+  </ul>
+  <p>Now the size. A shadow narrows behind its planet. When the moon and its sun look the same size, as ours do, it narrows by one moon width, as in class:</p>
+  <ul class="knowlist">
+    <li>So the planet is one moon width wider than its shadow: 8 moons wide.</li>
+    <li>If the planet is 48,000 km wide, the moon is \( \dfrac{48{,}000\ \text{km}}{8} = 6{,}000\ \text{km} \) wide.</li>
+  </ul>
+  <!--/INSTEAD-->
   <aside class="dig" data-title="Measure an angle in the sky">
     <ol>
       <li>Open <a href="/astro-labs/planetarium/?t=2027-02-22T02:00:00Z&amp;lat=39.83&amp;lon=-84.89&amp;place=Richmond&amp;tz=America/Indiana/Indianapolis&amp;az=105&amp;alt=35&amp;fov=60&amp;panel=0&amp;task=Take%20the%20angle%20tool.%20Click%20Jupiter%2C%20then%20Mars%2C%20and%20read%20the%20angle%20between%20them." target="_blank" rel="noopener">the sky at 9 p.m. on Sunday, February 21</a>, looking east. Bright Jupiter and reddish Mars are near the middle.</li>
@@ -67,6 +91,28 @@ try-lit: ahead | try | Drag the Moon until it is exactly half lit
     <figcaption><b>Aristarchus’s triangle.</b> When the Moon is exactly half lit, the angle at the Moon is 90°. The angle θ, at the Earth, is the one you can measure in the sky. Not to scale: the real Sun is much farther away, so the real θ is much closer to 90°.</figcaption>
   </figure>
   <!--VIDEO:todo|Aristarchus’s triangle (Seth, 3 minutes or less)-->
+  <!--INSTEAD:on-->
+  <!--STEP:a triangle you can draw-->
+  <!--CHECKS
+straight: ahead | Exactly from the side, you see it half lit, with a straight edge | a straight edge
+  - a curved edge :: A curved edge means a crescent, or more than half. Look at the view from the side again.
+  + a straight edge
+sameshape: ahead | the small triangle has the same shape as the one in the sky | shape
+  + shape
+  - size :: One fits on your paper; the other reaches to the Sun. What do equal angles make the same?
+-->
+  <p>How much of the Moon’s lit half you see depends on where you look from:</p>
+  <figure><div style="max-width:440px;margin:auto"><!--FIG:three-views--></div>
+    <figcaption>One Moon, seen from three places. Each small round picture shows what you see from there.</figcaption></figure>
+  <ul class="knowlist">
+    <li>From the Sun’s side, all of the Moon you see is lit. From the far side, all of it is dark.</li>
+    <li>Exactly from the side, you see it half lit, with a straight edge. Then the angle at the Moon, between you and the Sun, is 90°.</li>
+  </ul>
+  <p>Now you need one more angle: θ, from the Moon to the Sun in your sky, say about 71° (made up). Draw a small triangle with these two angles, and use a ruler to measure from the Earth to the Moon and from the Earth to the Sun:</p>
+  <figure><div style="max-width:460px;margin:auto"><!--FIG:small-triangle--></div>
+    <figcaption>The small triangle, on paper.</figcaption></figure>
+  <p>With the same angles, the small triangle has the same shape as the one in the sky. So this sun is \( \dfrac{12\ \text{cm}}{4\ \text{cm}} = 3 \) times farther away than the moon.</p>
+  <!--/INSTEAD-->
   <!--STEP:in the guide-->
   <div class="hw-try"><b>Try it in the guide (not graded)</b>
     <ol class="hw-steps">

@@ -40,6 +40,23 @@ try-turn: ahead | try | Does Mars ever stop or turn around in its own orbit?
     <li>Longitude: every 4 minutes that local noon comes after 12:00 EST puts you 1° west of 75°. In February the Sun itself runs about 14 minutes late, which adds about 3½° to your answer.</li>
   </ul>
   <!--VIDEO:todo|Reading the noon board: north, noon and longitude (Seth, 3 minutes or less)-->
+  <!--INSTEAD:on-->
+  <!--STEP:reading the noon board-->
+  <!--CHECKS
+equal: back | At those two moments the Sun is equally high | equally high
+  - as high as it gets :: That happens only once, at local noon, between the two marks.
+  + equally high
+-->
+  <p>This is a noon board from above, with made-up times. The <b>foot</b> is the point straight below the hole. The Sun’s light comes through the hole and makes a <b>spot</b>, which moves along the orange path:</p>
+  <figure><div style="max-width:440px;margin:auto"><!--FIG:noon-marks--></div>
+    <figcaption>One day’s spots and one circle around the foot.</figcaption></figure>
+  <ul class="knowlist">
+    <li><b>Two marks:</b> the spot crosses the circle at 11:54 a.m., and again at 1:34 p.m. At those two moments the Sun is equally high.</li>
+    <li><b>North:</b> join the marks. The line from the foot through the middle points due north.</li>
+    <li><b>Noon:</b> then the Sun is highest, and the spot is closest to the foot. From 11:54 to 1:34 is 100 minutes. Half of that is 50 minutes, so local noon was at 12:44 p.m.</li>
+    <li><b>Longitude:</b> that is 44 minutes after 12:00 EST, and \( \dfrac{44}{4} = 11 \). So this board is 11° west of 75°, at 86° west, if the Sun itself was on time that day.</li>
+  </ul>
+  <!--/INSTEAD-->
   <aside class="dig" data-title="Extra: the Sun’s figure 8">
     <p>This is advanced, and needed only for an extra-credit question. Seen at the same clock time all year, the Sun draws a tall figure 8, the <b>analemma</b>.</p>
     <ol>
@@ -64,6 +81,30 @@ try-turn: ahead | try | Does Mars ever stop or turn around in its own orbit?
     <li>The <b>synodic period</b> is the time from one line-up with the Sun to the next, for example from one opposition to the next.</li>
   </ul>
   <!--VIDEO:todo|Why Mars goes backward (Seth, 3 minutes or less)-->
+  <!--INSTEAD:on-->
+  <!--STEP:two ways to go backward-->
+  <!--CHECKS
+swing: ahead | From 2 to 4 it swings back <b>west</b> | <b>west</b>
+  + west
+  - east :: East is the usual way, from 1 to 2. Look at the arrows in the sky strip.
+stands: ahead | <b>Ptolemy’s way:</b> the Earth stands still | the Earth
+  - the Sun :: That is Copernicus’s model. Ptolemy put the Earth in the middle.
+  + the Earth
+-->
+  <p><b>Copernicus’s way:</b> the Earth and Mars go around the Sun in the same direction, and the Earth is faster. Here are five moments, equal times apart:</p>
+  <figure><div style="max-width:440px;margin:auto"><!--FIG:five-moments--></div>
+    <figcaption>Top: from above. Bottom: the same five moments in our sky. Sizes are not to scale.</figcaption></figure>
+  <ul class="knowlist">
+    <li>Each red line shows the direction in which we see Mars. Watch how the lines lean: to the left is east.</li>
+    <li>From 1 to 2 the line swings east, the usual way.</li>
+    <li>From 2 to 4 it swings back <b>west</b>: retrograde motion. From 4 to 5 it goes east again.</li>
+  </ul>
+  <p><b>Ptolemy’s way:</b> the Earth stands still, and the planet rides on two circles at once.</p>
+  <figure class="ix" data-ix="bridge-epicycle" style="max-width:520px;margin-left:auto;margin-right:auto">
+    <p class="ix-ask"><b>Try it:</b> press <b>Run</b>, or drag the slider. The trail turns orange while the planet goes backward in our sky: where on the small circle is it then?</p>
+    <div class="ix-fallback">This figure needs JavaScript. In words: a planet goes around a small circle, whose center goes around the Earth on a big circle. The planet’s path makes loops, and on the inside of each loop it goes backward for a while.</div>
+  </figure>
+  <!--/INSTEAD-->
   <!--STEP:the Retrograde Motion sim-->
   <!--SIM:retrograde-motion-->
   <ol class="steps">

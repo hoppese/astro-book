@@ -53,3 +53,63 @@ define('bridge-same-time', {
     return `<p>${s.d === 1 ? 'One evening' : s.d + ' evenings'} later, at 9:00 p.m., the ringed star is already <b>${s.d}°</b> past the meridian. It crossed <b>${4 * s.d} minutes</b> earlier, at 8:${String(60 - 4 * s.d).padStart(2, '0')}.</p>`;
   },
 });
+
+// ------------------------------------------------------------------ bridge-half-moon (Bridge 9)
+// One idea: by eye you cannot catch the moment of half Moon, and a few hours early or late move the Sun a long way. A MADE-UP moon
+// whose sun is 12 times farther (exactly half lit at 10 p.m., at 85.2°); it moves 0.5° an hour away from its sun, as ours does. The
+// real angle and the real ratio are the lab's answers, and are not here.
+const HK = 12, HT0 = 10, HR = Math.PI / 180, HALF = Math.acos(1 / HK) / HR;
+const hAng = (t) => HALF + 0.5 * (t - HT0), hRat = (t) => 1 / Math.cos(hAng(t) * HR);
+function hLit(t) {                                            // the lit fraction: from the angle at the moon in the true triangle
+  const a = hAng(t) * HR, S = [HK * Math.cos(a), HK * Math.sin(a)], u = [S[0] - 1, S[1]];      // the Earth at 0, the moon at (1, 0)
+  return (1 - u[0] / Math.hypot(...u)) / 2;
+}
+const clockOf = (t) => { const h = Math.floor(t + 1e-6), m = Math.round((t - h) * 60), H = (h + 23) % 12 + 1; return `${H}:${String(m).padStart(2, '0')} ${h >= 12 ? 'a.m.' : 'p.m.'}`; };
+define('bridge-half-moon', {
+  title: 'When is this moon exactly half lit?', w: 440, h: 300,
+  state: { t: 4, show: false },
+  sliders: [{ key: 't', label: 'Time', min: 4, max: 15, step: 0.25, fmt: clockOf }],
+  buttons: [['Show the exact moment', (s) => { s.show = !s.show; }, 'show']],
+  render(s) {
+    const k = kk(s), W = (x, y, w, o = '') => `<text x="${f(x)}" y="${f(y)}" fill="#e8edf6" font-family="var(--sans)" font-size="16" ${o}>${w}</text>`;
+    const X0 = 34, SC = 14.4, xs = X0 + hRat(s.t) * SC, y = 236;
+    let o = `<rect x="0" y="0" width="440" height="300" rx="8" fill="#0d1628"/>` + k.moon(220, 104, 78, { sun: 0, lit: hLit(s.t) });
+    if (s.show) o += `<line x1="220" y1="14" x2="220" y2="194" stroke="#ffd36b" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+    o += `<line x1="${X0}" y1="${y}" x2="424" y2="${y}" stroke="#8fa3c8" stroke-opacity="0.6" stroke-width="1.4"/>` + k.earth(X0, y, 7, { lat: 90 }) + k.moon(X0 + SC, y, 4, {});
+    if (s.show) o += `<circle cx="${f(X0 + HK * SC)}" cy="${y}" r="14" fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-dasharray="4 3"/>` + W(X0 + HK * SC, y + 38, 'where it really is', 'text-anchor="middle" style="fill:#ffd36b"');
+    o += k.sun(xs, y, 9) + W(14, y + 38, 'Earth, moon') + W(xs, y - 24, `its sun would be ${f(hRat(s.t), hRat(s.t) < 10 ? 1 : 0)} times farther`, `text-anchor="${xs > 330 ? 'end' : xs < 130 ? 'start' : 'middle'}"`);
+    return o;
+  },
+  readout(s) {
+    const a = hAng(s.t), r = hRat(s.t), d = s.t - HT0, n = Math.abs(d), h = `${n % 1 ? f(n, 2) : n} hour${n === 1 ? '' : 's'}`;
+    let o = `<p>At ${clockOf(s.t)} the angle between this moon and its sun is <b>${a.toFixed(1)}°</b>. If this were the exact half, the sun would be <b>${f(r, r < 10 ? 1 : 0)} times</b> farther than the moon.</p>`;
+    if (s.show) o += d === 0 ? '<p><b>That is the exact moment:</b> the edge is straight, and 12 times is right.</p>' : `<p>The exact moment is 10:00 p.m., so you are <b>${h} ${d < 0 ? 'early' : 'late'}</b>. The right answer is 12 times.</p>`;
+    return o;
+  },
+});
+
+// ------------------------------------------------------------------ bridge-epicycle (Bridge 10)
+// One idea: with a circle on a circle a planet goes backward for a while, though the Earth stands still. A MADE-UP planet (as in the
+// book's wanderers-overtake: 2.4 times the Earth's distance), so no lab period shows. Orange = moving west among the stars.
+const EA = 2.4, EP = EA ** 1.5, ER = 116, Er = ER / EA, EX = 220, EY = 188, ETM = 2.8;
+const epi = (t) => { const a = (2 * Math.PI * t) / EP + 0.5, b = 2 * Math.PI * t + Math.PI + 1.9, c = [EX + ER * Math.cos(a), EY - ER * Math.sin(a)]; return { c, p: [c[0] + Er * Math.cos(b), c[1] - Er * Math.sin(b)] }; };
+const epDir = (t) => { const g = (u) => { const { p } = epi(u); return Math.atan2(-(p[1] - EY), p[0] - EX); }; const d = g(t + 0.002) - g(t - 0.002); return Math.atan2(Math.sin(d), Math.cos(d)); };
+define('bridge-epicycle', {
+  title: 'Ptolemy’s model: a circle on a circle', w: 440, h: 376,
+  state: { t: 0 }, play: { key: 't', rate: 0.22, max: ETM },
+  sliders: [{ key: 't', label: 'Time', min: 0, max: ETM, step: 0.02, fmt: (v) => `${Math.round(v * 12)} months` }],
+  render(s) {
+    const k = kk(s), { c, p } = epi(s.t); let g = '', b = '', last = null;
+    for (let i = 0; i <= Math.round(s.t / 0.01); i++) {
+      const q = epi(i * 0.01).p, back = epDir(i * 0.01) < 0;
+      if (last) { const d = `M${f(last[0])},${f(last[1])}L${f(q[0])},${f(q[1])}`; if (back) b += d; else g += d; }
+      last = q;
+    }
+    let o = k.label(EX, EY + ER + 22, 'big circle: the deferent', { size: 'md', anchor: 'middle' }) + k.orbit(EX, EY, ER, {}) + `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(Er)}" fill="none" stroke="#2f6db5" style="stroke:var(--ix-a,#2f6db5)" stroke-width="1.8"/><circle cx="${f(c[0])}" cy="${f(c[1])}" r="2.6" fill="#2f6db5" style="fill:var(--ix-a,#2f6db5)"/>`;
+    o += `<path d="${g}" fill="none" stroke="#8a93a3" stroke-width="2"/><path d="${b}" fill="none" stroke="#d2691e" stroke-width="4" stroke-linecap="round"/>`;
+    o += k.ray(EX, EY, ...p, 'sight') + k.earth(EX, EY, 13, { lat: 90 }) + `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="8" fill="#c8643c" stroke="#7c3417"/>`;
+    o += k.label(EX, EY + 34, 'Earth', { size: 'md', anchor: 'middle' }) + k.label(c[0], c[1] - Er - 8, 'epicycle', { size: 'md', anchor: 'middle' });
+    return o;
+  },
+  readout(s) { return epDir(s.t) < 0 ? '<p>In our sky the planet is moving <b>west: backward</b>.</p>' : '<p>In our sky the planet is moving <b>east</b>, as usual.</p>'; },
+});
