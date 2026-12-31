@@ -87,7 +87,8 @@ function dragBlanks(doc, group) {
     group.forEach((c, i) => { c.blank.setAttribute('data-n', i + 1); if (i) c.panel.classList.add('rc-joined'); });
   }
   const keep = (c) => { if (c.fb.offsetHeight) c.fb.style.minHeight = c.fb.offsetHeight + 'px'; };   // (its line never gets shorter under a word being dragged)
-  const say = (c, html, bad) => { keep(c); c.fb.className = 'rc-fb' + (bad ? ' bad' : ''); c.fb.innerHTML = html; };
+  const say = (c, html, bad) => { for (const o of open()) { keep(o); if (o !== c) o.fb.innerHTML = ''; } c.fb.className = 'rc-fb' + (bad ? ' bad' : ''); c.fb.innerHTML = html; };
+  const hint = (words) => { const c = open()[0]; if (c) say(c, words); };
 
   /** The word x goes into the blank of c. True if it stays. */
   function drop(x, c, keys) {
@@ -109,9 +110,9 @@ function dragBlanks(doc, group) {
   }
   function pick(x) {
     const again = held === x; letGo();
-    if (again) { say(x.c, ''); return; }
+    if (again) { hint(''); return; }
     held = x; x.b.classList.add('rc-held'); x.b.setAttribute('aria-pressed', 'true');
-    say(x.c, open().length > 1 ? 'Picked up. Tab to a blank, Enter puts it there. Escape puts it back.' : 'Picked up. Enter puts it in the blank. Escape puts it back.');
+    hint(open().length > 1 ? 'Picked up. Tab to a blank, Enter puts it there. Escape puts it back.' : 'Picked up. Enter puts it in the blank. Escape puts it back.');
     open().forEach((c) => {
       c.blank.classList.add('rc-wait'); c.blank.setAttribute('role', 'button'); c.blank.setAttribute('tabindex', '0');
       c.blank.setAttribute('aria-label', `Blank${many ? ' ' + (group.indexOf(c) + 1) : ''}: put “${x.b.textContent.trim()}” here`);
@@ -119,7 +120,7 @@ function dragBlanks(doc, group) {
     open()[0].blank.focus?.();
   }
   const place = (c) => { if (!held || c.done()) return; const x = held; letGo(); drop(x, c, true); };
-  const escape = (e) => { if (e.key !== 'Escape' || !held) return; e.preventDefault(); const x = held; letGo(); say(x.c, ''); x.b.focus(); };
+  const escape = (e) => { if (e.key !== 'Escape' || !held) return; e.preventDefault(); const x = held; letGo(); hint(''); x.b.focus(); };
   for (const c of group) {
     c.blank.addEventListener('click', () => place(c));
     c.blank.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); place(c); } else escape(e); });
@@ -156,7 +157,7 @@ function dragBlanks(doc, group) {
     doc.body.append(g);
     d.ghost = g; d.dx = d.x0 - r.left; d.dy = d.y0 - r.top + (touch ? 26 : 0);   // (above the finger, so it can be read)
     d.x.b.classList.add('rc-lift');
-    letGo(); say(d.x.c, ''); for (const c of open()) c.blank.classList.add('rc-wait');
+    letGo(); hint(''); for (const c of open()) c.blank.classList.add('rc-wait');
     d.raf = win.requestAnimationFrame(edge);
   }
   function end(dropped) {
@@ -192,9 +193,9 @@ function dragBlanks(doc, group) {
     b.addEventListener('contextmenu', (e) => { if (d) e.preventDefault(); });
     b.addEventListener('keydown', (e) => { if (d && e.key === 'Escape') end(false); else escape(e); });
     b.addEventListener('click', (e) => {
-      if (b.disabled) return;
+      if (b.disabled || (dragged && e.detail)) return;   // (the click that ends a drag)
       if (!e.detail || virtual) { virtual = false; pick(x); return; }   // (Enter, Space or a screen reader)
-      if (!dragged) say(x.c, many ? 'Drag it into its blank in the sentence.' : 'Drag it into the blank in the sentence.');
+      hint(many ? 'Drag it into its blank in the sentence.' : 'Drag it into the blank in the sentence.');
     });
   }
 

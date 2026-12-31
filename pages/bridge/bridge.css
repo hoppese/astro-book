@@ -143,7 +143,7 @@ ol.blist small { color: var(--muted); white-space: nowrap; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --st-good: #8fd0a5; --st-good-soft: #13281c; --st-bad: #f0a090; } }
 :root[data-theme="dark"] { --st-good: #8fd0a5; --st-good-soft: #13281c; --st-bad: #f0a090; }
 body.st-on .st-step:not(.st-cur) { display: none; }
-body.st-on main > section:has(> .st-step):not(:has(> .st-step.st-cur)) { display: none !important; }
+@media screen { body.st-on main > section:has(> .st-step):not(:has(> .st-step.st-cur)) { display: none !important; } }
 body.st-on main > nav.btoc { display: none; }
 body.st-on.bridge main > #ahead { margin-top: 0; }
 body.st-on.bridge main > #ahead::before, body.st-on.bridge main > #ahead::after { content: none; }
