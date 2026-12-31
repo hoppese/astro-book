@@ -98,6 +98,13 @@ def glossary(page, where=''):
                     if key: out.append(button(key, inner)); seen.add(key); used += 1
                     else: out.append(inner); WARN.append(f'{where}: no glossary entry for "{hand.group(1) or inner}"')
                     i = j + 1; continue
+                if re.match(r'<span class="rc[ "]', x):                   # a reading check's choices and reasons: no terms in them,
+                    depth = 0                                            # and none of them uses up the first use in the text
+                    while i < len(parts):
+                        if i % 2: depth += parts[i].startswith('<span') - parts[i].startswith('</span')
+                        out.append(parts[i]); i += 1
+                        if not depth: break
+                    continue
                 if name == 'section' and not closing: seen = set()
                 if name == 'details':                                    # a fold is its own scope: a term inside a closed
                     if not closing: outer.append(seen); seen = set()     # fold must not use up the first use in the text

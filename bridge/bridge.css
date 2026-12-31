@@ -213,17 +213,40 @@ body.ed-on .st-nav, body.ed-on .st-foot, body.ed-on .st-fin { display: none; }
 .rc.rc-done.rc-teacher .rc-opt { display: inline-block !important; min-height: 0; padding: 2px 12px; font-size: 15px; }
 .rc-why.rc-why-t { display: block; font-size: 14px; color: var(--muted); }
 .rc-why.rc-why-t::before { content: "Wrong choice: "; font-weight: 600; }
-.rc-blank { display: inline-block; min-width: 3.4em; height: 1.15em; vertical-align: -0.2em; border-bottom: 2.5px solid var(--accent); background: var(--accent-soft); border-radius: 4px 4px 0 0; }
+.rc-blank { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 3.4em; min-height: 1.5em; max-width: 100%; padding: 0 .35em; vertical-align: middle; text-align: center; line-height: 1.35; border: 1.5px dashed var(--accent); background: var(--accent-soft); border-radius: 6px; }
+.rc-blank.rc-wait { border-style: solid; box-shadow: 0 0 0 3px var(--accent-soft); }
+.rc-blank.rc-near { background: var(--accent); } .rc-blank.rc-near::after { color: var(--paper); }
+.rc-blank:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rc-blank.rc-in { border: 1.5px solid var(--st-good-soft); background: var(--st-good-soft); }
+.rc-blank.rc-in .rc-ans.rc-filled { background: none; box-shadow: none; }
+.rc-blank.rc-in::after { content: none !important; }
+.rc-measure { position: absolute; visibility: hidden; min-width: 0; width: max-content; max-width: none; }
 .st-notyet { margin: 8px 0 0; font-size: 15px; color: var(--st-bad); }
 .st-spot { background: var(--accent-soft); border-radius: 6px; box-shadow: 0 0 0 5px var(--accent-soft); }
-.rc-blank::after { content: "?"; display: block; text-align: center; font-weight: 700; color: var(--accent); line-height: 1.15em; }
+.rc-blank::after { content: "?"; font-weight: 700; color: var(--accent); }
 .rc-blank[data-n]::after { content: attr(data-n) "?"; }
+/* the words to drag (dragblank.js); a question under a sim (.rc-try) is still clicked */
+.rc:not(.rc-try) .rc-opt:not(:disabled) { cursor: grab; touch-action: none; }
+.rc:not(.rc-try) .rc-opt { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.rc-opt.rc-lift { opacity: .3; }
+.rc-opt.rc-held { box-shadow: 0 0 0 3px var(--accent); }
+.rc-ghost { position: fixed; left: 0; top: 0; z-index: 9999; box-sizing: border-box; display: flex; align-items: center; justify-content: center; margin: 0; pointer-events: none; cursor: grabbing; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); }
+.rc-ghost.rc-back { transition: transform .22s ease-out; }
+.rc:not(.rc-try, .rc-done) .rc-fb:empty { display: block; }
+.rc.rc-joined { border: 0; background: none; padding: 0 12px; margin: 2px 0 6px; } .rc.rc-joined .rc-head, .rc.rc-joined .rc-opts { display: none; }
+/* dropped just now: the panel keeps its place (after a reload it is one quiet line) */
+.rc.rc-done.rc-here:not(.rc-joined), .rc.rc-done.rc-open { border: 1.5px dashed var(--st-good); background: none; padding: 8px 12px 9px; margin: 8px 0 6px; }
+.rc.rc-done.rc-here:not(.rc-joined) .rc-head, .rc.rc-done.rc-open .rc-head { display: block; }
+.rc.rc-done.rc-here:not(.rc-joined) .rc-opts, .rc.rc-done.rc-open .rc-opts { display: flex; }
+.rc.rc-done.rc-here .rc-fb { margin-top: 4px; font-size: 15px; }
+.rc:not(.rc-try, .rc-teacher) .rc-opt:disabled:not(.rc-no) { opacity: .45; cursor: default; }
+.rc:not(.rc-try, .rc-teacher) .rc-opt.rc-yes { border-style: dashed; background: none; color: transparent; opacity: 1; } .rc:not(.rc-try, .rc-teacher) .rc-opt.rc-yes * { visibility: hidden; }
 .rc-ans.rc-hide { display: none; }
 .rc-ans.rc-filled { background: var(--st-good-soft); border-radius: 4px; box-shadow: 0 0 0 2px var(--st-good-soft); }
 ol li.rc-li { list-style: none; margin-left: -1.2em; }
 @media print {
   body.st-on .st-step { display: block !important; } body.st-on main > section { display: block !important; }
-  .st-nav, .st-foot, .rc, .rc-blank { display: none !important; }
+  .st-nav, .st-foot, .rc, .rc-blank:not(.rc-in) { display: none !important; }
   .rc-ans.rc-hide { display: inline !important; }
 }
 

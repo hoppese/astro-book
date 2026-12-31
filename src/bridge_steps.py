@@ -132,11 +132,11 @@ def _section(body, k, sid):
 
 def rc_panel(c, n=0):
     """A check's panel (bridge/steps.js makes it work): the choices as buttons, a feedback line, each choice's words.
-    n: which blank of its paragraph it fills, when the paragraph has more than one (0: the only one)."""
+    n is not used here since 2026-12-31: steps.js numbers the blanks of one paragraph and gives them one pool of words."""
     right = [i for i, ch in enumerate(c['choices']) if ch[1]][0]
     opts = ''.join(f'<button type="button" class="rc-opt" data-k="{i}">{ch[0]}</button>' for i, ch in enumerate(c['choices']))
     whys = ''.join(f'<span class="rc-why" data-k="{i}" hidden>{ch[2]}</span>' for i, ch in enumerate(c['choices']) if ch[2])
-    label = 'What did you see?' if c.get('tryit') else f'Fill in blank {n}' if n else 'Fill in the blank'
+    label = 'What did you see?' if c.get('tryit') else 'Drag into the blank'
     return (f'<span class="rc{" rc-try" if c.get("tryit") else ""}" data-rc="{esc(c["id"])}" data-v="{fnv(c["id"] + "|" + str(right))}" '
             f'role="group" aria-label="{label} (not graded)" hidden>'
             f'<span class="rc-head"><span class="rc-k">{label}</span> <span class="rc-ng">not graded</span></span>'
@@ -186,7 +186,7 @@ def place_checks(body, checks, k):
         host = hosts[-1]
         stop = next((kk['start'] for kk in host['kids'] if kk['tag'] in ('ul', 'ol', 'div', 'figure', 'table') and kk['start'] >= b), host['close_start'])
         texts.append((stop, a, b, c))
-    # a paragraph with more than one blank: its panels in the order of the blanks, and both numbered ("Fill in blank 1")
+    # a paragraph with more than one blank: its panels in the order of the blanks, and the blanks numbered (steps.js gives them one pool of words)
     for stop, a, b, c in texts:
         same = sorted(t[1] for t in texts if t[0] == stop)
         n = same.index(a) + 1 if len(same) > 1 else 0

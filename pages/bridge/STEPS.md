@@ -10,8 +10,10 @@ without a `<!--CHECKS` block would build as before.
 The Bridge comes one step at a time. Under the header, a box says "Step 2 of 5" with numbered buttons (steps already
 reached can be opened again; later ones are grayed). Each step ends with Back and Continue. Continue stays gray until
 every reading check in the step is answered right (and any real video in it has been started); pressing it while gray
-says what is left and scrolls there. A wrong pick says "Not quite." and why, and the student picks again: it costs
-nothing. The last step (Memorize me) says the reading is finished and that the graded questions are in Moodle.
+says what is left and scrolls there. A blank is filled by dragging one of three words into it (Seth, 2026-12-31), with a mouse or a
+finger; with the keyboard, Enter picks a word up and Enter on the blank drops it. A click alone answers nothing. Two blanks in one
+paragraph share their words. A question under a Try this list is still clicked. A wrong word goes back with "Not quite." and why, and
+the student tries again: it costs nothing. The last step (Memorize me) says the reading is finished and that the graded questions are in Moodle.
 
 Never graded, never sent anywhere. Progress is kept in the browser (localStorage, key `phys115-bridge-steps:s1-NN`), so a
 student on another device or browser starts the checks again. Nothing here touches the Moodle quiz. Without JavaScript
@@ -41,7 +43,8 @@ One block in the Bridge source, right after the `<!--QUESTION:...-->` line:
   `\( ... \)`, never half of one. Quote tags as they are written (`turning <b>counterclockwise</b>`).
 - A **fill-in check** goes at the end of the list item or paragraph it quotes; a **try-it check** (`try`) becomes the
   last item of the Try-this list it quotes (a sim's `<ol class="steps">` or a Try it box's `<ol class="hw-steps">`).
-- 2 or 3 choices, exactly one `+`. Give every wrong choice a reason. Mix up where the right one stands (the test fails
+- **Three choices for a blank** (the test checks it), 2 or 3 for a try-it check, exactly one `+`. Give every wrong choice a reason, and
+  make sure that it is really wrong in the sentence. Mix up where the right one stands (the test fails
   when it is always first). Choices may hold math.
 - Ids are letters, digits and dashes, unique in the Bridge. Progress is saved by id, so renaming an id resets only
   that check; order does not matter.

@@ -123,12 +123,12 @@ class TheBridges(unittest.TestCase):
         root = os.path.join(HERE, '..', 'pages', 'bridge')
         n = 0
         for f in sorted(os.listdir(root)):
-            if not re.fullmatch(r's1-\d\d\.html', f): continue
+            if not re.fullmatch(r's[12]-\d\d\.html', f): continue
             with open(os.path.join(root, f), encoding='utf8') as fh: src = fh.read()
             body, checks = B.parse_checks(B.passages(src, f)[0], f)
             if not checks: continue
             n += 1
-            self.assertTrue(all(len(c['choices']) in (2, 3) for c in checks))
+            self.assertEqual([c['id'] for c in checks if len(c['choices']) != 3 and not c.get('tryit')], [], f'{f}: a blank has three choices (Seth, 2026-12-31)')
             body = B.place_checks(body, checks, f)
             body, titles = B.make_steps(body, f)
             self.assertEqual(titles[-1], 'Memorize me')
@@ -192,7 +192,7 @@ a: back | first thing | first
         out = B.place_checks(body, checks, 1)
         self.assertLess(out.index('class="rc" data-rc="a"'), out.index('class="rc" data-rc="b"'))
         self.assertIn('data-rc="a" data-n="1"', out); self.assertIn('data-rc="b" data-n="2"', out)
-        self.assertIn('Fill in blank 1', out); self.assertIn('Fill in blank 2', out); self.assertNotIn('Fill in the blank', out)
+        self.assertEqual(out.count('<span class="rc-k">Drag into the blank</span>'), 2)     # steps.js gives the two one pool of words
 
 if __name__ == '__main__':
     unittest.main()
