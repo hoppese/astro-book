@@ -255,6 +255,11 @@ function blankGroups(checks) {
     // ---------------------------------------------------------------- the tasks: checks, and videos to start
     const panels = [...main.querySelectorAll('.rc[data-rc]')];
     const videos = [...main.querySelectorAll('figure.vidf:not(.vid-todo)')].filter((f) => stepOf(f) >= 0);
+    // a narrow page shows the steps, then the sim: the question about the sim goes under it, and back beside it on a wide page
+    const narrow = window.matchMedia && matchMedia('(max-width: 1179px)');
+    const pairs = [...main.querySelectorAll('.sim-pair')].map((pair) => ({ pair, q: pair.querySelector('.rc-li > .rc-try') })).filter((x) => x.q).map((x) => ({ ...x, home: x.q.parentNode }));
+    const settle = () => pairs.forEach((x) => { const to = narrow.matches ? x.pair : x.home; if (x.q.parentNode !== to) to.append(x.q); });
+    if (narrow) { settle(); narrow.addEventListener && narrow.addEventListener('change', settle); }
     const tasks = panels.map((p) => ({ id: p.getAttribute('data-rc'), step: stepOf(p), kind: p.classList.contains('rc-try') ? 'try' : 'blank', el: p }))
       .concat(videos.map((f, i) => ({ id: 'video:' + i, step: stepOf(f), kind: 'video', el: f })));
     const M = model(tasks, S, store.get());

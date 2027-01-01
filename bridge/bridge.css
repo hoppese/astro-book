@@ -243,7 +243,8 @@ body.ed-on .st-nav, body.ed-on .st-foot, body.ed-on .st-fin { display: none; }
 .rc:not(.rc-try, .rc-teacher) .rc-opt.rc-yes { border-style: dashed; background: none; color: transparent; opacity: 1; } .rc:not(.rc-try, .rc-teacher) .rc-opt.rc-yes * { visibility: hidden; }
 .rc-ans.rc-hide { display: none; }
 .rc-ans.rc-filled { background: var(--st-good-soft); border-radius: 4px; box-shadow: 0 0 0 2px var(--st-good-soft); }
-ol li.rc-li { list-style: none; margin-left: -1.2em; }
+ol li.rc-li { list-style: none; margin-left: -1.2em; } ol li.rc-li:empty { display: none; }
+.sim-pair > .rc-try { margin: 12px 0 4px; }   /* narrow: the question about a sim comes under the sim (steps.js) */
 @media print {
   body.st-on .st-step { display: block !important; } body.st-on main > section { display: block !important; }
   .st-nav, .st-foot, .rc, .rc-blank:not(.rc-in) { display: none !important; }

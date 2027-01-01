@@ -130,7 +130,8 @@ def class_pages():
                                              + (f'<span class="blk-n">{esc(note)}</span>' if note else '') + extra + '</li>')
         # before and what to bring
         bring = BRING_FOR.get(n) or list(dict.fromkeys(BRING[k] for k, _, _ in blocks if k in BRING))
-        mins = MINUTES_FOR.get(n, MINUTES)
+        mins = MINUTES_FOR.get(n, MINUTES if proj or steps else ('most of the class', 'the last 15 to 20 minutes'))      # no project block: as in the lesson plans
+        if n == 1 and BRING_FOR.get(1) is None: bring = ['A laptop. You set up your Skynet account in class.' if 'Skynet login' in b else b for b in bring]
         o += '<div class="sec" id="before"><h2>Before class</h2><ul class="plain">'
         o += (f'<li><a href="../bridge/{S.SID}-{n - 1:02d}.html">Bridge {n - 1}</a> is due at the start of class.</li>' if n > 1 else '<li>Nothing: this is the first class.</li>')
         o += ''.join(f'<li><b>Due at the start of class:</b> <a href="../project/{p["id"]}.html#handin">your write-up of {esc(PHRASE.get(p["id"], p["title"]))}</a>, {HANDIN[p["id"]]["points"]} points, uploaded in Moodle.</li>'
@@ -142,7 +143,7 @@ def class_pages():
         # part 1: Today's ideas
         if ideas:
             o += ('<div class="part ideas" id="ideas"><p class="part-k">'
-                  + ('<b>In class</b>' if whole else f'<span class="part-n">Part 1</span><b>Today’s ideas</b><span>{mins[0] if proj or steps else "the whole class"}</span>') + '</p><ol class="blocks">')
+                  + ('<b>In class</b>' if whole else f'<span class="part-n">Part 1</span><b>Today’s ideas</b><span>{mins[0]}</span>') + '</p><ol class="blocks">')
             o += ''.join(blk(*x) for x in ideas) + '</ol>'
             # the day's activities (one sitting in the planetarium or a sim): listed in the part whose block is the activity
             # (Project time when the planetarium block is there, else here). Students never see the word "lab".
@@ -167,7 +168,7 @@ def class_pages():
             for p, st in steps:
                 if st[3] is None:
                     o += f'<li class="blk step"><span class="blk-k">{esc(st[1])}</span><b>{esc(st[2])}</b>{chip(p, st)}</li>'
-            if not proj and not steps: o += '<li class="blk none"><b>No project step in class today.</b><span class="blk-n">A few minutes to look at your requests.</span></li>'
+            if not proj and not steps: o += '<li class="blk none"><b>Look at your telescope requests</b><span class="blk-n">No project step is due today.</span></li>'
             o += '</ol>'
             pl = [l for l in labs if l in PROJ_LABS]
             for p, st in steps:
