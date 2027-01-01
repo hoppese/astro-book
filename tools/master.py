@@ -79,8 +79,8 @@ for n in range(1, N + 1):
     # source exists, so each class flips to its plan as soon as one is written; the old MWF plans stay listed as source material.
     test = all(k == 'test' for k, _, _ in blocks)
     if test: plan80 = ''
-    elif os.path.exists(os.path.join(ROOT, 'pages', 'plan', f's1-{n:02d}.html')):
-        plan80 = (f'<div class="src"><a href="{book(f"plan/s1-{n:02d}.html")}"><b>80-minute lesson plan</b></a> <span class="tag ok">written</span>'
+    elif os.path.exists(os.path.join(ROOT, '..', 'intro-astronomy', 'class-plans', f'plan-{n:02d}.html')):
+        plan80 = (f'<div class="src"><a href="../class-plans/plan-{n:02d}.html"><b>80-minute class plan</b></a> (<a href="../class-plans/long/s1-{n:02d}.html">long version</a>) <span class="tag ok">written</span>'
                   ' <small>regrouped from the old plans below (source material, written for 50-minute classes)</small></div>')
     else:
         plan80 = '<div class="src"><span class="tag no">80-minute plan not written</span> <small>the old plans below are source material, written for 50-minute classes</small></div>'
@@ -88,7 +88,7 @@ for n in range(1, N + 1):
              f'<td>{bl}</td><td>{plan80}{draws or "<small>new material</small>"}</td><td>{lab or "<small>none</small>"}</td><td>{br}</td></tr>')
 
 flex = [n for n in range(1, N + 1) if any(b[0] == 'flex' for b in C[n - 1][0])]
-written = sum(os.path.exists(os.path.join(ROOT, 'pages', 'plan', f's1-{n:02d}.html')) for n in range(1, N + 1))
+written = sum(os.path.exists(os.path.join(ROOT, '..', 'intro-astronomy', 'class-plans', 'long', f's1-{n:02d}.html')) for n in range(1, N + 1))
 page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PHYS 115 master calendar · Spring 2027</title><style>
 :root{{--bg:#f6f5f1;--card:#fff;--ink:#1d232b;--soft:#5d6874;--line:#e2ddd2;--link:#1f5fa8;--no:#a23b2a;--ok:#2e7d4f;--flex:#fff4d6;--test:#fdecec}}
@@ -106,7 +106,7 @@ tr.brk td{{text-align:center;font-style:italic;color:var(--soft)}}
 <h1>PHYS 115 · Spring 2027 · master calendar</h1>
 <p class="sub">Private (intro-astronomy). Built by astro-book/tools/master.py from astro-book/src/schedule.py; rebuild after changing the schedule.
 Tuesdays and Thursdays, 2:30 to 3:50 p.m. Flex blocks: classes {", ".join(map(str, flex))}. Midterm: class 17 ({S.short(D[16])}).
-Public calendar: <a href="{book("")}">{book("")}</a>. Lesson plans: <a href="{book("plan/index.html")}">{written} of {N - 1} written</a> (the exam needs none).</p>
+Public calendar: <a href="{book("")}">{book("")}</a>. Lesson plans: <a href="../class-plans/index.html">{written} of {N - 1} written</a> (the exam needs none).</p>
 <table><thead><tr><th>Class</th><th>Blocks</th><th>Lesson plan; source material (old MWF lesson plans for 50-minute classes, homework, notes)</th><th>Guides and hand-ins</th><th>Bridge after it</th></tr></thead><tbody>
 {rows}</tbody></table></body></html>
 '''
