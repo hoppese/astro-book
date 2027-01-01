@@ -10,6 +10,9 @@ its conventions are in pages/plan/PLAN-TEMPLATE.md; tools/check_tuth.py checks e
 segment). The builder adds what comes from the schedule (src/schedule.py), so it cannot drift: the date, the title, the
 unit, the Bridges before and after, the project steps of the day and the old plans it draws on.
 
+The Spring 2027 plans (s1) moved to the private course repository on 2026-12-31 (intro-astronomy/class-plans/long), because
+they told the answers. What this builds for s1 is only the list.
+
 These pages are for the instructor. They are public (as the old plans were) but not linked from any student page: the
 master calendar (tools/master.py) and plan/index.html link them. Public, so: Kickoffs by topic only, never the questions;
 exit tickets as prompts with no model answers; never the numbers an activity or project asks students to find.
@@ -81,7 +84,7 @@ def index():
         t = CB.title_of(C[n - 1][0])
         test = CB.is_test(n)
         st = (f'<a href="{S.SID}-{n:02d}.html">{esc(t)}</a>' if written(n) else esc(t))
-        tag = '' if written(n) else (' <span class="nyw">exam: no plan needed</span>' if test else ' <span class="nyw">not written yet</span>')
+        tag = '' if written(n) else (' <span class="nyw">exam: no plan needed</span>' if test else ' <span class="nyw">kept in the private course repository</span>')
         o += f'<li><p class="lc-h"><b>Class {n}</b> · {S.short(D[n - 1])} · {st}{tag}</p></li>'
     o += '</ul></main></div></body></html>\n'
     return o
