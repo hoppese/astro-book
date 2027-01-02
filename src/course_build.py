@@ -88,6 +88,7 @@ def sims_of(n): return list(dict.fromkeys(s for c in chapters_of(n) for s in c['
 # The one activity to do in class when several are linked (the time each takes was measured by working through them: see
 # astro-labs planetarium/AUDIT-2026-12-22-labs.md). The others are marked optional. Seth's to change: class -> lab id.
 MAIN = {2: 'polaris-latitude', 4: 'months', 8: 'eclipse-timing', 9: 'half-moon', 10: 'obliquity', 11: 'retrograde', 13: 'elongation', 14: 'kepler-mars', 20: 'mars-parallax'}
+FROM_FRONT = getattr(_SCH, 'FROM_FRONT', {})         # class -> the activities the class does together, from the front
 EXTRA_LABS = getattr(_SCH, 'EXTRA_LABS', set())      # class days whose planetarium activities are extras, listed at the end of the page
 # What only the draft semester says on its class pages (empty for the first semester, whose pages stay as they are):
 KICKOFFS = getattr(_SCH, 'KICKOFFS', {})             # class -> 'open 2:30 to 2:45 p.m.', a line under "Before class"
@@ -102,13 +103,15 @@ LONG = {'kepler-earth', 'kepler-orbit', 'venus-transit-1769'}      # 90 minutes 
 def main_first(n, il): m = MAIN.get(n); return ([m] + [l for l in il if l != m]) if m in il else il
 def lab_list(n, il):
     il = sorted(main_first(n, il), key=lambda l: l in LONG); two = len(il) > 1 and MAIN.get(n) in il
-    return '<ul class="links">' + ''.join(lab_item(l, ('' if not two else 'do this one' if l == MAIN[n] else 'a project: longer than a class' if l in LONG else 'optional, if you have time')) for l in il) + '</ul>'
+    front = FROM_FRONT.get(n, set()) if S.SID == 's1' else set()
+    o = '<ul class="links">' + ''.join(lab_item(l, 'together, from the front' if l in front else '' if not two else 'do this one' if l == MAIN[n] else 'a project: longer than a class' if l in LONG else 'optional, if you have time') for l in il) + '</ul>'
+    return o + ('<p class="soft">To record numbers, start from the guide: its button opens the planetarium with the <b>Send to guide</b> buttons.</p>' if 'open it in the planetarium' in o else '')
 
 def lab_item(lid, mark=''):
     g, p = S.lab_guide(lid), S.lab_in_planetarium(lid)
     t = esc(S.lab_title(lid))
     main = f'<a href="{esc(g)}">{t}</a>' if g else t
-    return (f'<li>{main}' + (f'<span class="act-mark{" main" if mark.startswith("do") else ""}">{mark}</span>' if mark else '') + (f'<span class="lk-more"> · <a href="{esc(p)}" target="_blank" rel="noopener">open it in the planetarium ↗</a></span>' if p else '') + '</li>')
+    return (f'<li>{main}' + (f'<span class="act-mark{" main" if mark.startswith("do") else ""}">{mark}</span>' if mark else '') + (f'<span class="lk-more"> · <a href="{esc(p)}" target="_blank" rel="noopener">open it in the planetarium ↗</a>, to look around</span>' if p else '') + '</li>')
 
 # ------------------------------------------------------------------ the class pages
 # what a class page's own source starts as (the editor offers it when there is none yet)
@@ -363,7 +366,7 @@ def handin_box(p):
     gs = [l for l in h.get('guides') or proj_guides(p) if S.lab_guide(l)]
     links = ' and '.join(f'<a href="{esc(S.lab_guide(l))}#handin">{"part %d" % (i + 2) if len(gs) > 1 else "the guide"}</a>' for i, l in enumerate(gs))
     return (f'<div class="sec" id="handin"><h2>What to hand in</h2><p><b>{h["points"]} points. Due {S.day(D[h["due"] - 1])}, at the start of class (2:30 p.m.).</b></p>'
-            f'<p>Upload the hand-in sheet{"s" if len(gs) > 1 else ""} at the end of {links} to Moodle, as a PDF. Each of you hands in your own.</p></div>')
+            f'<p>Upload the hand-in sheet{"s" if len(gs) > 1 else ""} at the end of {links} to Moodle, as a PDF. Each of you hands in your own, with your own name first and then the people you measured with.' + (f' {h["note"]}' if h.get('note') else '') + '</p></div>')
 
 def project_pages():
     os.makedirs(os.path.join(S.ROOT, 'project'), exist_ok=True)
