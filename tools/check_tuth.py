@@ -61,6 +61,9 @@ for n in range(1, 28):
     p = os.path.join(ROOT, 'bridge', f's1-{n:02d}.html')
     if not os.path.exists(p): bad.append(f'bridge/s1-{n:02d}.html missing'); continue
     raw = open(p, encoding='utf8').read()
+    if n == 16:       # study only, nothing due (src/bridge_build.py study_only)
+        if 'nothing is due' not in raw or '<dt>Due</dt>' in raw: bad.append('bridge/s1-16.html: must say that nothing is due')
+        continue
     m = re.search(r'<dt>Due</dt><dd><b>(.*?)</b>', raw)
     if not m or not m.group(1).startswith(day(dates[n]) + ', at the start of class'):
         bad.append(f'bridge/s1-{n:02d}.html: due "{m.group(1) if m else "?"}", not {day(dates[n])} at the start of class {n + 1}')
