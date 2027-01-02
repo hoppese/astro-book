@@ -31,14 +31,14 @@ def _tuth(a, n, off):
 
 TUTH = dict(id='s1', term='Spring 2027', time='2:30 p.m.', dates=_tuth(_D.date(2027, 1, 26), 28, {'2027-03-09', '2027-03-11'}),
             breaks={'2027-03-09': 'Spring break (Mar 6-14)'}, classes=[
-  ([('lec', 'Welcome: how far away is everything?', 'Powers of ten and ratios'), ('sky', 'Skynet accounts and your first image requests', 'Your first telescope images, part A')], [1, 5]),
+  ([('lec', 'Welcome: how far away is everything?', 'How many times farther?'), ('sky', 'Skynet accounts and your first image requests', 'Your first telescope images, part A')], [1, 5]),
   ([('lec', 'The celestial sphere', ''), ('lab', 'Where on Earth are you?', 'Latitude from the pole star')], [2, 3]),
   ([('lec', 'Races across the sky', 'The solar and the sidereal day'), ('sky', 'Your first telescope images', 'Measure Jupiter and the Moon')], [4, 5]),
   ([('lec', 'Phases of the Moon', 'Drawing day'), ('act', 'The Moon’s motion: two kinds of month', 'Planetarium, 15 minutes')], [6, 7]),
-  ([('lec', 'Seasons and the Sun’s path', ''), ('out', 'Noon project: build the pinhole gnomon', 'Outside; we choose who marks the Sun at lunchtime, and when')], [8, 'day-noon']),
+  ([('lec', 'Seasons and the Sun’s path', ''), ('out', 'Noon project: the afternoon marks', 'Outside: check the pinhole board and mark the Sun’s spot. We choose who marks it at lunchtime, and when')], [8, 'day-noon']),
   ([('lec', 'Eclipses', ''), ('lec', 'Precession', ''), ('sky', 'Your Moon images so far', '')], [9, 10]),
   ([('lec', 'The ancient distance ladder', ''), ('lab', 'How big is the Earth?', 'Eratosthenes’ measurement')], [11, 12]),
-  ([('lec', 'Angles and the small-angle rule', ''), ('lab', 'The Earth’s shadow: the Moon’s size and distance', 'Then your own Moon image')], [14, 13, 15]),
+  ([('lec', 'Angles and the small-angle rule', ''), ('lab', 'The Earth’s shadow: the Moon’s size and distance', '')], [14, 13, 15]),
   ([('lec', 'Aristarchus and the half Moon', ''), ('sky', 'Does the Moon change size?', 'The class’s first month of Moon images')], [15, 16]),
   ([('lec', 'The year, the tilt and the oval orbit', ''), ('act', 'Noon project: first look', 'Longitude from noon times; the Sun’s climb')], [17, 18, 'day-sun-climb']),
   ([('lec', 'The wanderers: Ptolemy and Copernicus', ''), ('lab', 'The wandering planets', 'With the class’s Mars and Jupiter marks')], [19, 20]),
@@ -83,26 +83,26 @@ PROJECTS = [
               (3, 'Measure', 'Measure Jupiter and the Moon in your own images', 1)]),
   dict(id='moon', title='The Moon project: does the Moon change size?', short='Moon project', kind='scope', guides=['skynet-moon-size'],
        about='Two months of Moon images, shared out between the groups. The class measures the Moon’s width night after night and asks whether it changes.',
-       steps=[(1, 'Request', 'One member of each group asks for the first Moon', None), (6, 'Check', 'Your Moon images so far', 2),
+       steps=[(1, 'Request', 'One member of each group asks for the first Moon', None), (4, 'Check', 'The class table: agree on its columns and units, and look at your group’s nights', None), (6, 'Check', 'Your Moon images so far', 2),
               (9, 'Measure', 'The class’s first month of Moon images', 1), (19, 'Wrap up', 'The second look: two months of Moon images', 2)]),
   dict(id='venus', title='Venus, every two weeks', short='Venus', kind='scope', guides=['skynet-venus-phases'],
-       about='You ask for Venus every two weeks for seven weeks, then see how its shape and size changed.',
+       about='Each of you asks for Venus every two weeks for seven weeks, 3 pictures each time, then sees how its shape and size changed.',
        steps=[(1, 'Request', 'Your first Venus request', None), (5, 'Request', 'Ask for Venus again', None), (9, 'Request', 'Ask for Venus again', None),
               (12, 'Request', 'The last Venus request, before the break', None), (13, 'Measure', 'Seven weeks of Venus: measure your images', 1)]),
   dict(id='noon', title='The noon project', short='Noon project', kind='day', guides=['day-noon', 'day-sun-climb', 'day-latitude'],
-       about='With a pinhole gnomon the class marks the Sun at local noon, day after day, taking turns at lunchtime. The marks give our longitude, the Sun’s climb through the spring, the Earth’s tilt and our latitude.',
-       steps=[(5, 'Start', 'Build the pinhole gnomon, and choose your lunchtime turns', 1), (10, 'First look', 'Longitude from noon times; the Sun’s climb', 1),
+       about='With a pinhole board the class marks the Sun at local noon, day after day, taking turns at lunchtime. The marks give our longitude, the Sun’s climb through the spring, the Earth’s tilt and our latitude.',
+       steps=[(5, 'Start', 'Check the pinhole board, make the afternoon marks, and choose your lunchtime turns', 1), (10, 'First look', 'Longitude from noon times; the Sun’s climb', 1),
               (26, 'Wrap up', 'Tilt and latitude from the whole term’s marks', 0)]),
   dict(id='eratosthenes', title='Spring-break Eratosthenes', short='Spring-break Eratosthenes', kind='day', guides=['day-eratosthenes'],
-       about='Over spring break each of you measures the Sun’s noon shadow wherever you are. Together the measurements give the size of the Earth.',
-       steps=[(12, 'Start', 'What to measure over the break', None), (14, 'Results', 'The class’s measurements, together', 1)]),
+       about='Over spring break you measure the noon Sun wherever you are, with a card, a thread and a ruler. Your professor or volunteers measure it in Richmond on the same day. A place far north or south of Richmond, put next to Richmond, gives the size of the Earth. If you stay near Richmond, measure too: in class you join somebody who was far away. If nobody was far enough, the class takes the two places farthest apart, and says how uncertain the answer is.',
+       steps=[(12, 'Start', 'What to measure on Wednesday, March 10, or the next sunny day', None), (14, 'Results', 'The class’s measurements, together', 1)]),
   dict(id='jupiter-moons', title='Jupiter’s moons: 14 nights', short='Jupiter’s moons', kind='scope', guides=['skynet-jupiter-moons'],
        about='One picture of Jupiter a night for two weeks. The moons’ back-and-forth gives their periods, and with them the mass of Jupiter.',
        steps=[(13, 'Request', 'One picture a night for two weeks', None), (15, 'Check', 'Log what has come back', None), (16, 'Check', 'Log what has come back', None),
               (18, 'Measure', 'Weighing Jupiter with your 14 nights', 1)]),
   dict(id='asteroid', title='The astronomical unit from an asteroid', short='Asteroid parallax', kind='scope', guides=['skynet-asteroid-parallax'],
        about='The same asteroid photographed on the same night from Chile and from North America sits in slightly different places among the stars. That shift gives the astronomical unit in kilometers.',
-       steps=[(19, 'Request', 'Ask for the asteroid from both sites, for the same night', None), (20, 'Measure', 'The astronomical unit in km from your asteroid', 1)]),
+       steps=[(19, 'Request', 'Your professor asks for the asteroid from both sites every night from April 1 to 7. Watch tonight’s pair go in', None), (20, 'Measure', 'The astronomical unit in km from your asteroid', 1)]),
   dict(id='observing', title='The observing project', short='Observing project', kind='scope', guides=['skynet-observing-project'],
        about='Each group observes something the class has not observed, and presents its image, how it was edited, what was measured in it, and its history and the people involved.',
        steps=[(18, 'Start', 'Groups form and choose something the class has not observed', None), (20, 'Request', 'Groups send their image requests', None),
@@ -125,7 +125,11 @@ BRING = {'lab': 'A laptop: the planetarium runs in the browser.', 'sky': 'A lapt
 # What a class needs beyond its kind of block, and its own minutes (the class pages read these, as for the draft semester)
 BRING_FOR = {14: ['A charged laptop: the planetarium runs in the browser.', 'Your spring-break noon numbers, with the photo of your sheet.',
                   'Paper, a ruler and a protractor, to draw your Sun triangle and read its angle.']}
-MINUTES_FOR = {14: ('about 40 minutes', 'about 40 minutes')}
+# as in the class plans (intro-astronomy class-plans/plans.py: the minutes of its I and P blocks, to the nearest 5); classes without a line: MINUTES
+MINUTES_FOR = {n: (f'about {a} minutes', f'about {80 - a} minutes') for n, a in {1: 40, 2: 25, 3: 30, 4: 65, 5: 35, 6: 40, 7: 35, 8: 30, 9: 40, 10: 40, 11: 35, 12: 40, 13: 35,
+               14: 40, 15: 40, 16: 70, 18: 30, 19: 40, 20: 25, 21: 65, 22: 40, 23: 40, 24: 40, 25: 40}.items()}
+# class -> the planetarium activity the class does together, from the front: marked so, not “do this one”
+FROM_FRONT = {9: {'half-moon'}, 10: {'sun-apsides'}}
 # Class days whose planetarium activities are extras: Kepler's triangulation of Mars is not required work (Seth, 2026-12-21)
 EXTRA_LABS = {14}
 
@@ -133,7 +137,7 @@ EXTRA_LABS = {14}
 # them, and intro-astronomy/moodle/make_course.py stops if its uploads say otherwise. `guides`: whose hand-in sheet to upload.
 HANDIN = {
   'first-images': dict(points=40, due=4), 'moon': dict(points=40, due=20), 'venus': dict(points=40, due=14),
-  'noon': dict(points=40, due=27, guides=['day-sun-climb', 'day-latitude']), 'eratosthenes': dict(points=40, due=15),
+  'noon': dict(points=40, due=27, guides=['day-sun-climb', 'day-latitude'], note='The sheet of part 1 (noon, true north and longitude) is not handed in. Keep it: part 3 uses its numbers.'), 'eratosthenes': dict(points=40, due=15),
   'jupiter-moons': dict(points=40, due=19), 'asteroid': dict(points=40, due=21),
 }
 OBSERVING_HANDIN = [
