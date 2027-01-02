@@ -133,7 +133,8 @@ def class_pages():
         mins = MINUTES_FOR.get(n, MINUTES if proj or steps else ('most of the class', 'the last 15 to 20 minutes'))      # no project block: as in the lesson plans
         if n == 1 and BRING_FOR.get(1) is None: bring = ['A laptop. You set up your Skynet account in class.' if 'Skynet login' in b else b for b in bring]
         o += '<div class="sec" id="before"><h2>Before class</h2><ul class="plain">'
-        o += (f'<li><a href="../bridge/{S.SID}-{n - 1:02d}.html">Bridge {n - 1}</a> is due at the start of class.</li>' if n > 1 else '<li>Nothing: this is the first class.</li>')
+        o += (f'<li><a href="../bridge/{S.SID}-{n - 1:02d}.html">Bridge {n - 1}</a> {"is study for today. It is not graded, and nothing is due" if bridge_build.study_only(n - 1) else "is due at the start of class"}.</li>' if n > 1 else '<li>Nothing: this is the first class.</li>')
+        if S.SID == 's1' and n == 6: o += f'<li><b>Your group’s Moon:</b> one night, put together by one member, as <a href="../bridge/s1-05.html">Bridge 5</a> says. Not graded.</li>'
         o += ''.join(f'<li><b>Due at the start of class:</b> <a href="../project/{p["id"]}.html#handin">your write-up of {esc(PHRASE.get(p["id"], p["title"]))}</a>, {HANDIN[p["id"]]["points"]} points, uploaded in Moodle.</li>'
                      for p in PROJECTS if HANDIN.get(p['id'], {}).get('due') == n)
         o += ''.join(f'<li><b>{"Due at the start of class" if i == 0 else "Today"}:</b> <a href="../project/observing.html#handin">the observing project: {esc(t[0].lower() + t[1:])}</a>, {pts} points.</li>'
@@ -197,7 +198,7 @@ def class_pages():
         if il: o += '<section class="morelinks" id="extra"><h2>Extra, not needed for class</h2><p>More to try in the planetarium, whenever you like. Nothing in the course asks for it.</p><ul class="links">' + ''.join(lab_item(l) for l in sorted(il)) + '</ul></section>'
         # after
         o += '<div class="sec" id="after"><h2>After class</h2><ul class="plain">'
-        if n < N: o += (f'<li><a href="../bridge/{S.SID}-{n:02d}.html">Bridge {n}</a>, due at the start of class {n + 1} ({S.day(D[n])})'
+        if n < N: o += (f'<li><a href="../bridge/{S.SID}-{n:02d}.html">Bridge {n}</a>, ' + ('study for the midterm: not graded, nothing is due' if bridge_build.study_only(n) else f'due at the start of class {n + 1} ({S.day(D[n])})')
                         + ('' if bridge_written(n) else ' <span class="nyw">not written yet</span>') + '.</li>')
         else: o += f'<li>{esc(FINAL)}.</li>'
         if n in SIM_AFTER: o += ''.join(f'<li><a href="{esc(S.sim_url(s))}" target="_blank" rel="noopener">{esc(SIMS.get(s, s))} ↗</a>: {esc(SIM_AFTER[n])}</li>' for s in sims)
@@ -226,7 +227,7 @@ def calendar():
                        ideas=[[KIND[k], t, note] for k, t, note in parts_of(n)[0]], proj=[[KIND[k], t, note] for k, t, note in parts_of(n)[1]],
                        steps=[[p['short'], st[1], st[2], p['id'], PCOL[p['id']]] for p, st in steps_on(n) if st[3] is None], whole=is_test(n),
                        running=[[p['short'], p['id'], PCOL[p['id']]] for p in running(n)],
-                       before=(n - 1 if n > 1 else 0), after=(n if n < N else 0),
+                       before=(n - 1 if n > 1 else 0), study=bridge_build.study_only(n - 1), after=(n if n < N else 0),
                        beforeOk=bridge_written(n - 1) if n > 1 else True, afterOk=bridge_written(n) if n < N else True,
                        iso=D[n - 1].isoformat())
     o = S.head(f'{S.COURSE} · {TERM} calendar', f'{S.COURSE}, {S.COURSE_NAME}: the {TERM} calendar, with a page for every class and a Bridge between each pair of classes.',
@@ -264,7 +265,7 @@ def calendar():
             o += (f'<a class="{cls}" id="c{n}" href="class/{S.SID}-{n:02d}.html" data-sel="{n}"><span class="meta"><span>{S.short(D[n - 1])}</span><span>Class {n}</span></span>'
                   f'{lines}</a>')
             if n < N:
-                o += (f'<a class="gap{"" if bridge_written(n) else " todo"}" href="bridge/{S.SID}-{n:02d}.html" title="Bridge {n}: after class {n}, due {S.short(D[n])}">'
+                o += (f'<a class="gap{"" if bridge_written(n) else " todo"}" href="bridge/{S.SID}-{n:02d}.html" title="Bridge {n}: after class {n}, {"study, not graded" if bridge_build.study_only(n) else "due " + S.short(D[n])}">'
                       f'<small>Bridge</small><b>{n} →</b></a>')
             else:
                 o += '<span class="gap end"></span>'
@@ -303,7 +304,7 @@ CAL_JS = r'''<script>
     }
     if (c.running.length) { h += '<p class="runs">' + c.running.map(function (r) { return '<a class="pchip p' + r[2] + '" href="project/' + r[1] + '.html">' + esc(r[0]) + '</a>'; }).join(' ') + '</p>'; }
     h += '<a class="openb" href="class/s1-' + pad(n) + '.html">Open the class page →</a><h3>Bridges</h3>';
-    if (c.before) h += '<a class="bref" href="bridge/s1-' + pad(c.before) + '.html"><small>Due at the start of this class</small>Bridge ' + c.before + ' →' + (c.beforeOk ? '' : '<em>not written yet</em>') + '</a>';
+    if (c.before) h += '<a class="bref" href="bridge/s1-' + pad(c.before) + '.html"><small>' + (c.study ? 'Study for today, not graded' : 'Due at the start of this class') + '</small>Bridge ' + c.before + ' →' + (c.beforeOk ? '' : '<em>not written yet</em>') + '</a>';
     if (c.after) h += '<a class="bref" href="bridge/s1-' + pad(c.after) + '.html"><small>After this class</small>Bridge ' + c.after + ' →' + (c.afterOk ? '' : '<em>not written yet</em>') + '</a>';
     if (!c.before && !c.after) h += '<p class="small">None.</p>';
     side.innerHTML = h + '</div>';

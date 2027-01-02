@@ -44,6 +44,9 @@ import bridge_steps, feedback
 from schedule import TUTH
 from mwf_plan import SEMESTERS
 from book_data import CHAPTERS, SIMS
+# Bridges that are study only: nothing is due and nothing counts. Bridge 16 would be due as the midterm starts (Seth, 2027-01-01).
+# Keep as `graded: false` in intro-astronomy questions/bridges/.
+def study_only(k): return S.SID == 's1' and k in (16,)
 
 esc = html.escape
 WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
@@ -370,7 +373,7 @@ def build(here, moodle=None):
         o = page_head(f'Bridge {k} · {S.COURSE}', f'After {title_of(blk)}, before {title_of(nblk)}.') + band
         o += ('<header class="btop"><div class="in"><div class="eyebrow">' + S.COURSE + ' · ' + esc(TUTH['term']) + '</div>'
               f'<h1>Bridge {k}</h1><dl class="facts"><dt>After</dt><dd><a href="../class/{S.SID}-{k:02d}.html">{esc(title_of(blk))}</a> ({day(d)})</dd>'
-              f'<dt>Before</dt><dd><a href="../class/{S.SID}-{k + 1:02d}.html">{esc(title_of(nblk))}</a></dd><dt>Due</dt><dd><b>{day(nd)}, at the start of class ({TUTH["time"]})</b></dd></dl>'
+              f'<dt>Before</dt><dd><a href="../class/{S.SID}-{k + 1:02d}.html">{esc(title_of(nblk))}</a></dd>' + (f'<dt>Graded?</dt><dd><b>No. Study for the midterm: nothing is due.</b></dd></dl>' if study_only(k) else f'<dt>Due</dt><dd><b>{day(nd)}, at the start of class ({TUTH["time"]})</b></dd></dl>')
               + (f'<p class="bigq"><b>The question</b> {question}</p>' if question else '') + f'<span class="qslot"></span>{go}</div></header>')
         o += (f'<main class="in"{f" data-steps=\"{S.SID}-{k:02d}\"" if stepped else ""}><p class="sprint-banner" id="sprint-banner" hidden></p>' + (toc_html(toc) if toc else ''))
         o += body + f'<p class="bnav">{prev_}<a href="{S.INDEX["bridges"].split("/")[-1]}">All Bridges</a>{next_}</p></main>{JS}{SPRINT_JS}'
@@ -383,7 +386,7 @@ def build(here, moodle=None):
     for i in range(n_br):
         k = i + 1; ok = os.path.exists(os.path.join(src_dir, f'{S.SID}-{k:02d}.html'))
         o += (f'<li><a href="{S.SID}-{k:02d}.html"><b>Bridge {k}</b> <span>after {esc(title_of(C[i][0]))}</span> '
-              f'<small>due {short(D[i + 1])}{"" if ok else " · not written yet"}</small></a></li>')
+              f'<small>{"study, not graded" if study_only(k) else "due " + short(D[i + 1])}{"" if ok else " · not written yet"}</small></a></li>')
     o += '</ol></main></body></html>\n'
     S.write(S.INDEX['bridges'], o)
     if step_report: print('  stepped Bridges (pages/bridge/STEPS.md):\n    ' + '\n    '.join(step_report))
